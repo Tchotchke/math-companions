@@ -17,13 +17,14 @@ Public companion repository for extremal combinatorics preprints by Matthew Tesc
 
 ### 2. Projective planes, partite links and generalized daisies (`projective-planes-daisies/`)
 - **Preprint:** *Projective planes, partite links and generalized daisies* (December 2026).
-- **Contents:** Standalone exact-arithmetic Python 3.8+ verification script (`verify.py`, `verify.sh`) using only the Python standard library.
+- **Contents:** Unconditional Lean 4 (v4.37.1, Mathlib) formalization (`Daisies/`) of Theorems A–D, Corollaries 1–3, Lemmas 1–3, and Bruck–Ryser, plus the standalone exact-arithmetic Python 3.8+ verification script (`verify.py`, `verify.sh`) using only the Python standard library.
 - **Verification:**
   ```sh
   cd projective-planes-daisies
   ./verify.sh
+  ./verify_lean.sh
   ```
-- **Scope:** Audits all divisions in the AST, checks exact rational identities and stability/separation bounds, exhaustively tests the 7,200 canonical / 131,072 raw six-vertex implication cover, verifies the pairing identities and transfer estimates on all 1,099 labeled graphs ($n \le 5$) and 1,042 labeled 3-graphs ($3 \le n \le 5$), checks 9 cyclic-deletion linear-stability sharpness examples, constructs $\mathrm{PG}(2,q)$ for $q \in \{2,3,5,7\}$, and checks all Table 5 crossovers. Does not formally verify the combinatorial or limiting arguments in a proof assistant.
+- **Scope:** Zero `sorry`, zero `native_decide`, zero external hypotheses, `leanchecker` kernel replay across all 7 modules + root `Daisies`, and standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) only. Lemma 3 is formalized for arbitrary finite weighted probability spaces (`[Fintype V]`), covering all applications in the paper. The independent Python script additionally checks all rational arithmetic, the 7,200 canonical / 131,072 raw six-vertex cover, small-graph identities, cyclic-deletion sharpness examples, $\mathrm{PG}(2,q)$, and Table 5 crossovers.
 
 ## License
 
