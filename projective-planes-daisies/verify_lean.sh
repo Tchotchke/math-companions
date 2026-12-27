@@ -19,6 +19,7 @@ import Daisies
 #print axioms Daisies.theorem_B
 #print axioms Daisies.theorem_C
 #print axioms Daisies.corollary_1
+#print axioms Daisies.corollary_1_iff
 #print axioms Daisies.corollary_2
 #print axioms Daisies.corollary_3
 #print axioms Daisies.theorem_D
@@ -34,7 +35,7 @@ python3 - "$AXIOM_OUT" <<'PY'
 import re, sys
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 lines = [l.strip() for l in sys.argv[1].splitlines() if l.strip()]
-assert len(lines) == 12, f"Expected 12 axiom reports, got {len(lines)}"
+assert len(lines) == 13, f"Expected 13 axiom reports, got {len(lines)}"
 for line in lines:
     if "does not depend on any axioms" in line:
         continue
@@ -43,7 +44,7 @@ for line in lines:
     used = {a.strip() for a in m.group(1).split(",") if a.strip()}
     extra = used - allowed
     assert not extra, f"Disallowed axioms {extra} in: {line}"
-print("All 12 top-level theorems depend exclusively on standard Lean axioms.")
+print("All 13 top-level theorems depend exclusively on standard Lean axioms.")
 PY
 
 echo "4/4  Scanning all Lean sources for forbidden tokens"

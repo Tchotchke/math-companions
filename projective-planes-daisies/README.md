@@ -15,7 +15,7 @@ lake exe cache get
 `verify_lean.sh` performs four checks:
 1. `lake build` with warnings treated as errors across all 7 modules + root `Daisies`.
 2. Independent Lean kernel replay of every module with `leanchecker`.
-3. Transitive `#print axioms` audit across all 12 top-level theorems confirming exclusive use of Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — **zero `sorry`, zero `native_decide`, zero external hypotheses, zero custom axioms**.
+3. Transitive `#print axioms` audit across all 13 top-level theorems confirming exclusive use of Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — **zero `sorry`, zero `native_decide`, zero external hypotheses, zero custom axioms**.
 4. Source scan confirming zero occurrences of `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe`.
 
 **Scope.** Every principal theorem and corollary in the paper (Theorems A–D, Corollaries 1–3, Lemmas 1–2, and Bruck–Ryser including orders 6 and 33) is formalized unconditionally with zero external hypotheses. Lemma 3 (`lemma_3_two_graph_pairing`) is formalized for arbitrary finite weighted probability spaces (`[Fintype V]`), which covers every application in the paper; the paper's general measure-space extension is not formalized.
@@ -30,7 +30,7 @@ lake exe cache get
 | `Daisies/Intermediate.lean` | Appendix A | **Theorem D** quadratic and rational bounds ($t \ge 3, r \ge 3$) and exact crossovers against Luo's $U(r,q)$ at $t = 16$ ($r=3$), $t = 18$ (every $r \ge 4$), and $t = 17$ (rational) |
 | `Daisies/Separation.lean` | Section 5 | Link pruning, frozen labels, 6-vertex lower/upper bounds, direct kernel-checked logical proofs of Tables 2–4, and **Theorem B** ($\Theta(t^{-3})$ separation for $t \ge 32, r \ge 4$) |
 | `Daisies/EqualityStability.lean` | Section 6 | Plane extraction from `(E)`, **Lemma 3** two-graph pairing (finite weighted spaces), Luo's identity + `(F)` + `(T)` + `(I)`, **Theorem C** ($\gamma^+_2(D_{3,8}) < 36/43$, $\pi(D_{3,35}) < 1089/1124$), **Corollary 1** ($t \ge 3$), **Corollary 2** (positive codegree & recursive ordinary-density edit stability), and **Corollary 3** (optimal linear stability + cyclic-deletion sharpness) |
-| `Daisies/Main.lean` | All | Clean top-level unconditional exports: `theorem_A`, `theorem_B`, `theorem_C`, `corollary_1`, `corollary_2`, `corollary_3`, `theorem_D` |
+| `Daisies/Main.lean` | All | Clean top-level unconditional exports: `theorem_A`, `theorem_B`, `theorem_C`, `corollary_1`, `corollary_1_iff`, `corollary_2`, `corollary_3`, `theorem_D` |
 
 ## 2. Independent Exact-Arithmetic Python Verifier
 
