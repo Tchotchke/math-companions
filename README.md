@@ -67,6 +67,28 @@ Public companion repository for extremal combinatorics preprints by Matthew Tesc
   ```
 - **Scope:** Exact integer and rational verification (`< 8s`) of the Ma–Zhao comparison benchmarks (published family and reweighted 13-class examples), the 4-line worked example, the 26-label and unit-weight counterexamples, the limiting and 552-label $K_5^{(3)}$ bounds ($\pi_5 > 3/4 + 3.8589895533 \cdot 10^{-12}$), the direct three-destination $K_6^{(3)}$ bound ($\pi_6 > 21/25 + 3.7288631 \cdot 10^{-14}$) and two-destination lift comparison, the analytic ($298$) and computer-assisted ($269$) sign-matrix bounds, the exterior density ceiling ($< 4.029026549 \cdot 10^{-12}$) and integer floor ($N \ge 141{,}375$), the exact $7/96$ edit distance and insertion-rigidity checks, and the five-slot/whole-destination tests. The pure Lean 4.37.1 companion formally verifies the deterministic 26-label $K_5^{(3)}$-free pattern (all $142{,}506$ five-multisets in the kernel), the strict bound for every $n \ge 3$, the disproof for all $k \ge 5$, and $c^* \le 4 - 37284/260929^3$, passing `leanchecker` replay across all 21 modules with 50 clean `#print axioms` reports, zero `sorry`, and zero `native_decide`.
 
+### 7. Prescribing the algebraic degree of the uniform Turán density of a single 3-graph (`single-3graph-degrees/`)
+- **Preprint:** *Prescribing the algebraic degree of the uniform Turán density of a single 3-graph* (December 2026).
+- **Contents:** Standalone exact-arithmetic Python 3.9+ verification suite (`verify.sh`, `verify_0A.py`, `verify_81.py`, `verify_1A.py`, `F17-81-edges.txt`, `deletions81.txt`) plus two Lean 4 (v4.37.1, Mathlib) formalizations (`lean_single17/` and `lean_degrees/`, 22 modules total, `verify_lean.sh`).
+- **Verification:**
+  ```sh
+  cd single-3graph-degrees
+  ./verify.sh
+  ./verify_lean.sh
+  ```
+- **Scope:** Zero external packages, zero numerical solvers, exact integer and rational arithmetic; certifies the 17-vertex, 107-edge graph $F_{17}$ ($\pi_u(F_{17}) = (35+13\sqrt{13})/486$), its 81-edge inclusion-minimal subgraph $F^-$ (all 81 single-edge deletion $P_2$-colorings and rational-interval density gap $< 0.168184667$), all 29 modular irreducibility prime witnesses ($2 \le d \le 30$), the cubic parameter classification ($q \notin \{8,63\}$), the dimension-8 finite-field bounds through height 13, and the restricted tree-palette size lower bounds ($n \ge 14, 33$). Both Lean 4.37.1 suites pass `leanchecker` replay across all 22 modules and 30 public axiom checks (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`, zero `native_decide`), with Lamaison's palette theorem (and KKLT Theorem 16 for the cubic existence theorem) taken as explicit hypotheses.
+
+### 8. Arbitrary algebraic degrees in the uniform Turán densities of hypergraph stars (`hypergraph-star-degrees/`)
+- **Preprint:** *Arbitrary algebraic degrees in the uniform Turán densities of hypergraph stars* (December 2026).
+- **Contents:** Standalone exact-arithmetic Python 3.9+ verification suite (`verify.sh`, `verify_0B.py`, `verify_1B.py`, `verify_ext.py`) plus a 6-module Lean 4 (v4.37.1, Mathlib) formalization (`lean/`: `Norm.lean`, `Binary.lean`, `Signs.lean`, `Derivative.lean`, `Quartic.lean`, `Link.lean`, `verify_lean.sh`).
+- **Verification:**
+  ```sh
+  cd hypergraph-star-degrees
+  ./verify.sh
+  ./verify_lean.sh
+  ```
+- **Scope:** Zero external packages, zero numerical solvers, exact integer and rational arithmetic; certifies all 265 degree/value-degree instances ($4 \le k \le 8$, up to $r = 10^{100}+1$), 466 two-row exchange families, five-cycle comparisons, 171,416 off-support gradients, Runge pilots, shifted determinant certificates for $k = 5, 6$, 157 exhaustive residue checks for $d \in \{6, 10, 11\}$, and 84 modular-rank checks through $d = 32$. The 6 Lean 4.37.1 modules pass `leanchecker` replay with 21 clean `#print axioms` reports (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`, zero `native_decide`), formalizing the 2-adic/norm algebraic-integer obstruction, binary-projection $\le d+1$ bound, transformed triple-sign word count $3j$, moment/derivative identities, and all-integer-$t$ quartic irreducibility for $k = 5$.
+
 ## License
 
 MIT License (see [LICENSE](LICENSE)) for all code and Lean 4 formalizations in this repository.
