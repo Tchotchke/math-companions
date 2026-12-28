@@ -46,6 +46,17 @@ Public companion repository for extremal combinatorics preprints by Matthew Tesc
   ```
 - **Scope:** Zero floating-point or complex literals across all 9 Python modules (`.venv`-safe flat manifest), zero external packages, zero solvers (`~12–15s`); certifies $c_4 < 15.294625115$ (plus weighted affine optimality across 19,692 terminal simplices, 256 affine-root rank subsets, and $q=7$ enumeration), $c_5 < 164.239612$ limit / $< 164.239615$ finite, $c_6 < 1062.475139$, Giraud sharpness & unified stability polynomial identities + affine-7 Pareto counterexample, and all finite $k = 6 \dots 25$, $t(3m+1,4) < 0.635648104476/m^3$ ($m \ge 3$), $t_*(k,4) < 0.698255613$ ($k \ge 11$), and $t_*(k,4) < 0.665014565 < 2/3$ ($k \ge 47$) bounds (including `arXiv:2009.12955` Prop. 6.1 orientation counterexample). The 4 Lean 4.37.1 modules pass `leanchecker` replay with zero `sorry`, zero `native_decide`, and standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) only (33 axiom reports; `Sharp.lean` includes `Giraud.stability_identity` and `Giraud.unified_bound`, plus local occupancy/capacity lemmas and exact rational comparisons).
 
+### 5. Codegree barriers for two-part and binary tetrahedron-free palettes (`codegree-k4-palettes/`)
+- **Preprint:** *Codegree barriers for two-part and binary tetrahedron-free palettes* (December 2026).
+- **Contents:** Standalone exact-arithmetic Python 3.9+ / C++17 (`-ftrapv`) verification suite (`verify.sh` and 19 self-contained certificate sources in `cert/`).
+- **Verification:**
+  ```sh
+  cd codegree-k4-palettes
+  ./verify.sh        # full replay (~85s)
+  ./verify.sh --fast # skips 4-color simplex C++ replay (~50s)
+  ```
+- **Scope:** Zero external packages, zero numerical solvers, stdlib `fractions.Fraction` + `-ftrapv` signed integer arithmetic; certifies the three-cross-color ($73$ orbits, $319$ closed simplices, $Q \le 4/9$) and four-cross-color ($1{,}739$ orbits, $25{,}223$ closed simplices, $Q \le 1$) two-part product-deficit theorems, the $144$-branch fair-binary $M \in \{3,4\}$ case check, the $102{,}152$ marked-triangle profiles, the $640$ surviving induced-$P_4$ matching tuples across $12$ patterns, the equal-weight $M \le 18$ certificates and $27$-block local obstruction, and all Appendix A finite censuses and counterexamples.
+
 ## License
 
 MIT License (see [LICENSE](LICENSE)) for all code and Lean 4 formalizations in this repository.
