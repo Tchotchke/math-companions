@@ -1,0 +1,2559 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[width=6.23in,height=9.16in,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,67,103}
+\definecolor{pine}{RGB}{32,111,101}
+\definecolor{ochre}{RGB}{162,75,34}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\tikzset{diagram/.style={font=\footnotesize,text=ink,draw=ink,
+  line join=round,line cap=round},
+  guide/.style={draw=ink!17,thin},
+  axis/.style={draw=ink!75,line width=.55pt}}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.75}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered=true,
+ pdftitle={Tree-slot covers and biased links for complete hypergraphs},
+ pdfauthor={Matthew Teschke}]{hyperref}
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem*{A}{Theorem A}
+\newtheorem*{Aprime}{Theorem A$'$}
+\newtheorem*{B}{Theorem B}
+\newtheorem*{Bprime}{Theorem B$'$}
+\newtheorem*{C}{Theorem C}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Planes}{\mathcal P}
+\newcommand{\Ph}{\Phi}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\term}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\witness}[1]{\texttt{#1}}
+\title{\vspace{-2.2em}\bfseries Tree-slot covers and biased links\\for complete hypergraphs}
+\author{Matthew Teschke\qquad{\normalsize December 2026}}
+\date{\vspace{-2.4em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose every five-set contains a covered quartet. How sparse can
+one color be in a two-coloring of triples if every uncovered quartet
+must see both colors? For Giraud covers of minimum
+limiting density at a fixed split $0<p\le1/2$, the sharp lower bound
+on the density of either color is $p^3+\frac32p(1-p)^2$. We describe
+all asymptotic minimizers up to $o(n^3)$ triple edits, even with
+$o(n^4)$ exceptional quartets. For arbitrary covers we prove a link
+inequality. Conditional on two theorems of Wang, we obtain the sharp
+endpoint and simultaneous stability at $(5/16,5/16)$. Away from
+balance we give a cover that improves both coordinates of a point
+on the Giraud curve.
+
+We also construct sparse covers by sharing slots for the branch
+points of binary trees. This idea, combined with strip peeling in
+uniformity five, gives
+$c_4<15.294625115$, $c_5<164.24$ and $c_6<1062.48$ for the covering
+constants $c_r=\inf_{k\ge r}(k-1)^{r-1}(1-\pi(K_k^{(r)}))$.
+We determine the optimum in a weighted affine model for $r=4$.
+For every $k\ge47$ the covering density scaled by
+$(k-1)^3/4!$ satisfies $t_*(k,4)<2/3$.
+\end{abstract}
+
+\section{Main results}
+How few $r$-sets must we choose so that every $k$-set contains one?
+Taking complements turns this into Turán's problem for the complete
+$r$-graph. The limiting minimum density of such a cover is
+$t(k,r)=1-\pi(K_k^{(r)})$. A difficulty in improving
+Sidorenko's 1995 and 2021 bounds for $r\ge4$ \cite{S95,S21} is
+already visible when we enlarge a small cover. Replacing its vertices
+by classes limits how many classes an independent set can meet, but
+leaves it free to take many vertices in each. We make repetitions in
+one class restrict the choices elsewhere in two ways. Several classes
+can share a limit on how often they branch. We can also color triples and link
+them to outside sets, sending the more frequent color to the smaller
+set.
+
+\subsection{Sharing branch points and biasing triple colors}
+A cover has independence number at most $k-1$. We call such an upper
+bound on independence a \emph{capacity}. To compare constructions at
+different capacities we put $c_r=\inf_{h\ge r-1} h^{r-1}t(h+1,r)$.
+
+\begin{A}[Tree slots and strip peeling]
+Put $W=1+\sqrt{151/7}$ and $t_0=4/W$.
+For $\Ph(t)=(4+t)^3(9/112+3/(64t))$ we have
+\[
+ c_4\le\Ph(t_0)<15.294625115,\qquad
+ c_5<164.24,\qquad c_6<1062.48.
+\]
+\end{A}
+The finite witnesses give $c_5<164.239615$ and $c_6<1062.475139$.
+The limiting strip construction gives $c_5<164.239612$.
+The $c_4$ bound saves $9.78\%$ over $4238804/250047$ \cite{S21}.
+For $c_5,c_6$ the savings over Sidorenko's 1995 bounds $3125/16$
+and $4131/2$ \cite{S95} are $15.91\%$ and $48.56\%$, respectively,
+to two decimal places.
+
+Split each class recursively into two parts. Each occupied leaf
+after the first accounts for one branch point. By assigning
+incomparable nodes to a common \emph{slot}, we can limit simultaneous
+branching across trees. Theorem~A$'$ in Section~\ref{sec:optimal}
+gives the weighted affine binary optimum with a fixed capacity charge
+and a vanishing leaf condition. Proposition~\ref{p:alpha} uses the
+actual independence number under a bound on normalized root masses.
+
+For the second idea, assign an outside set to each color. Let each
+triple form an edge with every vertex of its color's set. An independent set
+containing the triple must avoid that set. Can we reserve the larger
+of two outside sets for a rare color while ensuring that every
+uncovered quartet excludes both sets?
+
+Consider the \emph{Giraud cover} of a sign matrix $M$ on $A\times B$.
+It consists of all quartets within either side and all rectangles of
+product $+1$ \cite{Gir,S95}. A triple two-coloring is \emph{admissible}
+if both colors occur on every uncovered quartet.
+
+\begin{B}[Sharp biased links]
+Suppose the side proportions tend to $p,q=1-p$, with $0\le p\le 1/2$,
+and the cover density tends to $f(p)=p^4+q^4+3p^2q^2$ as the number
+of vertices tends to infinity. In every admissible coloring, the lower
+limit of the density of either designated color is at least
+\[
+ r(p)=p^3+\tfrac32pq^2,\qquad r(1/2)=5/16.
+\]
+Equality is attainable. Among general covers of five-sets, one can
+strictly improve both coordinates of $(f(19/50),r(19/50))$.
+\end{B}
+With $A$ the smaller side, the extremal \emph{bit rule} designates all
+$AAA$ triples and just those $ABB$ triples whose two entries in the
+$A$-row agree. Multiplying a column by $-1$ preserves the cover but
+can change the designated triples. Stability must therefore allow column switches.
+
+\begin{Bprime}[Stability of biased links]
+Under the split and cover hypotheses of Theorem~B, let $0<p\le1/2$.
+Allow admissibility to fail on $o(n^4)$ uncovered quartets. If the
+designated density converges to $r(p)$, then after individual column
+sign changes all but $o(n^3)$ triples agree with the bit rule.
+When $p=1/2$ one may first exchange the sides and transpose the matrix,
+with the choice depending on $n$.
+\end{Bprime}
+
+The coloring may depend on the entire matrix. A signed four-cycle
+estimate couples two local degrees. Equality determines them up to
+a choice of side at each entry. We show that almost all entries make
+the same choice, then recover the column signs from triples of columns.
+Convergence matters here. A lower limit alone gives stability along
+subsequences attaining it.
+
+For arbitrary five-set covers, adjoining vertices bounds each color
+at minimum cover density (Proposition~\ref{p:endpoint}). Conditional
+on Wang's results \cite{Wang}, the sharp endpoint is $5/16$ and both
+the cover and the coloring are stable there
+(Corollary~\ref{c:wang}). The Giraud results above are self-contained.
+
+\subsection{Finite clique orders}
+We use Sidorenko's normalization
+$t_*(k,r)=(k-1)^{r-1}t(k,r)/r!$ and $t_*(r)=c_r/r!$ \cite{S21}.
+In particular $t_*(4)<0.637276047$.
+
+\begin{C}[Four-uniform covers]
+The strict bounds of Table~\ref{tab:finite} hold. In particular,
+\[
+ t(6,4)<0.153899873698,\quad t(7,4)\le\frac{74341}{860160},
+ \quad t(8,4)<0.052522499400.
+\]
+For larger orders we have
+\[
+\begin{aligned}
+ t(3m+1,4)&<0.635648104476/m^3 &&(m\ge3),\\
+ t_*(k,4)&<0.698255613 &&(k\ge11),\\
+ t_*(k,4)&<0.665014565<2/3 &&(k\ge47).
+\end{aligned}
+\]
+\end{C}
+
+Table~\ref{tab:finite} gives a strict improvement at each of
+$6,7,8$ and $10,14,17,20,23$. Only the latter five indices appear
+in \cite[Section 9]{S21} in the range $9\le k\le25$. We include the
+other twelve intermediate values because covers of different capacities
+can be combined. Figure~\ref{fig:finite} shows why this is useful.
+The bounds fluctuate, and we assume no monotonicity of $t_*(k,4)$ in $k$.
+
+\begin{table}[htbp]
+\centering
+\caption{Upper bounds for complete four-graphs. The two new columns
+are rounded up. The last column reproduces the printed $t_*$ entry at
+the same $k$ in \cite[Section 9]{S21}. A dash means no such entry.
+A dagger marks a value for which the proof was omitted there.}
+\label{tab:finite}
+\medskip
+\small
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}rlllr@{}}
+\toprule
+$k$ & Method & $t(k,4)<$ & $t_*(k,4)<$ & Printed $t_*$\\
+\midrule
+6 & Three destinations & $0.153899873698$ & $0.801561843$ & 0.802611\phantom{$^\dagger$}\\
+7 & Circular words & $0.086426943825$ & $0.777842495$ & 0.778711\phantom{$^\dagger$}\\
+8 & Pairs and pentagons & $0.052522499400$ & $0.750634054$ & 0.765046$^\dagger$\\
+9 & Affine expansion & $0.034169330152$ & $0.728945710$ & ---\\
+10 & Joined pentagons & $0.023542522388$ & $0.715104118$ & 0.729885$^\dagger$\\
+11 & Affine expansion & $0.016758134707$ & $0.698255613$ & ---\\
+12 & Affine expansion & $0.012362203988$ & $0.685587230$ & ---\\
+13 & Finite tree slots & $0.009683438658$ & $0.697207584$ & ---\\
+14 & Finite tree slots & $0.007469480880$ & $0.683768729$ & 0.725684$^\dagger$\\
+15 & Finite tree slots & $0.005853158457$ & $0.669211117$ & ---\\
+16 & Finite tree slots & $0.004836824206$ & $0.680178404$ & ---\\
+17 & Finite tree slots & $0.003914463086$ & $0.668068367$ & 0.722438\phantom{$^\dagger$}\\
+18 & Finite tree slots & $0.003285724931$ & $0.672615275$ & ---\\
+19 & Finite tree slots & $0.002833152561$ & $0.688456073$ & ---\\
+20 & Finite tree slots & $0.002292305232$ & $0.655121733$ & 0.715601\phantom{$^\dagger$}\\
+21 & Finite tree slots & $0.001992074247$ & $0.664024749$ & ---\\
+22 & Finite tree slots & $0.001756352745$ & $0.677732616$ & ---\\
+23 & Finite tree slots & $0.001531237043$ & $0.679358835$ & 0.714739\phantom{$^\dagger$}\\
+24 & Finite tree slots & $0.001302566529$ & $0.660346957$ & ---\\
+25 & Finite tree slots & $0.001154532242$ & $0.665010572$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Benchmarks and conventions}
+The substitution $m=21,\lambda=3$ in \cite[Corollary 7.4]{S21}
+gives $64^3\cdot66761163/1008^4=4238804/250047$ on the $c_4$
+scale. For higher uniformity, $t(6,5)\le t(5,4)\le5/16$ and
+$t(7,6)\le17/64$ give the other two comparisons \cite{S95}.
+Sidorenko's later paper \cite[Sections 2--3]{S97} includes finite
+constructions and estimates for growing uniformity. Its $t^*(r)$
+in the multipartite problem is a different quantity.
+
+To compare with codegree estimates, observe that the edge density
+is the average normalized codegree and hence is at most the maximum.
+It follows that $t(k,r)\le\tau(k,r)$ in
+\cite[Section 2]{S18}. Formula (2.4) there gives the upper bounds
+\[
+ (r+b_d-1)^{r-1}2^{-d},\qquad
+ b_d=\left\lfloor\sqrt{2^{d+1}-7/4}-1/2\right\rfloor,\quad d\ge1,
+\]
+on $c_r$. Their minima for $r=5,6$ are $300.125$ and $3888$,
+respectively. To see this, check $1\le d\le8$ directly and use
+$r+b_d-1\ge2^{d/2}$ for $d\ge9$.
+Our comparisons concern the stated sources and formulas only.
+
+Two details affect the finite benchmarks. The eight printed weights
+in \cite[Example 3.4]{S21} sum to $0.99640$. Keeping the specified
+targets and using the weights
+\[
+ (133722,133722,133722,133722,136570,130825,98858,98858)/999999
+\]
+gives a reweighted bound below $0.154101107883$ for $t(6,4)$.
+For $k=7$ the comparison is $443/5120$, also quoted by
+Kühn and Sauermann \cite[p.~2]{KS}. Section~\ref{sec:words}
+explains a reversal in the triple rule in the arXiv version of
+\cite{S21} and gives a correction at unchanged cost.
+
+\term{From masses to covers}
+Restricting a cover to a random subset shows that the minimum
+fraction of $r$-sets needed on $n$ vertices is nondecreasing
+in $n$ and hence has a limit. Taking
+$j$ disjoint equal copies of a cover divides its limiting density by
+$j^{r-1}$ and multiplies its capacity by $j$. For fixed $h$ and
+$H\to\infty$, take $j=\lfloor H/h\rfloor$ and use $jh\le H$. This
+proves $\lim_{H\to\infty}H^{r-1}t(H+1,r)=c_r$.
+
+Throughout, we assign labels to vertices independently, with
+probabilities proportional to the specified masses. We sample any
+auxiliary randomness on a vertex or pair once and use it for every
+subset containing that vertex or pair. If the capacity holds almost
+surely, averaging gives, for each $n$, a realization whose edge
+fraction is at most its expectation. We call the mass of an ordered random
+$r$-tuple satisfying
+an edge rule its \emph{ordered cost}, using distinct vertices even when
+their labels coincide. With unnormalized total mass $X$ we divide by
+$X^r$ at the end. For a transversal of disjoint parts the unordered
+cost is the product of their masses and the ordered cost is $r!$ times
+this product.
+
+\term{Organization of the paper}
+Section~\ref{sec:tree} proves Theorem~A and Section~\ref{sec:optimal}
+determines the scope of the affine construction. Section~\ref{sec:sharp}
+can be read independently. It proves Theorems~B and~B$'$, treats
+the conditional endpoint and develops the links used later.
+The proof of Theorem~C proceeds by clique order. Sections~\ref{sec:six}
+and~\ref{sec:words} treat six and seven, Section~\ref{sec:pairs}
+covers eight through twelve, and Section~\ref{sec:finite} combines
+finite trees and smaller covers to reach all larger orders.
+Appendix~\ref{app:seeds} lists the seeds and finite checks for
+Theorem~A. Appendices~\ref{app:six} and~\ref{app:finite} give the
+six-vertex and finite-tree parameters. Appendix~\ref{app:verify}
+describes the arithmetic and formal verification.
+
+\section{Tree slots and combs}\label{sec:tree}
+An independent set can spread through a tree only by occupying both
+children of a fork. If several forks lie in disjoint parts of the
+construction, one edge rule can prevent them from branching
+simultaneously. This lets us share the cost in capacity across many
+trees. In even uniformity we use whole pairs of children, whereas in
+uniformity five the freedom to choose a single child at one fork
+favors a different shape of tree.
+
+\subsection{One branch point per extra leaf}
+Start with disjoint copies of small $r$-graphs, which we call seeds.
+Replace each seed vertex by a class (a root) and recursively split each
+class according to a binary tree. For every seed edge include all
+transversals of its root classes.
+
+Fix a vertex set and call a node occupied if its class meets the set.
+A node is \emph{active} if both children are occupied. The basic
+identity, illustrated in Figure~\ref{fig:slots}, holds in each tree.
+\begin{equation}\label{eq:count}
+ \#\{\text{occupied leaves}\}=\ind_{\{\text{root occupied}\}}
+                              +\#\{\text{active nodes}\}.
+\end{equation}
+Indeed, the sum of the two child indicators equals the occupation
+indicator of the parent plus its activity indicator. Summing over
+the internal nodes cancels all occupation indicators except those
+at the root and the leaves.
+
+In the asymptotic constructions we cover every $r$-set with a repeated
+leaf. If $x_\ell$ is the mass of leaf $\ell$, the union bound puts
+the extra normalized cost at most
+$\binom r2\max_\ell x_\ell/X$.
+Independent sets of size at least $r$ then use distinct leaves.
+By \eqref{eq:count} it suffices to add to the seed capacities a
+bound on the number of active nodes. Smaller sets already fit these
+budgets.
+
+To impose such a bound, assign each internal node to one slot.
+We require that the nodes in any one slot form an antichain, so
+their classes are disjoint.
+
+\begin{lemma}\label{l:slots}
+For $r=2q$, include the transversals of the $2q$ children of every
+$q$ distinct nodes in a slot. At most $q-1$ nodes in that slot can
+be active on an independent set. Its unordered crossing cost is
+$e_q((p_u)_{u\text{ in slot}})$, where $e_q$ is the elementary
+symmetric polynomial and $p_u$ is the product of the two child masses.
+No crossing edge is counted twice.
+\end{lemma}
+\begin{proof}
+Since the children are disjoint, simultaneous activity of the chosen
+nodes supplies a transversal. To count these edges, we must recover
+the generating nodes from the edge alone. Look at the forest spanned
+by its selected leaves. Each generator is a branch point with exactly
+two selected leaves below it. Every other branch point joins at least
+two whole pairs, by incomparability. This identifies the generators
+and hence their slot, even when several pairs come from the same root.
+Moreover, seed transversals use $2q$ roots and crossings use at most
+$q$. We may therefore sum the products of the pair masses over
+unordered choices of nodes, giving the claimed formula.
+\end{proof}
+
+\subsection{Balanced trees in uniformities four and six}
+How can a slot receive forks of many different sizes without ever
+receiving an ancestor and a descendant? Use a seed on $n$ roots of
+unit mass and capacity $a$. Form $D$ cohorts indexed modulo $D$,
+each with $M$ seeds and $B$ slots, where $t=B/M\in[1/2,1]$.
+Halve every mass for $D$ levels. Send the nodes at depth $j$ of
+cohort $i$ to the slots of cohort $i+j$, $0\le j<D$.
+For a fixed receiving cohort, each depth now comes from a different
+source cohort. Within a source all the incoming nodes lie at the
+same depth, so every slot is an antichain. The capacity and total
+mass are
+\[
+ H=D(aM+(q-1)B),\qquad X=DnM.
+\]
+For fixed $M,B$, the scaled repetition cost is
+$O(D^{r-2}2^{-D})$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[diagram,x=1cm,y=1cm]
+  \node[font=\small\bfseries] at (3.22,4.18) {(a) Occupation of one root};
+  \node[font=\small\bfseries] at (10.82,4.18) {(b) The cyclic shift};
+  \draw[guide] (7.05,.04) -- (7.05,4.35);
+  % The occupied paths end at leaves 0, 2, 3 and 6 (from the left).
+  \foreach \i in {0,...,7} \coordinate (l\i) at (.42+.8*\i,.93);
+  \foreach \i in {0,...,3} \coordinate (b\i) at (.82+1.6*\i,1.78);
+  \coordinate (a0) at (1.62,2.63);
+  \coordinate (a1) at (4.82,2.63);
+  \coordinate (r) at (3.22,3.48);
+  \draw[ink!32] (b0)--(l1) (a1)--(b2) (l4)--(b2)--(l5) (b3)--(l7);
+  \draw[ink,line width=1.05pt]
+    (l0)--(b0)--(a0)--(r)--(a1)--(b3)--(l6)
+    (a0)--(b1) (l2)--(b1)--(l3);
+  \foreach \i in {1,4,5,7}
+    \draw[ink!50,fill=white] (l\i) +(-.085,-.085) rectangle +(.085,.085);
+  \foreach \i in {0,2,3,6}
+    \fill[ink] (l\i) +(-.095,-.095) rectangle +(.095,.095);
+  \foreach \v in {a1,b0,b2,b3}
+    \draw[ink!65,fill=white] (\v) circle (2.2pt);
+  \foreach \v in {r,a0,b1}
+    \filldraw[draw=white,fill=ochre,line width=.7pt] (\v) circle (3.6pt);
+  \fill[ink] (.41,.07) rectangle ++(.18,.18);
+  \node[anchor=west] at (.68,.16) {4 occupied leaves};
+  \fill[ochre] (3.93,.16) circle (3.1pt);
+  \node[anchor=west] at (4.09,.16) {3 active forks};
+  % Row i, column j gives the receiving cohort i+j modulo four.
+  \node at (11.63,3.51) {Depth $j$};
+  \node[rotate=90] at (8.13,1.51) {Source cohort $i$};
+  \foreach \j in {0,1,2,3}{
+    \node at (9.98+1.10*\j,2.96) {$\j$};
+    \node at (9.02,2.38-.58*\j) {$\j$};
+  }
+  \foreach \i in {0,1,2,3}{
+    \foreach \j in {0,1,2,3}{
+      \pgfmathtruncatemacro{\dest}{mod(\i+\j,4)}
+      \ifnum\dest=0
+        \node[fill=pine,text=white,minimum width=1.06cm,minimum height=.54cm]
+          at (9.98+1.10*\j,2.38-.58*\i) {\bfseries\dest};
+      \else
+        \node[fill=ink!6,minimum width=1.06cm,minimum height=.54cm]
+          at (9.98+1.10*\j,2.38-.58*\i) {\dest};
+      \fi
+    }
+  }
+  \node at (11.63,.01) {Slot cohort $i+j\bmod 4$};
+\end{tikzpicture}
+\caption{Counting and sharing forks. In (a), the occupied root and
+three active forks account for the four occupied leaves in
+\eqref{eq:count}. In (b), the shaded zeros trace all contributions
+to cohort zero. Each source contributes a single depth, so no slot
+can contain both a node and its descendant. For $r=5$ we first
+split off one thin strip at a time, producing a comb.}
+\label{fig:slots}
+\end{figure}
+
+\term{Balancing the loads}
+Within one slot write $P_i=\sum_u p_u^i$ and call $P_1$ its load.
+At depth $j$ each new node contributes $4^{-j-1}$ to the load.
+Measured in these units the old integer loads must be multiplied
+by four. Within a class of slots, distribute the $nM2^j$ new units
+so that the resulting loads differ by at most one, assigning the
+ceilings to the earliest slots.
+
+To see that this is possible, suppose the old minimum is $l$.
+The new mean is at least $4l+4$ for both seeds below, while the
+old maximum after multiplication is at most $4l+4$. Thus every
+slot can be filled to the floor or ceiling of the new mean.
+The final spread is at most $4^{-D}$. Summing over depths gives
+the limiting $i$th power sum per root and the limiting load per
+slot under this balancing rule,
+\begin{equation}\label{eq:mom}
+ \sum_{j\ge0}2^j4^{-i(j+1)}=\frac1{4^i-2},
+ \qquad P_1\longrightarrow \frac n{2t}.
+\end{equation}
+
+\term{Four}
+Label the roots $0,\ldots,7$ by their binary vectors in $\F_2^3$.
+The planes $\Planes$ are the 14 four-subsets of sum zero. Every
+triple has a unique completion. Among five points, two of the ten
+pairs must have the same difference, since there are only seven
+nonzero differences. These pairs are disjoint and form a plane.
+The plane-free set $\{0,1,2,4\}$ shows that the capacity is exactly
+four. Since $2e_2=P_1^2-P_2$, balancing minimizes the sum of squares
+of the loads while leaving the total second moment fixed.
+Adding the planes to the crossings gives the limiting scaled cost
+\begin{equation}\label{eq:phi}
+ \frac{24(4+t)^3}{8^4}
+ \left[14+\frac12\left(\frac{16}{t}-\frac8{14}\right)\right]
+ =\Ph(t).
+\end{equation}
+The sign of $\Ph'(t)$ is the sign of
+$3(9/112)t^2+2(3/64)t-4(3/64)$. Its positive zero is $t_0$.
+After taking the depth limit, let rational $t$ approach $t_0$.
+The strict decimal bound already holds at $t=70865378927827/10^{14}$.
+
+\term{Six}
+Use the 132 hexads of an $S(5,6,12)$, listed in Appendix~\ref{app:seeds}.
+Every seven-set contains a hexad and some six-sets contain none.
+Here exact balancing loses a small saving. In the identity
+$6e_3=P_1^3-3P_1P_2+2P_3$, the negative mixed term rewards putting
+a slightly higher load in slots containing the largest forks.
+We therefore keep the cohort shift but use two classes of slots, with
+\[
+ M=13000,\qquad D=128,\qquad B=7917=4000+3917 .
+\]
+The first 4000 slots in each cohort (class A) receive depth zero and
+depths $j\ge7$. The other 3917 (class B) receive depths $1$ through $6$.
+At each depth equalize the loads within the receiving class as above.
+Class A starts with $12M/4000=39$ nodes per slot and still has equal
+loads when it resumes. Class B starts empty and receives consecutive
+levels. After the first active step in either class, each subsequent
+active step thus begins with a spread of at most one in the previous
+units, and the new mean increment exceeds four. In particular, all
+increments are nonnegative.
+
+For an exact count start each slot with integers $(U,V,T)=(0,0,0)$.
+When it receives $k$ nodes at a level, including $k=0$ on idle levels,
+replace these by
+\[
+ (4U+k,\,16V+k,\,64T+k).
+\]
+After $D$ steps the power sums are $U/4^D,V/16^D,T/64^D$.
+Sum over the $B$ slots of one cohort, retaining the product $UV$
+within each slot. With $H=D(6M+2B)$ and $X=12MD$ we obtain the
+following finite bound, where the last term inside braces accounts
+for repeated leaves.
+\begin{equation}\label{eq:six}
+ c_6\le H^5\left\{\frac{720D}{X^6}
+ \left[132M+\frac{\sum (U^3-3UV+2T)}{6\cdot64^D}\right]
+ +\frac{15}{X2^D}\right\}<1062.475139 .
+\end{equation}
+
+\subsection{Five by peeling strips}\label{sec:comb}
+At three active nodes a five-edge can use both children of two nodes
+and just one child of the third. We can decide which child to take
+after seeing all three masses. A comb makes this choice particularly
+effective. Each fork splits off a thin strip of the same mass, so we
+can omit the largest of the three remainders.
+
+Take $L$ divisible by $1000$, $M=L^2$, and put
+\[
+ m=714/1000,\qquad t=1178/1000,\qquad \delta=1/L.
+\]
+Use $M$ isolated roots of mass one and $mM$ copies of the 13-point
+99-edge seed $\mathcal S$ of capacity six in Appendix~\ref{app:seeds}.
+In hexadecimal order $0,\ldots,\mathtt c$ give its roots masses
+\[
+ (x_i)=\frac1{1000}(222,205,241,224,246,257,204,241,224,271,210,246,284).
+\]
+Write $A=1+m\sum_i x_i$, so $X=AM$. Each root has mass at most one
+and consists of whole strips. Peel off a strip of mass $\delta$
+at each step until one strip remains. Refine
+every strip, including the last one, by $D$ equal binary levels.
+
+\term{Random assignment of slots}
+Assign nodes to $S=tM$ slots in parent-first order, each time choosing
+uniformly with fresh randomness among slots unused by ancestors.
+There are at least $S-L-D$ choices, assumed positive. For any three
+specified nodes the probability of sharing a slot is at most
+$(S-L-D)^{-2}$. Indeed, condition on the full past just before exposing
+the second node and again before exposing the third. This argument
+also allows the nodes to have common ancestors.
+
+For each triple of nodes in a slot, mark one of them. Take a single
+designated child there and both children at the other two nodes. Cover every
+transversal
+of those five parts. Among three peeling nodes mark the one with
+largest remaining mass and take its strip. In a mixed triple mark
+a peeling node and take its strip. For three refinement nodes mark
+any one and take its left half. Break ties in a fixed order. If all
+three nodes were active, they would supply a transversal. Thus the
+capacity is
+\[
+ H=M(1+6m+2t).
+\]
+
+\term{The cost of three peels}
+If a peel leaves mass $x$, the pair mass at that node is $\delta x$.
+The cost of a triple of such nodes is $\delta^3$ times the product of
+the two smallest remainders. Since this product is increasing in each
+coordinate, we obtain an upper bound by averaging over boxes.
+Replace each lower endpoint $x$ by its interval
+$[x,x+\delta]$, include the final strips and repeated indices in the
+upper sum, and divide the ordered integral by six. Sorting by the
+largest coordinate gives a total at most $M^3 I/6$, before we
+account for the probability of sharing a slot, where
+\begin{align*}
+ H_0(z)&=1+m\sum_i\ind_{\{z\le x_i\}},\\
+ I&=3\int_0^1 H_0(z)\left(\int_0^z yH_0(y)\,dy\right)^2 dz .
+\end{align*}
+Here $H_0(z)$ counts roots reaching height $z$, per $M$.
+Twice the inner integral is $z^2+m\sum_i\min(z,x_i)^2$.
+Between consecutive distinct breakpoints in $\{0,1\}\cup\{x_i\}$
+the outer integrand is thus a quartic. Integrating piece by piece
+and writing $MC_0$ for the unordered seed cost, we obtain
+\[
+ I=\frac{107388549663943150601703}{156250000000000000000000},
+ \qquad
+ C_0=m\sum_{e\in\mathcal S}\prod_{i\in e}x_i
+ =\frac{25657067851126341}{500000000000000000}.
+\]
+
+\term{Refinements and repetitions}
+In units of $M$, the peeling markers have total mass at most $A$.
+The pair masses sum to at most $P=(1+m\sum_i x_i^2)/2$, with at most
+$R=A/(2L)$ coming from refinements. Both pair bounds follow by summing the identity
+$2ab=(a+b)^2-a^2-b^2$. In either kind of mixed triple we can put the
+peeling marker first and a refinement pair last, leaving an arbitrary
+pair in the middle. Thus $APR$ covers both
+mixed cases in units of $M^3$. The refinement markers sum to $DA/2$
+per $M$, giving a further bound $DAR^2/2$. Consequently the expected
+scaled cost is at most
+\begin{equation}\label{eq:finitecomb}
+ \frac{120(1+6m+2t)^4}{A^5}
+ \left[C_0+\frac{I/6+APR+DAR^2/2}{(t-(L+D)/M)^2}\right]
+ +\frac{10H^4}{AML2^D}.
+\end{equation}
+At $L=10^9$, $D=256$ this is below $164.239615$, including the cost
+of repeated leaves. Some slot assignment attains at most the average.
+Taking instead $D=L\to\infty$ through multiples of 1000 gives
+\[
+ c_5\le\frac{120(1+6m+2t)^4}{A^5}
+         \left(C_0+\frac{I}{6t^2}\right)<164.239612 .
+\]
+This completes the proof of Theorem~A.
+
+\section{Optimality in the weighted affine model}\label{sec:optimal}
+Could unequal roots or uneven splits improve the four-uniform
+construction? A direct comparison of slot loads runs into trouble
+when one fork alone exceeds the desired average. We replace the
+quadratic contribution of a fork by a function that becomes constant
+above that threshold. This separates the slots from the trees and
+reduces the remaining question to an inequality on one affine seed.
+
+\begin{Aprime}[Weighted affine optimum]
+Use $m$ copies of the plane system on $\F_2^3$, $s$ isolated roots,
+arbitrary nonnegative root masses and arbitrary binary refinements.
+Include all plane transversals and all collisions of two distinct nodes
+in each of $b$ antichain slots, as in Section~\ref{sec:tree}.
+Charge $H=4m+s+b$. Normalize total mass $X$ by $X/H=8/(4+t_0)$.
+If the leaf masses satisfy $\sum_\ell x_\ell^2=o(H)$, the infimum
+over these sequences of the lower limit of the scaled cost
+$24H^3 C/X^4$ is $\Ph(t_0)$, where $C$ is the unordered edge mass.
+\end{Aprime}
+This theorem concerns a fixed charge and fixed edge rules.
+It leaves the unrestricted value of $c_4$ open.
+
+\subsection{From slots to bounded root masses}
+Set $\lambda=48/7+W$, so $W^2-2W=144/7$, and define
+\[
+ F(p)=Wp-p^2/2+(p-W)_+^2/2,\qquad
+ h(x)=Wx^2/2-x^4/28-\lambda x,
+\]
+where $u_+=\max(u,0)$. For any slot of load $L=\sum p_u$,
+\begin{equation}\label{eq:potential}
+ \frac{L^2-\sum p_u^2}{2}\ \ge\ \sum F(p_u)-W^2/2.
+\end{equation}
+To see this, expand both sides and cancel the common terms. What
+remains is $(L-W)^2\ge\sum(p_u-W)_+^2$. If any summand is positive,
+$L-W$ dominates the sum of all positive excesses.
+
+The right side of \eqref{eq:potential} lets us regroup the forks by
+root. The next lemma associates a bounded mass to each root, however
+large its original mass. The fact that the mass can only decrease
+will be important when we put the planes back.
+
+\begin{lemma}\label{l:tree}
+For any finite binary tree of mass $x$ there is a $y\in[0,\min(x,5)]$
+such that
+\[
+ \sum_{u\ {\rm internal}} F(p_u)-\lambda x
+                 +\frac W2\sum_{\ell\ {\rm leaf}}x_\ell^2\ge h(y).
+\]
+\end{lemma}
+\begin{proof}
+For $x\le5$ we take $y=x$. The leaf case is immediate. At a fork of
+masses $a,b$, add the two inductive inequalities and use
+$F(ab)\ge Wab-(ab)^2/2$. The required comparison of fourth powers
+is exactly
+\begin{equation}\label{eq:fork}
+ (a+b)^4-a^4-b^4-14a^2b^2=4ab(a-b)^2.
+\end{equation}
+
+\smallskip
+\noindent\emph{Larger masses.}
+For a leaf of mass $x>5$ take $y=0$, since $Wx/2>\lambda$.
+At a fork of mass $x>5$ with $a\ge b$, retain the $y$ supplied by
+the larger child. We need only show that the contribution of the
+smaller child together with $F(ab)$ is nonnegative. If $ab\ge W$,
+the constant value $F(ab)=W^2/2$ suffices by the inequality
+\[
+ h(z)+W^2/2\ge0\qquad(0\le z\le5).
+\]
+Otherwise $b<\sqrt W<5/2$. The smaller child has $y=b$ and
+$F$ is nondecreasing. As $(5-b)b\le ab<W$, it suffices that
+\[
+ h(b)+W(5-b)b-((5-b)b)^2/2\ge0\qquad(0\le b\le5/2).
+\]
+
+\smallskip
+\noindent\emph{Checking the two signs.}
+We give rational lower bounds so that the check is exact. Put $w=141/25<W$ and
+$\lambda_+=1251/100>\lambda$. Lower bounds for the first expression
+and the second divided by $b>0$ are respectively
+\[
+ w^2/2-\lambda_+z+wz^2/2-z^4/28,\qquad
+ 5w-\lambda_+-(w+25)b/2+5b^2-15b^3/28.
+\]
+Divide each interval into five equal pieces and parametrize each
+piece affinely by $v\in[0,1]$. For $\sum_{j=0}^n a_jv^j$ the Bernstein
+coefficients are $\sum_{j\le i}a_j\binom ij/\binom nj$,
+$0\le i\le n$. Their minima over the pieces are $50661/70000$ and
+$1509/5600$, respectively. Since the Bernstein basis is nonnegative
+and sums to one, these are lower bounds on the respective polynomials.
+At $b=0$ the undivided expression vanishes.
+\end{proof}
+
+\subsection{The affine inequality}
+Write $E(y)=\sum_{e\in\Planes}\prod_{i\in e}y_i$ for the unordered
+mass of the plane transversals. We now balance this mass against the
+eight root contributions. The equality case to keep in view is the
+assignment of unit mass to every root.
+
+\begin{lemma}\label{l:poly}
+On $[0,5]^8$ we have
+\[
+ E(y)+\sum_{i=0}^7 h(y_i)+2W^2\ge0.
+\]
+\end{lemma}
+\begin{proof}
+The left side vanishes at $\mathbf1$. Subtract that value and use
+$W^2-2W=144/7$. The only remaining occurrence of $W$ is in
+$(W/2)\sum_i(y_i-1)^2$. It therefore suffices to certify
+\begin{equation}\label{eq:poly}
+ Q(y)=E(y)-\frac{96}7-\frac1{28}\sum_i y_i^4
+ -\frac{48}7\sum_i(y_i-1)+\frac{141}{50}\sum_i(y_i-1)^2\ge0 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Reduction to simplices.}
+The rational coefficient in \eqref{eq:poly} lets us carry out the
+entire subdivision test using integer lower bounds. Sorting the coordinates
+places the domain in a single simplex, but may change the plane
+system. Applying all $8!$ permutations to the planes and removing
+duplicates gives 30 systems. For each system the ordered
+domain is the simplex with vertices $V_i=(0^i,5^{8-i})$, $0\le i\le8$,
+where exponents denote repetitions.
+
+\smallskip
+\noindent\emph{A lower bound on each simplex.}
+Polarize $Q$ to a symmetric function of four vector arguments, affine
+in each. For each monomial, pad the product to degree four with
+factors of one and average over the 24 assignments of its factors
+to the arguments. On the diagonal this gives $Q$. The advantage is
+that expanding all four arguments in barycentric coordinates gives
+a convex combination of values on four-tuples of vertices.
+It is therefore enough to certify that all these values are nonnegative.
+
+We store the values on the $\binom{12}4=495$ four-multisets of
+vertices, multiplied by $24\cdot700\cdot5^4\cdot2^{12}$. The initial
+entries are integers. If all entries are nonnegative, the simplex
+is certified.
+
+\smallskip
+\noindent\emph{Subdivision and rounding.}
+A negative entry need not indicate that the polynomial itself
+takes a negative value. When such an entry occurs, split the simplex
+as follows, keeping the vertex indices unchanged in the children. Write
+$\sigma_i$ for the sum of the coordinates of $V_i$.
+\begin{itemize}
+\item If there are vertices on both sides of $\sigma=8$, take the
+first with $\sigma_i>8$ and the last with $\sigma_j<8$. Cut their
+edge at $\sigma=8$.
+\item Otherwise take the lexicographically first multiset attaining
+the least stored value. Bisect a longest edge among its vertices,
+taking the first pair in lexicographic order in a tie.
+\end{itemize}
+Replace $V_i$ by the cut point in one child and $V_j$ in the other.
+The two children cover the original simplex. To update entries for
+a replacement $V_i\gets(aV_i+bV_j)/(a+b)$, perform four simultaneous
+passes. On pass $k=1,\ldots,4$, for each multiset $S$ containing at
+least $k$ copies of $i$, use the preceding array $U$ to set
+\[
+ U_{\rm new}(S)=
+ \left\lfloor\frac{aU(S)+bU(S-\{i\}+\{j\})}{a+b}\right\rfloor .
+\]
+Leave the other entries unchanged. This interpolates one occurrence
+per pass. Rounding down preserves lower bounds because the weights
+are nonnegative. Vertices themselves remain exact rationals.
+
+The recursion on the 30 systems ends with $19\,692$ certified
+simplices, at maximum depth 15. Appendix~\ref{app:verify} gives
+the replay instructions.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem A$'$]
+By Lemma~\ref{l:tree} we may associate a bounded mass to every
+root. Replacing the original masses by these smaller ones can only
+decrease the plane polynomial, which is coordinatewise nondecreasing.
+Apply Lemma~\ref{l:poly} to each seed and use $h(y)\ge-W^2/2$ for
+each isolated root. The resulting penalties account for four units
+per seed and one per isolated root. Summing \eqref{eq:potential}
+adds one unit per slot, giving
+\[
+ C+\frac W2\sum_\ell x_\ell^2\ge\lambda X-HW^2/2 .
+\]
+Multiply by $24H^3/X^4$. With the prescribed normalization the
+right side becomes $\Ph(t_0)$, and the leaf term tends to zero.
+
+\smallskip
+\noindent\emph{Attainment in the limit.}
+The balanced trees of \eqref{eq:phi} have squared leaf
+sum $8MD\,2^{-D}$ before rescaling. Rescale to the prescribed $X/H$
+and take a diagonal sequence with $t\to t_0$. This gives equality
+in the limit, also if one includes the repetition penalty.
+\end{proof}
+
+\subsection{What if some slots are underused?}
+The fixed charge in Theorem~A$'$ counts even an almost empty slot
+as a full unit. To work with the independence number itself we will
+charge such a slot in proportion to its load. The issue is whether
+these charges can all be realized in a single independent set.
+
+Represent affine root
+$v$ by $(1,v)$ in its seed's own four-dimensional binary summand.
+Give each isolated root its own free direction. Write $\operatorname{rk}$
+for rank in this direct sum. The four-element bases in each affine
+summand are exactly the plane-free four-sets.
+
+\begin{prop}[True independence number]\label{p:alpha}
+In the model of Theorem~A$'$, let $\alpha$ be the independence number
+of the finite graph on distinct leaves, including zero-mass leaves,
+with just the plane and collision edges. Normalize $X/\alpha=8/(4+t_0)$.
+Suppose every root set $U$ satisfies
+\[
+ \sum_{v\in U} x_v^2\le W\operatorname{rk}(U).
+\]
+It suffices that the normalized masses be at most $\sqrt{W/2}$ on
+affine roots and $\sqrt W$ on isolated roots. For slot loads $L_i$
+put $z_i=\min(1,2L_i/W)$ and $Z=\sum_i z_i$. Then
+\[
+ \alpha\ge4m+s+\lceil Z\rceil,\qquad
+ C+\frac W2\sum_\ell x_\ell^2\ge\lambda X-\alpha W^2/2 .
+\]
+In particular, if $\sum_\ell x_\ell^2=o(\alpha)$, then
+$\liminf 24\alpha^3C/X^4\ge\Ph(t_0)$.
+\end{prop}
+\begin{proof}
+The basis $\{0,1,2,4\}$ and its complement partition each affine
+seed, so a subset has rank at least half its size. This proves
+sufficiency of the mass bounds. For a set $J$ of slots let $U$ be
+all roots supplying them. Telescoping once per root gives
+\[
+ \sum_{i\in J}z_i\le\frac2W\sum_{i\in J}L_i
+ \le\frac1W\sum_{v\in U}x_v^2\le\operatorname{rk}(U).
+\]
+The integer deficit $|J|-\operatorname{rk}(U)$ is at most
+$\sum_{i\in J}(1-z_i)\le b-Z$. Give every slot access to the same
+$b-\lceil Z\rceil$ independent dummy vectors in new directions.
+Every nonempty family of slots now sees rank at least its size.
+
+\smallskip
+\noindent\emph{Choosing representatives.}
+We show that the slots admit independent representatives by
+induction on the number of slots, the cases zero and one being immediate.
+Match any nonempty proper subfamily attaining equality first.
+Its representatives span all its available vectors. In the quotient
+by this span the rank condition for each remaining subfamily follows
+by adjoining the tight subfamily before projecting. If no such tight
+subfamily exists, match one slot to any nonzero vector and project
+it away. Each remaining nonempty subfamily can afford the loss of
+one dimension.
+
+Discard the dummies. At least $\lceil Z\rceil$ slots still have
+representatives. Extend the corresponding roots to bases in all
+summands. For each represented root choose two leaves separated at a
+node in its assigned slot, and choose one leaf at every other basis
+root. The only active nodes are the selected ones in distinct slots.
+The support contains no plane. This proves the bound on $\alpha$.
+
+\smallskip
+\noindent\emph{Charging by load.}
+In \eqref{eq:potential} replace the slot penalty $W^2/2$ by
+$z_iW^2/2$. For $z_i=1$ nothing changes. Otherwise
+$\sum_{u\in i} F(p_u)\le WL_i=z_iW^2/2$, and the collision cost
+is nonnegative. Summing as in Theorem~A$'$ gives
+\[
+ C+\frac W2\sum_\ell x_\ell^2
+ \ge\lambda X-(4m+s+Z)W^2/2\ge\lambda X-\alpha W^2/2 .
+\]
+Multiplying by $24\alpha^3/X^4$ proves the scaled assertion.
+\end{proof}
+\term{Sharpness}
+The balanced trees attain this limit. Before rescaling, their loads
+tend uniformly to $4/t_0=W$. Thus eventually every $z_i=1$ and the
+same matching gives $\alpha=4m+b$. The normalizing factor tends
+to one, so the mass bounds hold after rescaling.
+
+\term{Unit roots}
+For $m$ affine seeds with unit roots and no isolated roots this recovers
+$\liminf 24\alpha^3 C/(8m)^4\ge\Ph(t_0)$ if
+$\sum_\ell x_\ell^2=o(m)$. Indeed $\alpha\ge4m$ by choosing one leaf
+per basis root. If $\alpha<6m$, the normalizing factor
+$\alpha/((4+t_0)m)$ is below $3/2<\sqrt{W/2}$, and scaling leaves
+the ratio unchanged. For $\alpha\ge6m$ the $14m$ planes alone give
+$24\cdot6^3\cdot14/8^4>\Ph(t_0)$.
+
+\term{Individual edge deletions}
+Still with unit roots and no isolated roots, the roots supplying
+slots $J$ have rank at least $\sum_{i\in J}L_i$, since each root
+supplies pair mass at most $1/2$.
+If every load is at least three,
+deleting any one collision edge destroys the capacity bound $4m+b$.
+To see this, force its four leaves and reserve its slot. If they lie in one root,
+reserve also the slot of the fork separating the two pairs. This is
+a different slot by incomparability. These are all the active forks
+on the forced leaves. Modulo the one or two forced roots, any $j\ge1$
+of the remaining slots see rank at least $3j-2\ge j$. We can therefore match
+these slots,
+complete the root bases and choose leaves as above. Exactly one slot
+has two active nodes. Their four children each contain one selected
+leaf, so the only edge on the resulting $4m+b+1$ leaves is the
+prescribed collision.
+
+If every load is at least five, deleting any one plane transversal
+also destroys the capacity bound. Force its four leaves and one leaf at a fifth
+root in
+the same seed. This support contains exactly one plane, since two
+distinct planes meet in at most two points. Project away this seed.
+Any $j\ge1$ slots still see rank at least $5j-4\ge j$, so all slots
+can be filled on the other seeds. Again there are $4m+b+1$ leaves
+with just the prescribed edge.
+
+\section{Sharpness and stability of biased links}\label{sec:sharp}
+A quartet with three vertices on one side tests how often a color
+occurs around a single vertex on the other side. A rectangle tests
+the two sides together. The key to sharpness is to combine the two
+tests in a single identity whose nonnegative terms also describe
+near equality. We begin by seeing what these tests ask of the bit rule.
+
+Every five-set in a Giraud cover contains an edge. Unless four
+vertices lie on one side, we may transpose if necessary and look at
+three rows and two columns. Two rows have the same product on those
+columns, giving an even rectangle.
+
+There are three types of uncovered quartets to check for the bit
+rule. An $AAAB$ contains both $AAA$ and $AAB$. An $ABBB$ contains
+$BBB$, and two of the three entries in its row must agree. Finally,
+an odd rectangle has exactly one equal row and also contains $AAB$.
+Each type therefore sees both colors. The last case illustrates why
+the cover alone does not determine the coloring. A column flip can
+switch the designated row while preserving all rectangle products.
+For example, flipping column $j$ gives
+\[
+ \begin{array}{c|cc|c}
+       & b&j &\text{designated }ABB\\ \hline
+ a & +&+ & \text{yes}\\
+ i & +&- & \text{no}
+ \end{array}
+ \qquad\qquad
+ \begin{array}{c|cc|c}
+       & b&j &\text{designated }ABB\\ \hline
+ a & +&- & \text{no}\\
+ i & +&+ & \text{yes}
+ \end{array}
+\]
+On a single odd rectangle either choice works. The issue is consistency.
+The same column occurs in many rectangles, and a switch made for one
+of them changes the rule on all the others containing that column.
+We will show that near equality forces these choices to agree up to
+a negligible number of errors.
+
+\subsection{One identity for all splits}
+\begin{proof}[Proof of the sharp bound in Theorem B]
+Take both sides nonempty for the finite estimate.
+Draw vertices independently with replacement from the indicated sides.
+Extend the designated-color indicator by one on repeated pure triples
+and zero on repeated mixed triples. Write $X,Y,U(a,i,b),V(b,j,a)$
+for its $AAA,BBB,AAB,BBA$ values, respectively, with $a,i\in A$,
+$b,j\in B$. Denote their means by $x,y,u,v$. At $(a,b)$ put
+$d=\E_i U(a,i,b)$, $e=\E_j V(b,j,a)$.
+
+Consider first a quartet of type $AAAB$, and let $k$ count its
+designated mixed triples. Checking
+$k=0,1,2,3$ gives $X+k\ge1+\frac23\binom k2$ by the hitting
+condition. On repetitions $X=1$ and $k=0$ or $2$, so the inequality
+still holds. Each of the three pair products in
+the binomial has mean $\E d^2$. Interchanging sides gives
+\begin{equation}\label{eq:wedge}
+ W_A=x+3u-1-2\E d^2\ge0,\qquad W_B=y+3v-1-2\E e^2\ge0.
+\end{equation}
+
+\smallskip
+\noindent\emph{Coupling the degrees.}
+The wedges constrain each side separately. We couple them using
+odd rectangles. Write $\chi=M(a,b)M(a,j)M(i,b)M(i,j)$ and
+$\rho=\E\chi=\E_{a,i}(\E_j M(a,j)M(i,j))^2$. For signs $F,G$,
+Cauchy--Schwarz first in $j$ and then in $(a,i)$ gives
+\[
+ |\E_{i,j}M(i,j)F(i)G(j)|^2
+ \le\E_{a,i}F(a)F(i)\E_j M(a,j)M(i,j)\le\sqrt\rho .
+\]
+Write $U_1=U(a,i,b)$ and $U_2=U(a,i,j)$ for the two column
+indicators, $V_1=V(b,j,a)$ and $V_2=V(b,j,i)$ for the row indicators.
+The advantage of pairing opposite sides is that, on an odd rectangle,
+$(1-U_1-U_2)(1-V_1-V_2)\le0$. Indeed, a positive product would require
+all four triples to have the same color. Multiply by $1-\chi$ and average. By
+symmetry of the four
+corners this says $\E(1-\chi)(1-2U_1)(1-2V_1)\le0$, choosing the
+indicators at $(a,b)$. Given that corner the term without $\chi$
+factors by independence of $i,j$. In the term with $\chi$, the factors
+other than $M(i,j)$ separate into a fixed sign and signs of $i$ and
+$j$, so the preceding estimate applies. Thus
+\begin{equation}\label{eq:couple}
+ K=(1-2d)(1-2e),\qquad \E K\le\delta=\rho^{1/4}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Accounting for the split.}
+Weight each triple according to how many of its vertices lie on
+the second side. Set $R(s)=x+3su+s^3y+3s^2v$ and $S=d+e-1/2$.
+For $s=1+t$, $t\ge0$, use the scalar coefficients
+\[
+ a=\min(3t,2),\qquad b=3s^2-3-a,\qquad c=3t-a,\qquad g=t^3-3t+a .
+\]
+They are nonnegative, since $b\ge3t+3t^2$ and
+$g=\min(t^3,(t-1)^2(t+2))$. The same two wedge terms now appear for every split.
+\begin{equation}\label{eq:slack}
+\begin{aligned}
+ &R(s)-1-\tfrac32s^2+(1+a/2)\E K\\
+ &\quad=W_A+(1+b)W_B+2\E(d+e-\tfrac12)^2\\
+ &\qquad{}+2b\E(e-\tfrac12)^2+2a\E(de)+cu+gy\ \ge0 .
+\end{aligned}
+\end{equation}
+To verify the identity, separate the change from the balanced case
+as $R(s)-R(1)=a(u+v)+b(y+v)+cu+gy$ and substitute
+\begin{align*}
+ R(1)&=\tfrac52+W_A+W_B+2\E S^2-\E K,\\
+ y+v&=\tfrac12+W_B+2\E(e-\tfrac12)^2,\qquad
+ u+v=\tfrac12(1-\E K)+2\E(de).
+\end{align*}
+Since $1+a/2\le2$, \eqref{eq:couple} gives the finite estimate
+\begin{equation}\label{eq:lean}
+ R(s)+2\delta\ge R(s)+(1+a/2)\delta\ge1+\tfrac32s^2 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Passing to the limit.}
+Order the sides by size, with proportions $p_n\le q_n$.
+For four independent draws from the whole vertex set the probability
+of the cover rule is
+\begin{equation}\label{eq:coverdensity}
+ f(p_n)+3p_n^2q_n^2\rho ,
+\end{equation}
+since a rectangle is even with probability $(1+\rho)/2$.
+Take the correction as zero for an empty side. This differs from
+the distinct-vertex density by at most $6/n$, the probability bound
+for a repetition. For $p>0$ the density hypothesis therefore gives
+$\rho=o(1)$. With $s=q_n/p_n$ the designated density is
+$p_n^3R(s)+O(1/n)$. Multiplying \eqref{eq:lean} by $p_n^3$ proves
+the lower bound. At $p=0$ it is immediate.
+
+To see that the hypotheses are attainable, take independent fair
+matrix signs. Disjoint samples are independent, so the second moment
+method gives the required limiting cover density. In fact the bit rule
+attains the bound on every sequence in the theorem. For $p>0$ the sign test
+with the sign of the row
+mean and the constant column sign gives
+$\E_a(\E_b M(a,b))^2\le\E_a|\E_b M(a,b)|\le\delta$.
+Thus the equal-row fraction tends to $1/2$. At $p=0$ the designated
+density tends to zero.
+\end{proof}
+
+\subsection{Recovering the extremal coloring}
+The identity first restricts the two degrees at a typical matrix
+entry to one of two possibilities. We will recognize the same choice
+from the row alone and from the column alone. Since a random row and
+a random column are independent, the choice must be nearly constant.
+A final consistency argument recovers the column signs.
+
+\begin{proof}[Proof of Theorem B$'$]
+\emph{Step 1. Local equality.}
+Both sides have linear size. In each ordered type an exceptional
+quartet contributes at most 24 orderings out of $\Theta(n^4)$ samples.
+Thus $W_A,W_B\ge-o(1)$ and $\E K\le\delta+o(1)=o(1)$, since
+$1-\chi\le2$ and \eqref{eq:coverdensity} still gives $\rho=o(1)$.
+The equality in \eqref{eq:slack} is algebraic and remains exact.
+For $s=q_n/p_n$ the coefficients stay bounded, and convergence of
+the designated density gives $R(s)=1+\tfrac32s^2+o(1)$.
+The left side of \eqref{eq:slack} is at most $o(1)$ and the right
+side at least $-o(1)$. Hence
+\[
+ \E K=o(1),\qquad W_A,W_B=o(1),\qquad \E S^2=o(1).
+\]
+Only coefficients bounded below by one enter this deduction.
+At $t=0$ all four added coefficients vanish. The coefficient $c$
+is zero up to and including the switch $t=2/3$, and $g$ vanishes
+again at $t=1$. Neither wedge slack nor the square in $S$ disappears
+at any of these values.
+
+Returning to the balanced identity, we find that $R(1)=5/2+o(1)$ and, since
+$\E K=-2\E S+4\E(de)$, also $\E(de)=o(1)$.
+On $[0,1]^2$ the only zeros of $S^2+de$ are
+$(0,1/2)$ and $(1/2,0)$. By compactness and Markov's inequality,
+all but a vanishing fraction of corners lie within $o(1)$ of one
+of these two orientations.
+
+\smallskip
+\noindent\emph{Step 2. A common orientation.}
+To read the orientation from a row we return to the wedge inequality
+before averaging. On an $AAAB$ sample the pointwise wedge slack for $k=0,1,2,3$
+is respectively $X-1,X,X+1/3,X$. Away from exceptions and repetitions
+it is nonnegative, and a failure of $X=\ind_{\{k=0\}}$ costs at least
+one. Since $W_A=o(1)$ and the omitted contribution is $o(1)$, this
+equivalence fails with probability $o(1)$.
+
+For a corner $(a,b)$ let $\epsilon_{ab}$ be that conditional failure
+probability over independent $i,\ell\in A$, and put
+$X_a=\E_{i,\ell}X(a,i,\ell)$. Then
+\begin{equation}\label{eq:orientation}
+ 1-2d(a,b)-\E_i d(i,b)-\epsilon_{ab}
+ \le X_a\le (1-d(a,b))^2+\epsilon_{ab}.
+\end{equation}
+For the lower bound take a union bound over the three mixed triples,
+using $\E_{i,\ell}U(i,\ell,b)=\E_i d(i,b)$. For the upper bound
+drop the condition on $U(i,\ell,b)$. The other two avoidance events
+are independent given $a,b$. Adding the error on both sides lets us
+keep the original independent draws throughout. Markov's inequality
+at threshold $\sqrt{\E\epsilon_{ab}}$ gives $\epsilon_{ab}=o(1)$
+off a vanishing fraction of corners, trivially so for zero mean.
+Moreover, since $e\ge0$,
+\[
+ \E(d-\tfrac12)_+\le\E|d+e-\tfrac12|=o(1).
+\]
+Applying Markov to $\E_i(d(i,b)-1/2)_+$ gives
+$\E_i d(i,b)\le1/2+o(1)$ for almost all $b$.
+
+Consequently $d=o(1)$ implies $X_a\ge1/2-o(1)$ at good corners,
+whereas $d=1/2+o(1)$ implies $X_a\le1/4+o(1)$. The test $X_a>3/8$
+predicts the first orientation from the row alone. Exchanging sides
+gives the test $Y_b<3/8$ from the column alone, with $Y_b$ defined
+analogously. The two tests agree at almost every corner, yet
+their predictions are independent. If their positive probabilities are $P,Q$,
+their disagreement
+$P(1-Q)+(1-P)Q=o(1)$ dominates both $\min(P,1-P)$ and
+$\min(Q,1-Q)$. It follows that the two tests have the same majority outcome and
+that almost all corners have a common orientation.
+
+In the first orientation $u=o(1)$ and $v=1/2+o(1)$.
+The tight wedges give $x=1-o(1)$ and $y=o(1)$. The reverse
+orientation exchanges the sides. For $p<q$ its limiting excess is
+\[
+ q^3+\tfrac32qp^2-p^3-\tfrac32pq^2
+ =(q-p)(p^2+q^2-pq/2)>0,
+\]
+excluding even a subsequence of such reversals. At balance we may transpose
+when necessary, making the choice separately for each $n$.
+
+\smallskip
+\noindent\emph{Step 3. Recovering the column signs.}
+The orientation fixes the pure triples and the $AAB$ triples up to
+$o(n^3)$ errors. To recover $ABB$, first find a sign for each column
+pair and then show that it is the product of two column signs.
+
+For columns $b,j$ put $P_a=M(a,b)M(a,j)$ and $\mu_{bj}=\E_a P_a$.
+Independently sampling a second row shows, including diagonals,
+\[
+ \E_{b,j}\mu_{bj}^2=\E_{a,i,b,j}M(a,b)M(a,j)M(i,b)M(i,j)=\rho .
+\]
+Hence $\E|\mu_{bj}|\le\sqrt\rho=o(1)$, so the two signs each
+occupy $1/2+o(1)$ of the rows for almost every pair.
+Let $r_+,r_-$ be the fractions
+of all rows with $V(b,j,a)=0$ and $P_a=+1,-1$, respectively.
+Two such rows of opposite signs form an odd rectangle. Unless
+exceptional it must have a designated $AAB$, so
+\[
+ 2\E r_+r_-\le2u+o(1)=o(1).
+\]
+Choose $\tau_{bj}$ as the sign with \emph{fewer undesignated rows},
+breaking ties by $+1$. Write $m_0=\min(r_+,r_-)$ and
+$m_1=\max(r_+,r_-)$. Then $\E m_0\le\sqrt{\E r_+r_-}=o(1)$ and
+$\E m_1=1-v-\E m_0=1/2+o(1)$. The prediction
+\[
+ V(b,j,a)=\ind_{\{P_a=\tau_{bj}\}}
+\]
+makes errors on the $m_0$ undesignated rows of the chosen sign
+and on the designated rows of the other sign. Its mean error $\eta$
+therefore satisfies
+\[
+ \eta\le\E\big[m_0+(1+|\mu_{bj}|)/2-m_1\big]=o(1).
+\]
+
+It remains to check that these pairwise choices are consistent.
+A necessary condition for exact factorization is that the signs
+around every triangle multiply to one. We show that almost all
+triangles pass this test.
+
+For three columns take their cyclic pair products $P_1,P_2,P_3$
+in a random row. Their product is one. For each pattern $\sigma$
+of product one, expansion gives
+\[
+ \Pr_a(P=\sigma)=\tfrac18\E_a\prod_{i=1}^3(1+\sigma_iP_i)
+ =\frac{1+\sum_{i=1}^3\sigma_i\E_a P_i}{4}.
+\]
+In particular all four allowable patterns have probability
+$1/4+o(1)$ on almost all column triples.
+Let $\mathcal N$ be the event that the three corresponding signs
+$\tau_i$ have negative product. On $\mathcal N$ the all-opposite
+pattern $\sigma_i=-\tau_i$ has product one. Except for prediction
+errors it gives three undesignated $ABB$ triples. Every distinct
+$ABBB$ is uncovered, so its $BBB$ must then be designated unless
+the quartet is exceptional. The pattern formula bounds the probability from below,
+and a union bound over errors bounds it from above. Thus
+\[
+ \frac{\Pr(\mathcal N)-3\sqrt\rho}{4}
+ \le \Pr(\mathcal N,\ P=-\tau)
+ \le y+3\eta+o(1).
+\]
+Here $\tau=(\tau_1,\tau_2,\tau_3)$ and the last error includes both
+exceptional quartets and repetitions. As $y=o(1)$, this forces
+$\Pr(\mathcal N)=o(1)$ without any independence assumption on $Y$.
+
+We can now turn signs on pairs into signs on individual columns.
+By averaging choose an anchor column $b_0$ in only $o(n^2)$ negative
+triangles. Put $\theta_{b_0}=1$ and $\theta_b=\tau_{b b_0}$ otherwise.
+Every positive anchor triangle gives
+$\tau_{bj}=\tau_{b b_0}\tau_{j b_0}=\theta_b\theta_j$, so this holds
+on all but $o(n^2)$ pairs. For $M'(a,b)=\theta_b M(a,b)$ we obtain
+\[
+ V(b,j,a)=\ind_{\{M'(a,b)=M'(a,j)\}}
+ \qquad\text{on all but }o(n^3)\text{ triples}.
+\]
+This switch preserves every rectangle product. Together with
+$x=1-o(1)$ and $u,y=o(1)$ it proves the claim on all four types.
+\end{proof}
+
+\subsection{The endpoint for arbitrary covers}
+If a color is sparser than the cover, adjoining a few new vertices
+with that color as their link lowers the density. The cost of
+quartets with several new vertices is only of second order.
+
+\begin{prop}[Adjoining vertices]\label{p:endpoint}
+Let $\tau=t(5,4)$. Suppose $D_n$ covers every five-set on $n$
+vertices and has limiting density $d$. Let $L_n$ be a family of
+triples meeting every quartet outside $D_n$, in the sense that the
+quartet contains a member of $L_n$. If $r$ is the lower limit of the
+triple densities, then for every $z>0$,
+\begin{equation}\label{eq:adjoin}
+ \tau(1+z)^4\le d+4rz+6z^2+4z^3+z^4 .
+\end{equation}
+In particular $r\ge\tau$ at $d=\tau$. For $D=d-\tau>0$,
+\[
+ \tau-r\le\sqrt{\frac{3(1-\tau)D}{2}}
+ +\frac D6+\frac{D^{3/2}}{24\sqrt{6(1-\tau)}} .
+\]
+Each conclusion holds separately for each color of an admissible
+coloring.
+\end{prop}
+\begin{proof}
+Adjoin $m=\lfloor zn\rfloor$ vertices. Retain $D_n$, join each
+triple of $L_n$ to each new vertex, and take all quartets with at
+least two new vertices. A five-set with one new vertex is covered
+either by its four old vertices or through one of their triples.
+The other cases are immediate. The exact number of edges is
+\[
+ |D_n|+m|L_n|+\binom m2\binom n2+\binom m3 n+\binom m4 .
+\]
+Divide by $n^4/24$ along a subsequence realizing $r$ and pass to
+the limit at fixed $z$. This proves \eqref{eq:adjoin}, or equivalently
+\[
+ \tau-r\le\frac{D}{4z}+(1-\tau)
+ \left(\tfrac32z+z^2+\tfrac14z^3\right).
+\]
+For $D=0$ let $z\downarrow0$. Otherwise take
+$z=\sqrt{D/(6(1-\tau))}$. Either color alone meets every uncovered
+quartet, so the argument applies to both.
+\end{proof}
+
+If $\tau=5/16$, the square-root order is sharp. For $p=1/2-h$ the
+bit rule gives
+\[
+ f(p)=5/16+3h^2/2+5h^4,\qquad r(p)=5/16-3h/8+O(h^2).
+\]
+This comparison does not determine the best leading constant.
+
+\begin{cor}[Conditional on Wang]\label{c:wang}
+Consider arbitrary five-set covers of limiting density $5/16$
+with admissible colorings. Assuming Wang's Theorem~1 \cite{Wang},
+the sharp lower limit for either color is $5/16$. Assuming his
+Theorem~3, if the designated density also converges to $5/16$,
+then $o(n^4)$ cover edits and $o(n^3)$ triple recolorings suffice
+to obtain a Giraud cover and its bit rule.
+\end{cor}
+\begin{proof}
+Wang's Theorem~1 gives $\pi(K_5^{(4)})=11/16$, hence $\tau=5/16$.
+Apply Proposition~\ref{p:endpoint} and the balanced bit rule.
+
+For stability, Wang's Theorem~3 gives a Giraud cover
+$G_n$ with $|D_n\mathbin{\triangle}G_n|=o(n^4)$. Keep the coloring. Every newly
+inadmissible quartet belongs to $D_n\setminus G_n$.
+To identify the split, put $w=p_nq_n$ for $G_n$. By
+\eqref{eq:coverdensity}, with error at most $6/n$ even for small sides,
+\[
+ o(1)=f(p_n)-5/16+3w^2\rho
+ =(\tfrac14-w)\big[\tfrac32+5(\tfrac14-w)\big]+3w^2\rho .
+\]
+Both terms are nonnegative, forcing first $w\to1/4$ and then
+$\rho=o(1)$. Theorem~B$'$ now applies at balance. The choice of
+orientation and column signs leaves $G_n$ unchanged.
+\end{proof}
+We use \cite{Wang}, version 2 of 27 December 2026. We have not
+independently replayed Wang's external flag algebra certificate.
+
+\subsection{Changing the internal cover}\label{sec:marks}
+Away from balance, it can pay to remove some pure edges and cover
+mixed quartets instead. We use collinearity to choose which triples
+change their role. We will use this modification again for six and eight.
+
+Give each $A$-vertex an independent uniform point label from an
+affine or projective plane with $N$ points and $K$ points per line.
+Take independent fair matrix signs, independent of the labels.
+Mark a triple of $A$ if its labels are \emph{distinct} and collinear.
+We change the cover and the coloring together.
+
+Cover $AAAA$ exactly when zero or four constituent triples
+are marked. Cover $AAAB$ exactly when its $AAA$ is marked.
+Keep $BBBB$ and the even rectangles, with no $ABBB$ edges.
+Designate the unmarked $AAA$ and the equal-row $ABB$.
+
+\begin{lemma}\label{l:mark}
+Every uncovered quartet has both colors and every five-set contains
+an edge. For side masses $a,b$, the ordered quartet and designated
+triple masses are
+\begin{align}
+ B(a,b)&=a^4+b^4+3a^2b^2+4\eta a^3\big[b-a(1-\xi)\big],
+                 \label{eq:marked}\\
+ D(a,b)&=a^3(1-\eta)+\tfrac32ab^2,\qquad
+ \eta=\frac{(N-1)(K-2)}{N^2},\quad \xi=\frac{2K-3}{2N}.\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+An uncovered pure $A$ quartet has both marked and unmarked triples.
+In an uncovered $AAAB$ the $AAA$ is unmarked, so the bit-rule
+argument still applies. The other mixed types are unchanged. In a five-set with
+four $A$-vertices and one $B$-vertex,
+a missing pure edge supplies a marked triple. With two or three
+$A$-vertices the even rectangle suffices, and four $B$-vertices
+give a pure edge.
+
+It remains to consider five $A$-vertices. With at most three labels, four vertices
+can be chosen with at most two labels. With four labels, write the
+multiset as $x,x,y,z,w$. To avoid a pure edge, $x$ must be collinear
+with each pair among $y,z,w$, giving a four-label edge. On five
+distinct labels, four on a line suffice. Otherwise there are at most
+two marked triples, since two must meet in exactly one point and
+a third cannot meet each in at most one point. They lie in at most
+four of the five quartets.
+
+\smallskip
+\noindent\emph{Counting the changes.}
+A specified triple is marked with probability $\eta$. Given a mark,
+a fourth point off the line gives exactly one mark, and a repeated
+label gives two. Every other choice gives four.
+Giving each mark weight one half in the two-mark case, we find that
+a pure $A$ quartet is missed with probability
+$4\eta((N-K)/N+3/(2N))=4\eta(1-\xi)$. This proves the formulas.
+\end{proof}
+
+\term{The Pareto counterexample}
+Take $(a,b)=(2/5,3/5)$ and the affine plane $\F_7^2$, so
+$(N,K)=(49,7)$. Formula~\eqref{eq:marked} gives
+\[
+ B=\frac{4915769}{14706125}<0.3351368=f(19/50),\qquad
+ D=\frac{16423}{60025}<0.27398=r(19/50).
+\]
+The same variance argument on disjoint samples gives simultaneous
+convergence of both densities, proving the last assertion of
+Theorem~B. As Figure~\ref{fig:curve} illustrates, the conditional
+endpoint in Corollary~\ref{c:wang} does not extend to the entire
+Giraud curve. The unrestricted tradeoff away from balance remains open.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[diagram,x=.95cm,y=.95cm]
+  % Left: (10(f-.30),14r). Right: (3600(f-.334),4000(r-.2734)).
+  % Cubic Hermite segments use the values and derivatives of (f,r).
+  % On the left p=0,.05,...,.50 with an extra knot at .38.
+  % On the right p=.3788,.38,.3832. The vertical cubic is exact.
+  \node[font=\small\bfseries] at (3.55,5.14) {Giraud covers};
+  \foreach \x/\lab in {0/0.30,2/0.50,4.5/0.75,7/1.00}{
+    \draw[guide] (\x,0)--(\x,4.70);
+    \node[below] at (\x,-.04) {$\lab$};
+  }
+  \foreach \y/\lab in {0/0,1.4/0.1,2.8/0.2,4.2/0.3}{
+    \draw[guide] (0,\y)--(7.12,\y);
+    \node[left] at (-.03,\y) {$\lab$};
+  }
+  \draw[axis] (0,4.70)--(0,0)--(7.12,0);
+  \node[rotate=90] at (-1.03,2.34) {Triple density $r$};
+  \node at (3.55,-.81) {Cover density $f$};
+  \draw[ink,line width=1.1pt] (7.0000000,0.0000000)
+.. controls (6.3333333,0.3500000) and (5.7415625,0.6650000) ..
+(5.2128125,0.9493750)
+.. controls (4.6840625,1.2337500) and (4.2183333,1.4875000) ..
+(3.8050000,1.7150000)
+.. controls (3.3916667,1.9425000) and (3.0307292,2.1437500) ..
+(2.7128125,2.3231250)
+.. controls (2.3948958,2.5025000) and (2.1200000,2.6600000) ..
+(1.8800000,2.8000000)
+.. controls (1.6400000,2.9400000) and (1.4348958,3.0625000) ..
+(1.2578125,3.1718750)
+.. controls (1.0807292,3.2812500) and (0.9316667,3.3775000) ..
+(0.8050000,3.4650000)
+.. controls (0.6783333,3.5525000) and (0.5740625,3.6312500) ..
+(0.4878125,3.7056250)
+.. controls (0.4360625,3.7502500) and (0.3908240,3.7933000) ..
+(0.3513680,3.8357200)
+.. controls (0.3250640,3.8640000) and (0.3013333,3.8920000) ..
+(0.2800000,3.9200000)
+.. controls (0.2266667,3.9900000) and (0.1882292,4.0600000) ..
+(0.1628125,4.1343750)
+.. controls (0.1373958,4.2087500) and (0.1250000,4.2875000) ..
+(0.1250000,4.3750000);
+  \fill[ink] (7,0) circle (2pt) (.125,4.375) circle (2pt);
+  \node[above left,fill=white] at (7.12,.60) {$p=0$};
+  \draw[ink!60,thin] (.21,4.375)--(.85,4.53)--(1.10,4.53);
+  \node[right,fill=white] at (1.10,4.53) {Balance $(5/16,5/16)$};
+  \filldraw[fill=pine,draw=white] (.351368,3.83572) circle (2.8pt);
+  \draw[pine,thin] (.49,3.85)--(1.10,3.85);
+  \node[right,text=pine,fill=white] at (1.10,3.85) {$p=19/50$};
+  \begin{scope}[shift={(9.07,0)}]
+    \node[font=\small\bfseries] at (2.70,5.14) {Detail near $p=19/50$};
+    \foreach \x/\lab in {0/0.3340,1.8/0.3345,3.6/0.3350,5.4/0.3355}{
+      \draw[guide] (\x,0)--(\x,4.8);
+      \node[below] at (\x,-.04) {$\lab$};
+    }
+    \foreach \y/\lab in {0/0.2734,1.2/0.2737,2.4/0.2740,3.6/0.2743,4.8/0.2746}{
+      \draw[guide] (0,\y)--(5.4,\y);
+      \node[left] at (-.03,\y) {$\lab$};
+    }
+    \draw[axis] (0,4.8)--(0,0)--(5.4,0);
+    \node at (2.70,-.81) {Cover density $f$};
+    \begin{scope}
+      \clip (0,0) rectangle (5.4,4.8);
+      \draw[ink,line width=1.1pt] (5.8070097,0.8647187)
+.. controls (5.2321513,1.3501120) and (4.6606464,1.8352000) ..
+(4.0924800,2.3200000)
+.. controls (2.5773696,3.6128000) and (1.0859990,4.9035520) ..
+(-0.3819112,6.1925837);
+    \end{scope}
+    \coordinate (G) at (4.09248,2.32);
+    % The affine point uses B=4915769/14706125 and D=16423/60025.
+    \coordinate (A) at (0.96039575,0.81066222);
+    \draw[ochre!75,densely dashed] (A) |- (G) |- (A);
+    \filldraw[fill=pine,draw=white] (G) circle (3pt);
+    \node[above,text=pine,fill=white,inner sep=1pt] at (4.32,2.74) {Giraud};
+    \fill[ochre] (A) ++(0,.115)--++(.115,-.115)--++(-.115,-.115)
+      --++(-.115,.115)--cycle;
+    \node[right,text=ochre,fill=white,inner sep=1.5pt] at (1.17,.48) {Affine plane over $\F_7$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Giraud tradeoff for $0\le p\le1/2$. At left the marker
+for $p=19/50$ would also hide the affine point. The enlargement at right
+shows the affine construction strictly below and to the left of
+$(0.3351368,0.27398)$. The dashed rectangle records the two savings.}
+\label{fig:curve}
+\end{figure}
+
+\term{Link costs}
+Sending a triple to a target means covering it with every vertex
+in that target. For $w=a+b$ and target masses $c_0,c_1$, send
+designated triples to the second target, all others to the first.
+Write
+\begin{equation}\label{eq:paircost}
+ P_s(a,b;c_0,c_1)=B(a,b)+4\big[c_0w^3+(c_1-c_0)D(a,b)\big].
+\end{equation}
+From now on $s$ denotes the order of a \emph{projective} plane over
+$\F_s$, with $N=s^2+s+1$, $K=s+1$, or $s=0$ for no marks
+($\eta=\xi=0$). The positive orders used below are prime.
+A complete block has all internal edges and sends all triples to one
+target of mass $c$, costing $w^4+4cw^3$. In either block, an independent
+set of $n\ge2$ vertices uses at least $n-2$ distinct triple colors.
+
+\section{Biased links for six vertices}\label{sec:six}
+We return to the eight affine roots. A triple in one root can force
+an entire plane of other roots to be empty. The first construction
+sends the rarer color to the heavier of two planes. A third destination
+gives a further saving, provided that every extra vertex in the
+repeated root forces a new color.
+
+In both constructions we cover every plane transversal and every
+double pair (two vertices in each of two different roots).
+An independent set therefore occupies at most four roots, at most
+one of them repeated.
+
+\term{Two destinations}
+The bit rule alone brings the cost below $0.154$.
+In root order $0,\ldots,7$ take raw masses
+\[
+ w=(17,17,17,16,15,15,12,12),\qquad \sum_i w_i=121 .
+\]
+Within root $i$ use a balanced Giraud block with independent fair
+signs. For its destinations choose the two lightest distinct planes avoiding
+$i$, breaking
+ties lexicographically. Send the designated fraction $5/16$ of triples
+to the heavier plane and the rest to the lighter. The raw target
+masses $(a_i,b_i)$ are $(54,57),(54,58),(57,58),(60,60)$, each
+twice consecutively.
+
+To check capacity, suppose a root repeats. It contains at most four
+vertices. If it contains three, one plane must be empty. The support
+then lies in the complementary plane, of which at most three roots
+can be occupied. Four vertices force both planes to be empty. Since
+both planes avoid $i$, they meet in two points, leaving at most two
+roots. In every case the capacity is five.
+
+Plane transversals and double pairs cost $26339988$ in raw units.
+Including blocks and links gives
+\[
+ \frac{26339988+\sum_i\big[5w_i^4/16+
+ 4w_i^3(a_i+5(b_i-a_i)/16)\big]}{121^4}
+ =\frac{528167993}{3429742096}<0.154 .
+\]
+This improves the reweighted comparison in Section~1.
+
+\term{Three destinations}
+For the stronger bound return to masses $w_i$ summing to one.
+Within root $i$ use three triple colors $0,1,2$, sending each to its
+own plane of other roots. With the extra color we can afford five vertices in
+one root, provided that the presence of all three colors leaves
+no other root available.
+
+We chose the planes in
+Appendix~\ref{app:six} so that each new color reduces the possible
+support by one. Avoiding one leaves
+only its complementary plane, hence at most three independent roots.
+Avoiding two leaves two roots, and avoiding all three leaves only $i$.
+
+This reduces the construction to a local requirement within each root.
+\begin{equation}\label{eq:triple}
+ \text{every independent set of size $n\ge2$ uses at least $n-2$
+ distinct triple colors.}
+\end{equation}
+Indeed, at most one root repeats. If it contains $n\ge2$ vertices,
+then \eqref{eq:triple} forces the support down to at most $4-(n-2)$
+roots. Adding the extra $n-1$ vertices gives at most five vertices
+in all. In particular, six vertices in a single root must be excluded
+locally, since they would require a fourth color.
+
+\subsection{The three-color rule}
+We use two smaller blocks to supply the colors on pure triples.
+The mixed triples must coordinate these colors across the blocks.
+
+Split a root into $A,B$ of masses $\alpha,\beta$. On $A$ use the block
+of Lemma~\ref{l:mark} with colors $(1,2)$ in that order. There are
+two options for $B$. In the \emph{complete} option use a complete
+block of color 0. In the \emph{split} option use the block of
+Lemma~\ref{l:mark} with colors $(0,2)$. Give every $AAB$ color 0.
+For $ABB$ take a new array of independent bits on $A\times B$.
+Unequal entries in its row give color 0. For equal entries use the
+following rule.
+\begin{itemize}
+\item In the complete option take fair bits and independent row flags
+in $\{1,2\}$, assigning the flag of the row.
+\item In the split option take probability $1/2-z$ of bit zero.
+Give the $B$-vertices independent fair binary tags, independent of
+the array. Assign 2 when the two bits are zero and the tags differ,
+and 1 otherwise.
+\end{itemize}
+The only new internal edges are rectangles in which the two $ABB$
+triples on the common $B$-pair have the same color. All random choices
+at different stages use fresh randomness.
+
+\begin{lemma}
+Both options satisfy \eqref{eq:triple}.
+\end{lemma}
+\begin{proof}
+The pure cases follow from the block rules. For a mixed set let $x,y>0$ be the
+occupancies of $A,B$ in an independent set. Each is at most four.
+
+\smallskip
+\noindent\emph{One side is a singleton.}
+For $y=1$ the $A$ colors exclude 0 and an $AAB$ supplies it if
+$x\ge2$. For $x=1$ and $y=2$ one color suffices. If $x=1$ and $y\ge3$, the row
+has an equal-bit pair.
+In the complete option this supplies a nonzero color in addition to
+the pure color 0, and $y=3$. In the split option, either there is
+a pair of color 1 or all equal pairs have color 2. In the former
+case 1 is new. In the latter, the zero bits must have distinct tags,
+so there are at most two of them. There is at most one bit equal to
+one, since two would give color 1. Thus $y=3$ and the row uses 0 and 2.
+
+\smallskip
+\noindent\emph{Parity on a triangle.}
+Now let $x,y\ge2$. The rectangle rule makes the $x$ row colors on
+each $B$-pair distinct, so $x\le3$. These colors already suffice
+when $y=2$. For $y\ge3$, three rows would
+give exactly one zero on each pair of a $B$-triangle. This is impossible,
+since a binary row has an even number of unequal pairs on a
+triangle, whereas the proposed total is odd. With two rows, color 0
+is present from $AAB$. If a nonzero color were absent, each pair
+would again have exactly one zero, giving the same contradiction.
+Thus all three colors occur.
+
+\smallskip
+\noindent\emph{Excluding two rows on four columns.}
+For $y=4$ we must also exclude two rows, since three colors would
+no longer suffice. Only the split option is possible, and by the
+singleton argument each row contains a color-1 pair. Consider the
+cut of each row into its zero and one classes. Every pair crossing
+the first cut has equal bits in the other row, since it cannot have
+color 0 twice. If the first cut is nontrivial, its crossing pairs
+form a connected graph. Thus at least one row is constant.
+
+A constant row of ones would force the other row to avoid 1, which
+is impossible on four vertices. A constant
+row of zeros gives 1 on equal tags and 2 on unequal tags. In the other
+row an equal-bit pair must therefore have unequal tags and two one
+bits. This allows at most two ones and one zero, again impossible.
+\end{proof}
+
+\subsection{Cost}
+Write $c_0\le c_1\le c_2$ for the target masses in the listed order.
+In the complete option the probability of flag 1 is
+$\min(1,1/2+(c_2-c_1)/\alpha)$, with the rest on flag 2.
+Let $u_j$ be the row-color probabilities on a fixed $B$-pair conditional
+on its tags. In the complete option these are $(1/2,\theta/2,(1-\theta)/2)$
+for flag probability $\theta$. In the split option, with $v=1/2-z$,
+\[
+ u_0=2v(1-v),\qquad u_2=v^2\ind_{\{\text{different tags}\}},
+ \qquad u_1=1-u_0-u_2 .
+\]
+Conditional on these tags the rows are independent, so the probability
+of a color match is the sum of the squared conditional probabilities.
+Including outgoing triples, the mixed cost is
+\begin{equation}\label{eq:mix}
+ 6\alpha^2\beta^2\E\sum_{j=0}^2 u_j^2+
+ 12\left(\alpha^2\beta c_0+\alpha\beta^2\E\sum_{j=0}^2 c_j u_j\right).
+\end{equation}
+In particular, the square must be taken before averaging over tags.
+Within each root add the two pure block costs from
+Section~\ref{sec:marks}. The plane transversals and double pairs
+contribute a further
+\begin{equation}\label{eq:base}
+ 24E(w)+6\sum_{i<j}w_i^2w_j^2.
+\end{equation}
+The multiplicities in the roots and their children distinguish all
+these edge patterns, so the costs add without overlap.
+The data of Appendix~\ref{app:six} give an ordered cost below
+$0.153899873698$. Restricting the positive marking orders to $5,11,23$
+as specified there gives a separate bound below $0.153899875587$.
+
+For comparison, the reweighting of Example 3.4 in Section~1 follows
+by adding to \eqref{eq:base} the sum of
+$5w_i^4/16+2w_i^3(c_0+c_1)$ for the two planes of that example.
+The two colors there are the parities of first-side occupancy in a
+balanced Giraud block.
+
+\section{Circular words for seven and beyond}\label{sec:words}
+Here an excess in one layer forces a deficit in the next. Arranging
+the layers in a circle makes these changes cancel, leaving a local
+covering problem on one column and four labels. We first explain
+how to repair the earlier rule at unchanged cost. We then use more
+of the information in the first differing digits to reduce the
+number of internal edges.
+
+\subsection{Layers and labels}
+Use $m\ge2$ equal layers in cyclic order, each with four equal columns
+indexed by $D=\F_2^2=\{0,1,2,3\}$. Write $\oplus$ for binary addition
+and $D^*=D\setminus\{0\}$. Cover every transversal of the four columns
+of one layer and every double pair in distinct columns of that layer.
+Give each vertex an independent infinite word of uniform digits in
+$D$. Within a column the words are almost surely distinct.
+
+For each column form an auxiliary system consisting of its words and
+the four column labels of the next layer. Each label stands for any
+vertex of the corresponding column, and an edge using several labels
+requires them to be distinct. The
+\emph{depth} of a word pair is the first position at which they differ,
+starting at zero, and its color is the sum of their digits there.
+Two labels likewise have their sum as color. We cover two words
+and two labels when the two pairs have the same color. Four labels
+are already covered by the transversal rule.
+It remains to give the rules for a word triple and one label, and
+for four words.
+
+\begin{lemma}\label{l:circle}
+If each auxiliary system of one column and four labels has capacity
+four, the circular system has capacity $3m$.
+\end{lemma}
+\begin{proof}
+Let $b_i$ be the number of occupied columns and $g_i$ the largest
+column occupancy in layer $i$ of an independent set. The within-layer edges
+give $b_i\le3$ and allow at most one
+column to repeat. Applying the local hypothesis to a largest column
+gives $g_i+b_{i+1}\le4$. Thus the size in layer $i$ is
+\[
+ b_i+g_i-\ind_{\{b_i>0\}}\le3+b_i-b_{i+1},
+\]
+also for an empty layer. Summing around the cycle cancels the two
+column counts and gives the assertion.
+\end{proof}
+
+\subsection{The triple rule in the arXiv version}
+A word triple is \emph{rainbow} if its three pair depths coincide.
+Its pair colors then run through $D^*$. Otherwise two pairs have
+the same shallow depth and color $j$, and the unique deeper pair has
+color $c$ and common initial digit $a$. Call the remaining word the
+apex. Write $L_c(a)=\{a,a\oplus c\}$.
+
+We refer here specifically to Proposition~6.1 of Sidorenko's
+\arxiv{2009.12955v2} \cite{S21}, pp.~9--10. Our observation concerns
+that version only. The two halves of the digit set are
+$\{0,1\}$ and $\{2,3\}$. A word quartet is covered if its first-half
+occupancy is even. Rainbow triples have no destinations. The printed
+definition sends a nonrainbow triple to $L_c(a)$ when the apex starts
+in the same half as $a$, and to its complement otherwise. The proof
+in the rainbow case uses the opposite choice.
+
+Here is a seven-set missed by the printed rule. Use two layers, only
+column 0 in each, and the following words of length two.
+\[
+ \begin{array}{c|cccc}
+ \text{layer }0&00&01&02&20\\
+ \text{layer }1&00&01&02&
+ \end{array}
+\]
+There is no pair of different target labels. The quartet in layer 0
+has odd first-half occupancy. Both copies of $00,01,02$ are rainbow.
+Each remaining triple in layer 0 has apex $20$ and is sent to the
+complement of a line through 0. Thus none of the 35 quartets is an
+edge. Reversing the choice covers nine of them.
+
+To check that the reversal repairs the construction, consider
+how many labels a local five-set contains. Four labels give a
+transversal, and three labels exhibit every pair color. If the difference of
+two labels misses all pair colors of a word triple, it differs from
+$c$. The labels then meet both lines of direction $c$.
+
+It remains to check four words and one label, then five words. For odd first-half
+occupancy consider the triple in the majority half. If it is
+nonrainbow, its line and the line of the triple formed by its
+deeper pair and the outsider are complementary. If rainbow, its three
+initial digits coincide, since a half contains only two digits.
+Its three pairs together with the outsider now give all three lines
+through that digit. Finally five words always contain a quartet of
+even occupancy. This proves capacity four locally. Lemma~\ref{l:circle}
+gives the required upper bound $3m$ on independence, correcting also
+the printed $3m+1$ in the proof. The reversal preserves the count.
+
+\subsection{A new triple rule}
+The new rule lets a triple control two different types of quartet.
+Attach to a triple $T$ two sets $U(T)\subseteq D$ and
+$V(T)\subseteq D^*$. The first gives the target labels, the second
+the exterior differences allowed for a $3+1$ quartet of words.
+For a rainbow triple both sets are empty. Otherwise use the notation
+$a,c,j$ above. Write $\overline L$ for the complement in $D$.
+For $c\ne j$ let $v$ be the member of $\{c,j\}$ that succeeds the other
+in the cycle $1,2,3,1$.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Triple type} & U(T)& V(T)\\
+\midrule
+\text{Two initial digits},\ c=j & L_c(a)&\varnothing\\
+\text{Two initial digits},\ c\ne j & \overline{L_c(a)}&\varnothing\\
+\text{One initial digit},\ c=j & \overline{L_c(a)}& D^*\setminus\{c\}\\
+\text{One initial digit},\ c\ne j & L_v(a)&\{v\}\\
+\bottomrule
+\end{array}
+\]
+Cover a word triple with each label in $U(T)$. For a quartet use
+its initial-digit multiplicities as follows.
+\begin{itemize}
+\item $1+1+1+1$. Cover every such quartet.
+\item $2+1+1$. For the pair in digit $a$ of color $c$, cover if
+$a\oplus c$ is absent.
+\item $2+2$. For digits $a,b$, cover unless the two pair colors
+are equal to some $c\ne a\oplus b$.
+\item $3+1$. For triple $T$ in $a$ and singleton in $b$, cover if
+$a\oplus b\in V(T)$.
+\item $4$. Cover unless the four subtriples together have
+$\bigcup U(T)=D$ and $\bigcup V(T)=D^*$.
+\end{itemize}
+Each rule is invariant under permutation of the words. In particular
+the shallow color of a nonrainbow triple is unambiguous. There is no
+comparison of absolute depths in different branches.
+
+\begin{lemma}\label{l:word}
+The new auxiliary system has capacity four. The probability of a word
+edge on four independent words is $757/1680$.
+\end{lemma}
+\begin{proof}
+A single finite recursion proves both assertions. The first step
+is to compress the prefix tree. We must keep the
+initial digit even when all words agree there. Below this first step suppress
+every unary node of the prefix tree and stop at singletons. This
+preserves every initial digit and the color of every pair. On any
+triple the order of its two branching levels, or their coincidence,
+is preserved because its branch points are comparable. Thus all rules,
+including those on subquartets of five words, survive compression.
+
+\smallskip
+\noindent\emph{Enumerating shapes with their probabilities.}
+To generate the shapes with $n$ leaves, run through the weak compositions
+$n_0+\cdots+n_3=n$ in digit order. Below the first step omit compositions
+with just one positive part when $n\ge2$. For each composition take the
+Cartesian product of the four recursively generated lists, prefixing
+digit $i$ to the words of child $i$. Below the first step sizes zero
+and one have a single shape, respectively the empty collection and
+one empty word. The probability multiplier at a branching step is
+\[
+ \frac{n!}{\prod_i n_i!}\,
+ \begin{cases}
+  1/4^n&\text{at the initial digit},\\
+  1/(4^n-4)&\text{below it}.
+ \end{cases}
+\]
+The second line conditions on a nonconstant digit. Multiply the factors
+along the recursion. This counts unordered shapes with their full
+sampling probabilities.
+
+\smallskip
+\noindent\emph{Checking capacity.}
+For a shape $S$ of size $n=2,3,4$, form $U_S$ as the union of its
+triple targets and $C_S$ as its set of pair colors. For each
+$J\in\binom D{5-n}$ test the disjunction
+\[
+ \bigl[n=4\text{ and }S\text{ is covered}\bigr]\quad\text{or}\quad
+ U_S\cap J\ne\varnothing\quad\text{or}\quad
+ (\exists\{i,j\}\in\tbinom J2)\ i\oplus j\in C_S .
+\]
+The three alternatives correspond to an edge on words alone, a
+triple sent to a label, and two pairs of matching color. For one
+word the four labels suffice. At size five, test whether
+any of the five four-subsets satisfies the word rule. The complete
+counts are
+\[
+\begin{array}{@{}lrrrrr@{}}
+\toprule
+ n&1&2&3&4&5\\
+\midrule
+ \text{Shapes}&4&30&380&6\,005&106\,260\\
+ \text{Tests}&4&120&2\,280&24\,020&106\,260\\
+ \text{Failures}&0&0&0&0&0\\
+\bottomrule
+\end{array}
+\]
+As a check on the $3+2$ case, missing all three $2+2$ edges forces
+every pair of the majority triple to have the minority color $c$
+different from the exterior difference. The third row of the triple
+table then covers a $3+1$.
+
+\smallskip
+\noindent\emph{Computing the density.}
+At $n=4$, sum the products of the probability multipliers over
+the covered shapes. In the order of the five quartet rules above
+the contributions are
+\[
+ \frac3{32}+\frac3{16}+\frac7{64}+\frac1{20}+\frac{67}{6720}
+ =\frac{757}{1680}.\qedhere
+\]
+\end{proof}
+
+\term{Circular cost}
+Conditioning on the first nonconstant digit gives rainbow probability
+$24/(64-4)=2/5$. Since each nonrainbow triple has two targets and
+a rainbow triple has none, the expected number of targets is $6/5$. A word pair
+matches four ordered label
+pairs. In units of one column's fourth power, the layer transversal
+and double pairs cost 24 and 36. There are four source columns
+and respectively $1,4,6$ choices of positions for the labels in the
+remaining three rules. Even for $m=2$ the opposite pair rules are
+disjoint, since the source pair is in one column and the target pair
+in two. Lemmas~\ref{l:circle} and \ref{l:word} now give
+\[
+ t(3m+1,4)\le
+ \frac{24+36+4(757/1680)+16(6/5)+24\cdot4}{256m^3}
+ =\frac{74341}{107520m^3}.
+\]
+Replacing $757/1680$ by $1/2$ recovers $443/(640m^3)$ for the corrected
+earlier rule. At $m=2$ the new value is $74341/860160$.
+For $m\ge3$ combining different capacities will give a stronger
+bound (Section~\ref{sec:combine}).
+
+\section{Pair colors for eight through twelve}\label{sec:pairs}
+We can share a constraint without building a tree. Give pairs in
+different groups access to a common set of colors, and forbid an
+independent set to use the same color in two groups. A monochromatic
+triangle may force a further loss by making an outside group empty.
+The point of the construction is to count these losses without
+charging twice for the same empty group.
+
+\subsection{Counting colors and empty targets}
+Each group colors its internal pairs. Between different groups
+cover every double pair of the same color. For a group let $n$ be
+its occupancy, $V$ the set of pair colors used and $T$ the set of
+targets charged by its triples. Each charged target is empty in an
+independent set. We arrange that
+\begin{equation}\label{eq:group}
+ n\le\ind_{\{n>0\}}+|V|+|T|.
+\end{equation}
+We require a specified pair color for each target charge. Two parts
+that cannot share this color cannot both charge the same target.
+Hence each charge can be offset against a distinct empty place.
+If the groups have $g$ available places and $d$ colors in total,
+summing \eqref{eq:group} then gives capacity $g+d$.
+
+\term{Joining parts}
+For two disjoint parts let $Z,Z'$ be their vectors of \emph{ordered}
+pair masses by color, with zero entries for unused colors. Covering
+same-color double pairs costs $6Z\cdot Z'$. A binary join of two
+parts of masses $x,y$ adds these edges and gives all crossing pairs
+a fresh color $h$. Its vector is $Z+Z'+2xy\,\mathbf e_h$.
+If the target charges of the children cannot coincide, the join
+preserves \eqref{eq:group}. Indeed, when both children are occupied,
+the fresh color accounts for the second nonempty child. At the top, different
+groups need no color on pairs
+between them.
+
+\term{Polygons}
+Divide a part into four or five equal cells. Pairs in one cell have
+color $r$. On four cells numbered from zero, use $h$ across the
+halves $\{0,1\},\{2,3\}$ and $l$ within halves between cells.
+On five cells use $h$ on a five-cycle and $l$ on its complement.
+The three colors are distinct. Cover all four-cell transversals
+and all double pairs in different cells, irrespective of color.
+Inside a cell use either a complete block or a two-color block
+from Section~\ref{sec:marks}, with targets outside the group.
+
+An independent set occupies at most three cells, only one of which
+can repeat. Three distinct cells use both intercell colors, since
+neither color contains a triangle. The first repetition supplies $r$ and each vertex
+beyond two in that cell costs a distinct target. This proves
+\eqref{eq:group}. For cell mass $x$ and $j$ cells, the cost before
+internal blocks and links is
+\[
+ \left(24\binom j4+6\binom j2\right)x^4 .
+\]
+The vector in order $(r,h,l)$ is $x^2(4,8,4)$ or $x^2(5,10,10)$,
+respectively.
+
+\term{Randomly colored pairs}
+Use two colors with respective targets. Cover a quartet if all its
+pairs have one color or if it has no monochromatic triangle. Send
+each monochromatic triangle to the target of its color.
+Assume the two targets are distinct.
+
+To prove the counting inequality, consider an independent set and
+apply the elimination argument for threshold graphs. The red
+neighborhoods of $u,v$ outside $\{u,v\}$ are nested. Otherwise we
+would have $ux,vy$ red and $uy,vx$ blue, giving a quartet without
+a monochromatic triangle. Choose $v$ of maximum red degree. If a
+blue neighbor $w$ had a red neighbor $x$, nesting the neighborhoods
+of $x$ and $v$ and using maximality would put $w$ in the red
+neighborhood of $v$.
+
+Thus we can delete a vertex whose pairs to all remaining vertices
+have one color. Delete $v$ if it is red to all, and otherwise delete
+$w$, which is blue to all. Repeat down to one vertex, recording the
+color at each step. Every pair takes its earlier endpoint's color.
+Three occurrences of one color give a monochromatic quartet with
+the last vertex. Two occurrences give a monochromatic triangle with
+it, and every such triangle starts with two equal colors. The first
+occurrence therefore contributes a pair color and the second a
+target. Hence $n-1=|V|+|T|\le4$ for $n\ge1$, proving
+\eqref{eq:group} and $n\le5$.
+
+As a check, assign all bit strings to the pairs in lexicographic
+order and reject those containing a covered quartet. The counts are
+\[
+\begin{array}{@{}lrrrrr@{}}
+\toprule
+ n&2&3&4&5&6\\
+\midrule
+ \text{Strings}&2&8&64&1024&32768\\
+ \text{Survivors}&2&8&44&200&0\\
+ \min (|V|+|T|)\text{ among survivors}&1&2&3&4&\text{--}\\
+\bottomrule
+\end{array}
+\]
+These counts are independent of the distribution used to color pairs.
+
+The capacity argument leaves us free to choose the distribution
+that determines the cost. Give vertices independent fair signs
+$\epsilon_i$. Conditional on them,
+pairs independently have the first color with probability
+$p+z\epsilon_i\epsilon_j$, where $0\le p\pm z\le1$. Write $q=1-p$.
+The pair vector for mass $x$ is $x^2(p,q)$ and the cost with target
+masses $u,v$ is
+\begin{align}
+ G(x;p,z;u,v)&=x^4 J(p,z)+4x^3\big[(p^3+z^3)u+(q^3-z^3)v\big],
+ \label{eq:graph}\\
+ J(p,z)&=p^6+q^6+3p^4q^2+3q^4p^2+12p^3q^3\notag\\
+ &\quad+\big[12(p^2-q^2)-8(p^3-q^3)\big]z^3+12pqz^4.\notag
+\end{align}
+Indeed the two triangle probabilities follow by expansion, since a
+term with a sign to an odd power averages to zero. For the quartets,
+the possible first-color graphs are the empty and complete graphs,
+three matchings of size two and their complements, and twelve paths
+on four vertices. To obtain $J$, for each graph multiply
+$p+z\epsilon_i\epsilon_j$ over edges and $q-z\epsilon_i\epsilon_j$
+over nonedges and average over the sixteen sign vectors. Only the
+constant term, triangles and four-cycles survive this average.
+
+\subsection{Two bounds for eight}
+A simple example shows how to coordinate the targets. Take four
+equal four-cell groups, with complete cells.
+In group order $0,1,2,3$ take
+\[
+ (h_i)=(0,0,1,2),\quad (r_i)=(1,2,2,1),\quad
+ (\text{target}_i)=(1,0,0,1),
+\]
+with $l_i$ the remaining color in $\{0,1,2\}$. Each target has a
+fixed repeat color, so the capacity is $4+3=7$. A pair of groups
+has conditional color-match probability $6/16$ for groups 0 and 1
+and $5/16$ otherwise. The elementary bound is therefore
+\[
+ t(8,4)\le4\left[\frac{64}{16^4}+\frac{4\cdot4}{16^3\cdot4}\right]
+      +\frac6{4^4}\frac{6+5\cdot5}{16}=\frac{109}{2048}.
+\]
+
+For the stronger bound we retain four groups but replace two of
+them by joins and use pentagons in the other two. Take masses
+\[
+ (a,b,c,d)=(252253,257657,245441,244649)/10^6.
+\]
+Groups 0 and 1 are joins of two equal randomly colored parts, the
+join color being the group index. Both children use the parameters
+in the same row.
+\[
+\begin{array}{@{}ccccc@{}}
+\toprule
+ \text{Group}&\text{Pair colors}&\text{Targets}&p&z\\
+\midrule
+ 0&(1,2)&(2,3)&474/1000&72/1000\\
+ 1&(0,2)&(0,3)&478/1000&0\\
+\bottomrule
+\end{array}
+\]
+Group 2 is a pentagon with $(r,h,l)=(0,1,2)$, targets $(0,1)$
+and order-53 projective markings in each cell, with first-side
+proportion $453/1000$. Group 3 is a pentagon with $(r,h,l)=(1,0,2)$
+and complete cells targeting group 2.
+
+\term{Checking the charges}
+Charges to targets $0,1,2,3$ require colors $0,0,1,2$, respectively.
+Each polygon has at most one repeating cell. Within a randomly
+colored part we charge each triangle color just once. Across parts
+competing for one target the common required color forces a double
+pair, including between the children of a join. The charges thus
+count distinct empty groups, proving capacity seven.
+
+\term{Evaluating the cost}
+Put $p=474/1000$, $p'=478/1000$, $x=c/5$, $y=d/5$, $\gamma=453/1000$.
+For a joined group of mass $w$ set
+\[
+ J_2(w;p,z;u,v)=2G(w/2;p,z;u,v)+6(w/2)^4(p^2+(1-p)^2).
+\]
+The four group costs including links are
+\begin{align*}
+ &J_2(a;p,72/1000;c,d),\qquad J_2(b;p',0;a,d),\\
+ &180x^4+5P_{53}(\gamma x,(1-\gamma)x;a,b),\qquad
+ 185y^4+20cy^3 .
+\end{align*}
+Add $6\sum_{i<j} Z_i\cdot Z_j$ for the four vectors in color order
+$0,1,2$,
+\[
+ \frac{a^2}2(1,p,1-p),\quad \frac{b^2}2(p',1,1-p'),\quad
+ \frac{c^2}5(1,2,2),\quad \frac{d^2}5(2,1,2).
+\]
+The result is below $0.052522499400$. Replacing $P_{53}$ by $P_0$
+at these weights gives a cost between $0.052522500924$ and
+$0.052522500925$, so the markings affect the stated bound.
+
+\subsection{Pentagons for ten}
+For ten, all pair colors can be chosen deterministically. We use
+five groups with respective masses
+$(19794,20638,20104,20104,19360)/10^5$. Each group is a binary
+join of two equal pentagons. The pair palette is $\{0,1,2,3\}$.
+For each child we give its repeat color and target as $(r,T)$.
+Use the other two colors besides the join color and $r$ on the
+cycle and its complement in increasing order. All cells are complete.
+\[
+\begin{array}{@{}cccc@{}}
+\toprule
+ \text{Group}&\text{Join color}&\text{First child}&\text{Second child}\\
+\midrule
+ 0&0&(2,2)&(3,3)\\
+ i=1,2,3&i&(0,4)&(0,4)\\
+ 4&0&(1,0)&(1,0)\\
+\bottomrule
+\end{array}
+\]
+Repeat colors $0,1,2,3$ charge groups $4,0,2,3$ respectively.
+The same disjointness argument gives capacity $5+4=9$.
+For a child of cell mass $x$ targeting mass $u$, use
+$185x^4+20ux^3$. Adding the join and group collision costs gives
+$147140764924706820853/6250000000000000000000<0.023542522388$.
+
+\subsection{Two pair colors on affine roots}\label{sec:expansion}
+For $k=9,11,12$ take affine seeds and possibly isolated roots.
+Use all plane transversals. Each root colors its pairs with $0,1$,
+and equal-color double pairs between roots are edges. In addition
+to \eqref{eq:graph} with $z=0$, use the following deterministic
+root. Split it into equal halves, giving within-half pairs color $i$
+and crossing pairs color $1-i$. Cover four vertices in a half and
+all double pairs between halves. Send triples in a half to the
+target of color $i$.
+The occupancies are at most three per half with at most one half
+repeating, so \eqref{eq:group} holds. For mass $x$ and target mass $u$
+this costs $x^4/2+x^3u$ and gives vector $(x^2/2,x^2/2)$.
+
+The data below use raw weights divided by their sum. Number seeds
+from zero, and positions within each seed from zero to seven.
+A target in a seed means a least-weight plane of that seed avoiding
+the source root, breaking ties lexicographically.
+\begin{itemize}
+\item For nine, use one seed with weights $1000$ and two isolated
+roots of weights $2413$ each. Color $j$ targets isolated root $j$.
+Use the random rule with $p=1/2$ on the seed and the deterministic
+rule with $i=1-j$ on isolated root $j$.
+\item For eleven, use two seeds, each of weights
+\[
+ (9142,8925,8783,8783,11186,11186,10910,11085).
+\]
+Color $j$ targets seed $j$. Use the random rule. In seed 0 take
+$p$ equal to $485/1000$ on positions 0 and 1, $484/1000$ on
+2 and 3, and $1/2$ elsewhere. In seed 1 use $1-p$ at each position.
+\item For twelve, use two seeds each of weights
+$(951,951,951,951,1049,1049,1049,1049)$ and one isolated root
+of weight $2215$. The seeds use the deterministic rule with $i=0$
+targeting the isolated root. That root uses the random rule with
+$p=1/2$, color $j$ targeting seed $j$.
+\end{itemize}
+To check the three constructions together, observe that the initial
+bounds on the number of occupied roots are respectively
+$6,8,9$. Each empty plane reduces its seed budget by one since the
+complement is a plane. Each charged singleton also costs one.
+In the first two constructions the two colors charge different
+budgets and no color can be used by two roots.
+
+For twelve the
+singleton and the affine roots cannot both charge color 0. The only
+other possible charge is from the singleton to seed 1, distinct
+from its color-0 target. Thus each charge costs a separate support
+unit. Summing \eqref{eq:group} leaves at most two additional vertices
+for pair colors, as required. For the density add the root costs,
+$24E(w)$ for each seed using its normalized weights, and
+$6\sum_{i<j}Z_i\cdot Z_j$ over all roots. These give the corresponding
+rows of Table~\ref{tab:finite}.
+
+\section{Finite trees and bounds for all larger orders}\label{sec:finite}
+At a fixed clique order we have too few slots to keep splitting
+until repetitions become negligible. We stop the trees early and
+use the last slot to detect a repeated leaf. Triple links then
+account for further repetitions. Finally, taking disjoint unions
+turns a short table of finite constructions into bounds valid at
+every sufficiently large order.
+
+\subsection{Tree slots for thirteen through twenty-five}
+Take $m$ affine seeds with unit roots and $s$ isolated roots of
+mass $w$. Set $b=k-1-4m-s$ and $d=b-1$. Halve each root for $d$
+levels. Here the leaves themselves are \emph{terminals}, and a
+terminal counts as active if at least two vertices occupy it.
+As before cover plane transversals. Use slots $0,\ldots,d-1$
+for branching nodes and slot $d$ for all terminals. At a branching
+node a pair uses the two children. At a terminal any pair qualifies.
+Cover all collisions of pairs from distinct nodes in the same slot.
+
+\term{Assigning levels}
+Process the affine roots first, then the isolated ones. For each root
+sort the first $d$ slots by increasing current pair load, breaking ties
+by index, before adding any of this root's nodes. Put the entire level
+$j$ in position $j$ of this order, starting at zero. If the root has
+mass $x$, each of the $2^j$ nodes at depth $j$ adds unordered pair mass
+\[
+ z_j(x)=
+ \begin{cases}
+ x^2/4^{j+1},&0\le j<d,\\
+ x^2/(2\cdot4^d),&j=d .
+ \end{cases}
+\]
+The factor $1/2$ for terminals converts ordered pairs in a single
+part to unordered mass.
+
+\term{Choosing targets}
+For each terminal count the isolated roots other than its own.
+If there is one, use a complete terminal and target that root.
+If there are two, use a balanced Giraud cover and send triples to
+these two roots according to the parity of their first-side occupancy.
+If there are none, use the same parity rule with two nonparallel
+coordinate planes in one affine seed as targets, both avoiding the
+source root. For example, in its
+own seed take the two sets obtained by flipping the prescribed value
+of bit 0 or bit 1 of the source label, leaving the other bits free.
+For an isolated source use label 0 in the first seed as the reference.
+
+\term{Counting repetitions}
+An independent set activates at most one node per slot. In particular,
+only one terminal can repeat. Within that terminal each vertex beyond
+two costs one support unit. A triple forces an empty target, and an
+uncovered Giraud quartet forces both targets empty because deleting
+a vertex from one side or the other gives triples of opposite parities. Empty
+isolated roots
+cost one each, and the complement of either target plane is a plane,
+while the complement of both together has size two. Thus
+\eqref{eq:count}, with a unit for the first terminal repetition and
+the target losses for further repetitions, gives capacity
+$4m+s+b=k-1$.
+
+\term{The finite cost}
+Let $L_i$ be the final slot loads, and $z_u$ the node contributions.
+For a root of mass $x$ let $f_x=1$ or $5/16$ according as its terminals
+are complete or Giraud, and let $y_x$ be the mass of one target
+($w$ or 4). Both targets have equal mass when two are used. The
+ordered bound divided by the fourth power of total mass is
+\begin{equation}\label{eq:finite}
+ \frac{336m+12\big(\sum_i L_i^2-\sum_u z_u^2\big)
+       +\sum_{\rm roots}\big(f_x x^4/8^d+4y_x x^3/4^d\big)}
+ {(8m+sw)^4}.
+\end{equation}
+Indeed each terminal costs $f_x(x/2^d)^4+4y_x(x/2^d)^3$ beyond
+collisions. The parameters in Appendix~\ref{app:finite} give the
+last thirteen rows of Table~\ref{tab:finite}.
+
+\subsection{Combining capacities}\label{sec:combine}
+Figure~\ref{fig:finite} compares the finite bounds on a common scale.
+A few individual bounds already fall below the horizontal line at
+$2/3$. To turn these isolated gains into a uniform bound we need
+a way of filling the gaps between capacities.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[diagram,x=.69cm,y=32cm]
+  % Vertical coordinate = the printed t_* ceiling, without rescaling the data.
+  \foreach \y in {.64,.68,.72,.76,.80}{
+    \draw[guide] (5.5,\y)--(25.5,\y);
+    \node[left] at (5.45,\y) {$0\y$};
+  }
+  \foreach \k in {6,...,25}{
+    \draw[axis] (\k,.630)--(\k,.6278);
+    \node[below] at (\k,.627) {$\k$};
+  }
+  \draw[axis] (5.5,.814)--(5.5,.630)--(25.5,.630);
+  \node[rotate=90] at (3.35,.722) {Upper bound on $t_*(k,4)$};
+  \node at (15.5,.602) {Clique order $k$};
+  \draw[pine,dashed] (5.5,{2/3})--(25.5,{2/3});
+  \node[above right,text=pine,fill=white,inner sep=1.5pt] at (5.7,.669) {$2/3$};
+  \draw[ink!70,densely dotted,line width=.85pt]
+    (5.5,.637276047)--(25.5,.637276047);
+  \node[above right,fill=white,inner sep=1.5pt] at (5.7,.6405) {$t_*(4)<0.637276047$};
+  % Plot one point at every new ceiling. Only these points are joined.
+  \draw[ink,line width=.85pt] plot[mark=*,mark size=1.78pt,
+    mark options={draw=ink,fill=ink}] coordinates {
+    (6,0.801561843) (7,0.777842495) (8,0.750634054) (9,0.728945710)
+    (10,0.715104118) (11,0.698255613) (12,0.685587230) (13,0.697207584)
+    (14,0.683768729) (15,0.669211117) (16,0.680178404) (17,0.668068367)
+    (18,0.672615275) (19,0.688456073) (20,0.655121733) (21,0.664024749)
+    (22,0.677732616) (23,0.679358835) (24,0.660346957) (25,0.665010572)};
+  % The open squares enclose the nearby dots at k=6,7.
+  \foreach \k/\bound in {
+    6/0.802611,
+    7/0.778711,
+    8/0.765046,
+    10/0.729885,
+    14/0.725684,
+    17/0.722438,
+    20/0.715601,
+    23/0.714739}{
+    \draw[ochre,line width=.9pt] (\k,\bound) ++(-3.35pt,-3.35pt)
+      rectangle ++(6.7pt,6.7pt);
+  }
+  \draw[ink,line width=.85pt] (16,.796)--(17,.796);
+  \fill[ink] (16.5,.796) circle (1.78pt);
+  \node[right,fill=white] at (17.22,.796) {This paper (Table~\ref{tab:finite})};
+  \draw[ochre,line width=.9pt] (16.5,.778) ++(-3.35pt,-3.35pt)
+    rectangle ++(6.7pt,6.7pt);
+  \node[right] at (17.22,.778) {Sidorenko (2021, Section~9)};
+\end{tikzpicture}
+\caption{Finite upper bounds from Table~\ref{tab:finite}. Squares
+mark the eight printed values in \cite[Section~9]{S21}. At $k=6,7$
+the dots lie just below the centers of the squares. The dotted line
+marks the asymptotic ceiling from Theorem~A. Combining capacities
+puts every order $k\ge47$ below the dashed line.}
+\label{fig:finite}
+\end{figure}
+
+Let $H=\sum_i h_i$. On disjoint parts of proportions $h_i/H$ use
+covers of capacities $h_i$. Independence numbers add, and the cost
+of part $i$ is multiplied by $(h_i/H)^4$. Thus
+\begin{equation}\label{eq:average}
+ t_*(H+1,4)\le\sum_i\frac{h_i}{H}\,t_*(h_i+1,4).
+\end{equation}
+This is the reason for using the scaled density. The weights in
+\eqref{eq:average} are exactly the proportions of the parts, so a
+common upper bound passes to every sum of the corresponding
+capacities. We use this observation in three ranges.
+
+\term{Orders one more than a multiple of three}
+Every $m\ge3$ is a sum of $3,4,5$, by repeatedly subtracting three
+until a base value remains. Use capacities $3j$ for those summands
+$j$. The three upper bounds for $j^3t(3j+1,4)$ from
+Table~\ref{tab:finite} are respectively
+\[
+ 0.635648104476,\qquad 0.619740074112,\qquad 0.604603025750.
+\]
+Since $t_*(3j+1,4)=(27/24)j^3t(3j+1,4)$, their weighted average
+bounds $m^3t(3m+1,4)$ strictly from above by \eqref{eq:average}.
+This gives the claimed $0.635648104476$
+for $m\ge3$, with the circular bound retained for $m=2$.
+
+\term{Ten consecutive capacities}
+Let $b_h$ be the printed upper bound in the new $t_*$ column at
+$k=h+1$. All $H\ge10$ are sums of capacities $10,\ldots,19$,
+whose largest $b_h$ is $b_{10}=0.698255613$. Thus the largest of
+these ten bounds works throughout this range.
+
+\term{Crossing the threshold}
+To go below $2/3$, minimize the total weighted cost over partitions
+of a given capacity. Set $F(0)=0$, with unreachable values infinite.
+Separating off the last part gives the recurrence
+\[
+ F(H)=\min_{5\le h\le\min(24,H)}\big(F(H-h)+h b_h\big).
+\]
+For reachable $H>0$, \eqref{eq:average} gives
+$t_*(H+1,4)<F(H)/H$. Using the nine decimal places as integers
+in units of $10^{-9}$ gives
+\[
+ \max_{46\le H\le64}\frac{F(H)}H
+ =\frac{14b_{14}+17b_{17}+19b_{19}}{50}=0.6650145648 .
+\]
+For a direct check, here are attaining partitions, indexed by
+capacity $H$.
+\[
+\begin{array}{@{}rl@{\qquad}rl@{\qquad}rl@{}}
+\toprule
+ H & \text{Parts} & H & \text{Parts} & H & \text{Parts}\\
+\midrule
+46 & 23+23    & 53 & 14+19+20 & 60 & 14+23+23\\
+47 & 23+24    & 54 & 16+19+19 & 61 & 19+19+23\\
+48 & 10+19+19 & 55 & 17+19+19 & 62 & 19+19+24\\
+49 & 11+19+19 & 56 & 14+19+23 & 63 & 19+20+24\\
+50 & 14+17+19 & 57 & 19+19+19 & 64 & 20+20+24\\
+51 & 13+19+19 & 58 & 19+19+20 & & \\
+52 & 14+19+19 & 59 & 19+20+20 & & \\
+\bottomrule
+\end{array}
+\]
+These nineteen consecutive capacities represent every residue
+class modulo 19. Adding capacity 19 with $b_{19}=0.655121733$
+preserves the bound by \eqref{eq:average}. Thus
+$t_*(k,4)<0.6650145648<0.665014565<2/3$ for all $k\ge47$, completing Theorem~C
+without a monotonicity assumption.
+
+\clearpage
+\appendix
+\section{Seed certificates and finite parameters}\label{app:seeds}
+The lists below give a direct check for both seeds of capacity six. The edges
+are complements of blocks from the La Jolla
+Coverings Repository, version 1.2.1 \cite{LJ}. Each word gives one
+edge in hexadecimal digits, starting at zero. To check capacity six,
+count the listed words contained in each seven-subset of the ground
+set. No assumption about optimality of the designs is needed.
+
+\term{Five-uniform seed}
+The $C(13,8,6)$ covering with 99 blocks is credited to Chaoying Dai,
+Ben Li and Michel Toulouse. The numbers of seven-sets containing
+$1,2,3,4,5$ of the following edges are $1002,485,125,95,9$.
+There are 973 independent six-sets.\par\smallskip
+{\centering\small\ttfamily
+69abc 5789a 5678c 478bc 4678a 45abc 456ac 4569b 389bc 367ac 3679b\\
+357ab 3568a 3489b 3479c 3468c 3458a 34567 279bc 268ac 2689b 258ab\\
+2567a 2489c 2479b 2467c 2457a 24568 2378a 23678 2359a 23578 2356c\\
+234bc 2346a 17abc 16789 158bc 156ab 1569c 148ab 1478c 146bc 1469a\\
+145ac 1457b 1389a 1368b 135bc 13589 1357a 134ab 12abc 1279a 1267b\\
+1258a 12579 1245b 12378 12369 1234c 079ac 0678b 0589c 0578a 056bc\\
+0569a 0489a 046ab 0469c 04579 038ab 03689 0359c 0358b 0349a 0347c\\
+029ac 027ab 02679 0257b 0248c 02459 02378 0236b 0235a 019bc 019ab\\
+0189b 016ac 0169b 01456 0139b 0138c 01367 01348 0127c 01268 01247\par}
+
+\term{Finite checks for Theorem A}
+For four take $(M,B,D)=(10^{14},70865378927827,256)$.
+Within a cohort give the first slots the ceiling of the new mean in
+integer units, the rest its floor. Add $6H^3/(8MD2^D)$ for repetitions.
+The resulting bound is below $15.294625114948$.
+
+In uniformity five take
+$(L,D)=(10^9,256)$ in \eqref{eq:finitecomb}, with $A=63911/20000$
+and $P=762293969/10^9$, giving less than $164.239615$.
+
+In uniformity six take $(M,B,D)=(13000,7917,128)$, applying the ceiling rule
+separately in the two classes of Section~\ref{sec:tree}.
+Here $H=12010752$, $X=19968000$, and the full sum in \eqref{eq:six}
+gives less than $1062.475139$.
+
+\term{Six-uniform seed}
+The $C(12,6,5)$ data yield the following 132 hexads. Each of the
+792 five-sets belongs to one hexad, each seven-set contains one
+hexad, and 792 six-sets are independent.\par\smallskip
+{\centering\small\ttfamily
+5789ab 46789a 45689b 4567ab 3679ab 35689a 35678b 34789b 3468ab 3459ab 34578a\\
+345679 2678ab 2569ab 256789 2489ab 24679b 24579a 24578b 24568a 23789a 23689b\\
+2358ab 23579b 23567a 2347ab 23469a 234678 234589 23456b 1689ab 15679b 15678a\\
+1479ab 14678b 1458ab 145789 14569a 1378ab 136789 13589b 13579a 1356ab 13489a\\
+13469b 13467a 13457b 134568 12789b 12679a 12589a 1257ab 12568b 12478a 1246ab\\
+124689 12459b 124567 1239ab 12368a 12367b 123578 123569 12348b 123479 12345a\\
+06789b 0568ab 05679a 0478ab 0469ab 04589a 04579b 045678 0389ab 03678a 0357ab\\
+035789 03569b 03479a 034689 03467b 03458b 03456a 0279ab 02689a 02589b 02578a\\
+02567b 024789 02468b 02467a 0245ab 024569 02378b 0236ab 023679 02359a 023568\\
+02349b 02348a 023457 01789a 0167ab 0159ab 01578b 015689 01489b 01468a 014679\\
+01457a 01456b 01379b 01369a 01368b 01358a 013567 0134ab 013478 013459 0128ab\\
+01269b 012678 012579 01256a 01249a 01247b 012458 012389 01237a 01235b 012346\par}
+
+\clearpage
+\section{The six-vertex witness}\label{app:six}
+Each row specifies one root of the three-destination construction.
+The four-digit words give its target planes in the order of colors
+$0,1,2$. Before using the formulas divide the tabulated $a,b,c,d$
+by $10^5$.
+The normalized root mass is $w_i=a+b+c+d$ and the two sides have
+masses $\alpha=a+b$, $\beta=c+d$. On $A$ use
+$P_s(a,b;c_1,c_2)$. For $c=0$ use a complete $B$ with target 0.
+Otherwise take $z=Z/1000$ and use $P_{s'}(c,d;c_0,c_2)$ on $B$.
+In this paragraph $c_j$ always denotes the sum of the normalized
+root masses on the indicated plane.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}clrrrrrrr@{}}
+\toprule
+$i$& Target planes &$a$&$b$&$c$&$d$&$Z$&$s$&$s'$\\
+\midrule
+0&\witness{4567 1256 2345}&3170&3419&0&7287&0&113&0\\
+1&\witness{4567 0356 2345}&3084&4073&0&7036&0&11&0\\
+2&\witness{4567 0356 1346}&2785&4091&0&7199&0&5&0\\
+3&\witness{4567 1256 0145}&2643&3368&0&7127&0&11&0\\
+4&\witness{0356 1256 1357}&2299&3026&2450&4007&67&7&5\\
+5&\witness{1346 0246 2367}&1365&1423&3321&3811&9&199&31\\
+6&\witness{2345 0145 1357}&1456&1519&3406&4043&7&359&23\\
+7&\witness{0356 1256 2345}&1898&2124&3786&4784&21&47&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+The integer masses sum to $100000$. For the compressed version,
+keep all other parameters and replace the last two columns, in row
+order, by
+\[
+ (0,0),\ (11,0),\ (5,0),\ (11,0),\ (11,5),\ (0,23),\ (0,23),\ (0,11).
+\]
+
+\section{Parameters for the finite trees}\label{app:finite}
+Each column supplies the data for one application of \eqref{eq:finite}.
+A dash means $s=0$, so no isolated-root mass is needed. The index
+$d$ gives the terminal slot.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{13}{r}@{}}
+\toprule
+$k$&13&14&15&16&17&18&19&20&21&22&23&24&25\\
+\midrule
+$m$&2&2&3&3&3&3&3&4&4&4&4&5&5\\
+$s$&2&2&0&0&1&2&2&0&1&1&2&0&0\\
+$1000w$&2091&2695&---&---&2602&2353&2818&---&2195&2799&2477&---&---\\
+$d$&1&2&1&2&2&2&3&2&2&3&3&2&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Verification guide}\label{app:verify}
+The arithmetic checks in \texttt{paper/} evaluate the finite
+constructions. The Lean files in \texttt{lean/} formalize selected
+identities, inequalities and local arguments. Both sets of checks
+are in the source distribution. The designated repository is
+\begin{center}
+\small
+\href{https://github.com/Tchotchke/math-companions/tree/main/tree-slot-complete-hypergraphs}
+{\texttt{github.com/Tchotchke/math-companions/tree/main/}\\
+ \texttt{tree-slot-complete-hypergraphs}}.
+\end{center}
+
+\term{Exact arithmetic}
+In the arithmetic directory run
+\texttt{./verify.sh} or \texttt{./verify.sh --details}.
+It uses Python 3.9 or later, a POSIX shell and a C++17 compiler
+supporting \texttt{-ftrapv}. The checks run offline with integer and
+rational arithmetic, without floating point or solver calls. They
+include both seed lists and the finite error terms in Theorem~A.
+For the nonuniform comb they evaluate $I$ both by intervals and by
+integrating the product of the two smallest coordinates on each box.
+For six they accumulate the depth classes separately and retain the
+slotwise mixed moment in \eqref{eq:six}. The sharper decimal uses
+this finite calculation.
+
+The verifier checks all 256 affine-root subsets for the rank
+bound in Proposition~\ref{p:alpha}, and the subdivision in
+Lemma~\ref{l:poly} leaves $19\,692$ certified simplices.
+It checks \eqref{eq:slack} by polynomial interpolation on each side
+of $t=2/3$, the swap penalty and the three-column formula in
+Theorem~B$'$, and the algebra of the loss in Proposition~\ref{p:endpoint}.
+
+The other checks include both six-vertex examples,
+the seven-set counterexample for \arxiv{2009.12955v2}, the compressed
+prefix trees and threshold-graph elimination through six vertices. For
+Table~\ref{tab:finite}
+the costs for $9\le k\le12$ come from the improved witnesses listed
+separately from the tree table. The verifier regenerates the rounded
+ceilings and iterates the minimum in Section~\ref{sec:combine}
+through $H=64$, checking the maximum at $H=50$.
+
+\term{Kernel replay}
+With Lean 4.37.1 and the matching mathlib build, run
+\texttt{./verify\_lean.sh} in the Lean companion. All four modules passed
+\texttt{leanchecker} replay. Two Boolean coloring results
+use no axioms. The other 31 reports list only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+For finite rational arrays \texttt{Giraud.stability\_identity}
+gives the equality in \eqref{eq:slack} with the coefficient signs.
+The finite estimate \eqref{eq:lean}, formalized via
+\texttt{Giraud.unified\_bound} and \texttt{Giraud.finite\_bound}, uses the link and rectangle
+hypotheses, $\delta\ge0$ and $\rho\le\delta^4$. Rational $\delta$
+can approach $\rho^{1/4}$ from above.
+
+\term{Scope of the checks}
+The formal results also include local occupancy and capacity lemmas
+and selected rational comparisons. The new five- and six-uniform
+costs, the subdivision and the strongest eight-vertex cost use the
+arithmetic verifier. The matching argument, global constructions,
+finite reductions, averaging, stability proof and passage to limits
+are mathematical arguments in the text. Neither verifier checks
+Wang's external certificate. Only Corollary~\ref{c:wang} invokes
+his theorems.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Gir}
+G.~R. Giraud, Remarques sur deux problèmes extrémaux,
+\emph{Discrete Math.} \textbf{84} (1990), 319--321.
+\doi{10.1016/0012-365X(90)90138-8}.
+
+\bibitem{LJ}
+D.~M. Gordon, \emph{La Jolla Coverings Repository}, version 1.2.1,
+Zenodo, 2026. \doi{10.5281/zenodo.24119701}.
+
+\bibitem{KS}
+M.~Kühn and L.~Sauermann, On hypergraphs with cliques of size $p+1$
+among any $kp+1$ vertices, preprint, 2026. \arxiv{2612.17212}.
+
+\bibitem{S95}
+A.~Sidorenko, What we know and what we do not know about Turán
+numbers, \emph{Graphs Combin.} \textbf{11} (1995), 179--199.
+\doi{10.1007/BF01929486}.
+
+\bibitem{S97}
+A.~Sidorenko, Upper bounds for Turán numbers,
+\emph{J. Combin. Theory Ser. A} \textbf{77} (1997), 134--147.
+\doi{10.1006/jcta.1996.2739}.
+
+\bibitem{S18}
+A.~Sidorenko, Extremal problems on the hypercube and the codegree
+Turán density of complete $r$-graphs, \emph{SIAM J. Discrete Math.}
+\textbf{32} (2018), 2667--2674.
+\doi{10.1137/17M1151171}. \arxiv{1710.08228}.
+
+\bibitem{S21}
+A.~Sidorenko, On Turán numbers of the complete 4-graphs,
+\emph{Discrete Math.} \textbf{344} (2021), 112544.
+\doi{10.1016/j.disc.2021.112544}. \arxiv{2009.12955v2}.
+
+\bibitem{Wang}
+R.~Wang, The Turán density of $K^{(4)}_5$ is $11/16$,
+preprint, 27 December 2026.
+\href{https://hexagonmath.org/pdf/2612.09073v2}{hexagon:2612.09073v2}.
+\end{thebibliography}
+\end{document}
