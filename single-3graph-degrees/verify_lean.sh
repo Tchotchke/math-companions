@@ -25,4 +25,5 @@ if [ -z "${MATHLIB_PACKAGES:-}" ]; then
 fi
 python3 -IB lean_single17/replay.py
 python3 -IB lean_degrees/replay.py
-echo 'PASS: 22 modules replayed and 30 public declarations checked.'
+python3 -IB lean_extras/replay.py
+echo 'PASS: 71 modules replayed across all three Lean 4.37.1 suites (582 public declarations checked).'

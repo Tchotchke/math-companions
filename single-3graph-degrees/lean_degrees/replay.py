@@ -1,4 +1,4 @@
-"""Build in a fresh temporary directory. Requires a built Mathlib v4.37.1."""
+"""Build and kernel-replay every module, then audit every public theorem."""
 import os
 from pathlib import Path
 import re
@@ -6,50 +6,128 @@ import subprocess
 import sys
 import tempfile
 
-src=Path(__file__).resolve().parent
-pkgs=Path(os.environ.get('MATHLIB_PACKAGES',src.parent / '.lake/packages'))
-if not (pkgs/'mathlib/.lake/build/lib/lean/Mathlib').is_dir():
-    sys.exit('Set MATHLIB_PACKAGES to a .lake/packages directory with built Mathlib v4.37.1')
-mods='Model Mixing Chunks Select Embed Trees Density Quartic Transfer Cubic CubicPalette Clones Realize BlockDual BlockOpt Parameters'.split()
-if {p.stem for p in src.glob('*.lean')} != set(mods):
-    sys.exit('Unexpected module list')
-def run(*args,**kw):
-    return subprocess.run(args,text=True,check=True,**kw)
 
-with tempfile.TemporaryDirectory(prefix='degrees-') as tmp:
-    os.chdir(tmp)
-    os.environ['LEAN_PATH']=os.pathsep.join([tmp]+[str(p.resolve()) for p in pkgs.glob('*/.lake/build/lib/lean')])
-    version=run('lean','--version',stdout=subprocess.PIPE).stdout
-    print(version,flush=True)
-    if 'version 4.37.1,' not in version: sys.exit('Expected Lean 4.37.1')
-    sub=Path('Degrees')
-    sub.mkdir()
-    for mod in mods:
-        code=(src/(mod+'.lean')).read_text()
-        if re.search(r'\b(sorry|native_decide|admit|axiom|unsafe)\b',code):
-            sys.exit('Disallowed token in '+mod)
-        # Group all targets under one prefix for exhaustive leanchecker coverage.
-        code=re.sub(r'^import ('+'|'.join(mods)+r')$',r'import Degrees.\1',code,flags=re.M)
-        file=sub/(mod+'.lean')
-        file.write_text(code)
-        print('Building',file,flush=True)
-        run('lean','-DwarningAsError=true','-o',file.with_suffix('.olean'),file)
-    print('Kernel replay',flush=True)
-    replay=run('leanchecker','--verbose','Degrees',stdout=subprocess.PIPE).stdout
-    print(replay,flush=True)
-    if any('replaying Degrees.'+m not in replay.splitlines() for m in mods):
-        sys.exit('Incomplete kernel replay')
-    names=['Jewel.'+n for n in (
-        'Block.rank_duality_fin BlockOpt.minimum BlockOpt.color_lower BlockOpt.color_attain '
-        'Parameters.exceptions Parameters.critical_irreducible mixing chunks no1 no2 palette1 palette2 value1 irr1 value2 degree2 equation2 '
-        'quartic_degree Cubic.maximum_degree_three Cubic.rank_duality Cubic.E1 '
-        'Cubic.weighted_spectrum_cubic clone_eq Cubic.mixed_obstruction Cubic.cubic_single').split()]
-    cmds=''.join('import Degrees.'+m+'\n' for m in mods)+'\nset_option format.width 1000\n'+''.join('#print axioms '+n+'\n' for n in names)
-    report=run('lean','--stdin',input=cmds,stdout=subprocess.PIPE).stdout
-    print(report)
-    for name in names:
-        prefix="'"+name+"' depends on axioms: ["
-        lines=[x for x in report.splitlines() if x.startswith(prefix) and x.endswith(']')]
-        if len(lines)!=1 or set(lines[0][len(prefix):-1].split(', '))-{'propext','Classical.choice','Quot.sound'}:
-            if "'"+name+"' does not depend on any axioms" not in report.splitlines():
-                sys.exit('Unexpected axiom dependencies for '+name)
+SRC = Path(__file__).resolve().parent
+MODULES = """
+Model Mixing Chunks Select Embed Trees Density Quartic Transfer Cubic
+CubicPalette Clones Realize BlockDual BlockOpt Parameters
+BlockTrees BlockLayout BlockMass BlockLimit BlockPolys BlockSigns Interlacing
+RootRecovery WeightRecovery Specialization TheoremA
+""".split()
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+LEAN = ["lean", "-DwarningAsError=true"]
+IMPORTS = "".join(f"import Degrees.{m}\n" for m in MODULES)
+
+# Use the elaborated environment, including declarations in nested namespaces.
+# Generate #print commands from Lean names. This also checks generated
+# match lemmas without hardcoding references to unstable helper names.
+INVENTORY = """
+open Lean Elab Command
+set_option format.width 10000
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  for (n, info) in env.constants do
+    let some i := env.getModuleIdxFor? n | continue
+    let mod := env.header.moduleNames[i.toNat]!
+    if mod.getRoot == `Degrees && info.isTheorem && !n.isInternal && !isPrivateName n then
+      IO.println s!"inventory {mod} {n}"
+      let id := mkIdent n
+      elabCommand (← `(#print axioms $id:ident))
+"""
+
+
+def packages():
+    override = os.environ.get("MATHLIB_PACKAGES")
+    if override:
+        paths = [Path(override).expanduser()]
+    else:
+        paths = []
+        for parent in [SRC, *SRC.parents[:4]]:
+            paths.extend([
+                parent / ".lake/packages",
+                parent / "lean/.lake/packages",
+                *sorted(parent.glob("*/lean/.lake/packages")),
+            ])
+    for path in paths:
+        if (path / "mathlib/.lake/build/lib/lean/Mathlib").is_dir():
+            return path.resolve()
+    sys.exit("Set MATHLIB_PACKAGES to .lake/packages with built Mathlib v4.37.1")
+
+
+def run(*cmd, source=None):
+    result = subprocess.run(cmd, text=True, input=source, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT)
+    if result.returncode or "warning:" in result.stdout:
+        sys.exit(result.stdout or f"Failed with status {result.returncode}: {cmd}")
+    return result.stdout
+
+
+def check_axioms():
+    output = run(*LEAN, "--stdin", source=IMPORTS + INVENTORY)
+    names = set()
+    report = []
+    counts = dict.fromkeys(MODULES, 0)
+    for line in output.splitlines():
+        if not line.startswith("inventory "):
+            report.append(line)
+            continue
+        _, mod, name = line.split(" ", 2)
+        counts[mod.removeprefix("Degrees.")] += 1
+        names.add(name)
+    required = {"Jewel.theorem_A", "Jewel.theorem_C_full", "Jewel.theorem_C_four",
+                "Jewel.Recovery.weight_recovery", "Jewel.Block.block_mixed_obstruction"}
+    if not required <= names or not all(counts.values()):
+        sys.exit(f"Incomplete theorem inventory {counts}, missing {required - names}")
+    pending = names.copy()
+    for line in sorted(report):
+        print(line)
+        match = re.fullmatch(r"'(.+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)", line)
+        if not match or match[1] not in pending:
+            sys.exit(f"Unexpected axiom report line {line!r}")
+        pending.remove(match[1])
+        if match[2] and set(match[2].split(", ")) - ALLOWED:
+            sys.exit("Unexpected axiom dependency in " + line)
+    if pending:
+        sys.exit(f"Missing reports for {pending}")
+    print(f"Verified {len(names)} public theorems in {len(MODULES)} modules.")
+
+
+def main():
+    if {p.stem for p in SRC.glob("*.lean")} != set(MODULES):
+        sys.exit("Unexpected module list")
+    pkgs = packages()
+    os.environ.setdefault("ELAN_TOOLCHAIN", "leanprover/lean4:v4.37.1")
+    os.environ["PATH"] += os.pathsep + str(Path.home() / ".elan/bin")
+    with tempfile.TemporaryDirectory(prefix="degrees-") as tmp:
+        os.chdir(tmp)
+        libs = sorted(pkgs.glob("*/.lake/build/lib/lean"))
+        os.environ["LEAN_PATH"] = os.pathsep.join([tmp, *map(str, libs)])
+        version = run("lean", "--version")
+        print(version, flush=True)
+        if "version 4.37.1," not in version:
+            sys.exit("Expected Lean 4.37.1")
+        sub = Path("Degrees")
+        sub.mkdir()
+        local = r"^import (" + "|".join(MODULES) + r")$"
+        for mod in MODULES:
+            code = (SRC / (mod + ".lean")).read_text()
+            if re.search(r"\b(sorry|native_decide|admit|axiom|unsafe|implemented_by|extern)\b", code):
+                sys.exit("Disallowed token in " + mod)
+            # Keep every local import under one prefix for exhaustive replay.
+            file = sub / (mod + ".lean")
+            file.write_text(re.sub(local, r"import Degrees.\1", code, flags=re.M))
+            print("Building", file, flush=True)
+            run(*LEAN, "-o", file.with_suffix(".olean"), file)
+        print("Kernel replay", flush=True)
+        # leanchecker launches a task with its own environment per target.
+        os.environ.setdefault("LEAN_NUM_THREADS", "2")
+        replay = run("leanchecker", "--verbose", "Degrees")
+        print(replay, flush=True)
+        if any("replaying Degrees." + m not in replay.splitlines() for m in MODULES):
+            sys.exit("Incomplete kernel replay")
+        check_axioms()
+
+
+if __name__ == "__main__":
+    main()
