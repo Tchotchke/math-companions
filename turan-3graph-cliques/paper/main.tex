@@ -1,0 +1,2029 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,hmargin=.92in,vmargin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{cblue}{RGB}{24,90,175}
+\definecolor{cred}{RGB}{185,38,38}
+\definecolor{cgray}{RGB}{95,95,95}
+\definecolor{cgold}{RGB}{175,115,0}
+\definecolor{cbg}{RGB}{245,248,253}
+\definecolor{cbgred}{RGB}{253,245,245}
+\usepackage[hidelinks,unicode]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\term}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={A 26-label counterexample and improved lower bounds for the Turán densities of 3-graph cliques},
+pdfauthor={Matthew Teschke}}
+\title{A $26$-label counterexample and improved lower bounds for the Tur\'an densities of $3$-graph cliques}
+\author{Matthew Teschke}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tur\'an conjectured that the limiting maximum edge densities of
+$3$-graphs avoiding $K_5^{(3)}$ and $K_6^{(3)}$ are $3/4$ and $21/25$,
+respectively. Ma and Zhao recently disproved both predictions.
+The standard construction $F(R)$ keeps triples seeing both colours
+in a balanced red--blue pair colouring and has density $3/4$.
+We change the link of one exceptional class over a weighted six-cycle.
+To prevent a fifth vertex from extending an old four-clique, the
+missing link pairs must meet every such clique.
+On the core this costs $14$ in ordered pair weight, below the
+break-even cost $15$. The difference gives a gain linear in the
+mass of the exceptional class.
+
+We obtain an explicit deterministic $K_5^{(3)}$-free pattern on
+$26$ weighted labels of density above $3/4$, verified in Lean~4.
+A standalone sign-matrix inequality proves that $26$ is minimal
+under stated restrictions on the core and exterior. Refinements give
+\[
+ \pi(K_5^{(3)})>3/4+3.8589895533\cdot10^{-12},\qquad
+ \pi(K_6^{(3)})>21/25+3.7288631\cdot10^{-14}.
+\]
+A three-destination rule for omissions lets us keep five-cliques
+inside one slot while preventing six-cliques. We also give a family
+of density $3/4$ outside $F(R)$. Its alternating six-cycle has exact
+ordered edit distance $7/96$ from $F(R)$. No $K_5^{(3)}$-free extension
+by unsplit independent classes improves its density for one insertion
+after arbitrary finite subdivision or two insertions without subdivision.
+\end{abstract}
+
+\section{Introduction and main results}\label{intro}
+Write $K_k=K_k^{(3)}$ and $\pi_k=\lim_{n\to\infty}\ex(n,K_k)/\binom n3$,
+where $\ex(n,K_k)$ is the maximum number of edges in a $K_k$-free $3$-graph on $n$ vertices.
+Averaging over induced subgraphs makes the ratios nonincreasing.
+Following his graph theorem in 1941, Tur\'an posed the hypergraph problem
+and conjectured the value $1-4/(k-1)^2$ for $k\ge4$
+\cite{T41,T61,T70}. Sidorenko disproved the corresponding conjecture in
+higher uniformities \cite{S81,S95}. See also Keevash \cite{Keevash}.
+Ma and Zhao \cite[Theorem~1.1]{MZ} proved $\pi_k>1-4/(k-1)^2$ for every $k\ge5$.
+Their argument leaves $k=4$ open.
+
+\term{Intuition for the $14<15$ mechanism}
+Given a red--blue pair colouring $R$, let $F(R)$ keep the triples
+seeing both colours. For total mass $N$, write $E$ for the sum,
+weighted by vertex mass, of squared red-degree deviations from $N/2$.
+Goodman's identity gives limiting density $3/4-3E/N^3$. Balanced
+degrees attain $3/4$, so recolouring alone cannot improve it.
+
+Ma and Zhao add a complete tripartite $3$-graph inside a red clique.
+We change which pairs form triples with a vertex of one exceptional
+class $T$. To block a five-clique through that vertex we must omit a
+pair from each old four-clique. Our six-cycle has mass $8$ and blue
+degree $3$ throughout. Opening the link to all core pairs gains
+$8\cdot3=24$ units of ordered pair weight. The degree imbalance at
+$T$ costs $3^2=9$ to first order, leaving $15$ for omissions.
+Five pair types suffice and cost $14$, so the gain stays positive
+for small positive mass of $T$. An exterior matching spreads the
+remaining degree errors over many labels, driving their squared
+loss $E_{\rm out}$ to zero.
+
+The issue for a finite pattern is how few labels suffice. Indeed, from
+any sufficiently large example of density $3/4+\eta$ with fixed
+$\eta>0$, one can take a label per vertex and omit all repeated types.
+The resulting blow-up has limiting density
+$(3/4+\eta)(1-1/n)(1-2/n)$. We give an explicit deterministic
+$(D,\mathcal T)$ pattern on just $26$ labels. A sign-matrix lemma with
+constant $298$ gives a matching lower bound in a specified model
+without enumeration. An exact finite calculation improves the constant
+to $269$ and widens the range of the result.
+
+For $K_6$ we change where selected pairs may extend. We can then add
+monochromatic triples that complete five-cliques inside the core
+while blocking every sixth vertex. Finally we ask which examples
+at equality admit a profitable change of link. A family outside $F(R)$ reaches
+$3/4$, yet its six-label member resists both a single insertion and two
+simultaneous insertions under the hypotheses of Theorem~\ref{equal}.
+
+\begin{proposition}[Scaling]\label{scale}
+If $\pi_5\ge3/4+\delta_5$, then
+\[
+ c^*:=\lim_{k\to\infty}(k-1)^2(1-\pi_k)
+ =\inf_{t\ge2}t^2(1-\pi_{t+1})\in[2,4-16\delta_5].
+\]
+\end{proposition}
+\begin{proof}
+For $t\ge2$, de Caen's bound \cite{Caen} gives $1-\pi_{t+1}\ge1/\binom t2$.
+Indeed let $p_j$ be the probability that $j$ independent uniform vertices
+are distinct and form a clique, allowing coincidences for $j=2$ so $p_2=1$.
+Given a $j$-clique, count its $(j-1)$-faces extended to a $j$-clique by a fresh
+draw. Unless the whole clique extends, at most two faces extend, since
+a missing triple through the draw spoils every face containing its old pair
+(and a collision allows at most one). Counting by the shared face and
+writing $U$ for the probability of extending a random $(j-1)$-tuple
+(zero off cliques), we have $\E U=p_j$. Thus for $j\ge3$,
+$j p_j^2/p_{j-1}\le j\E U^2\le 2p_j+(j-2)p_{j+1}$ by Cauchy--Schwarz
+and the face count. For $p_j>0$ this bounds $1-p_{j+1}/p_j$ by
+$j/(j-2)$ times $1-p_j/p_{j-1}$, hence by $\binom j2(1-p_3)$.
+At the first zero the left side is one. Taking limits gives the claim.
+
+For the Fekete argument put $f(t)=(1-\pi_{t+1})^{-1/2}$. Join two asymptotically extremal
+examples of clique capacities $s,t$ by including all crossing triples.
+Capacities add. The limiting missing fraction at proportions $x,1-x$ is
+$x^3/f(s)^2+(1-x)^3/f(t)^2$, minimized by H\"older at
+$x=f(s)/(f(s)+f(t))$. Thus $f(s+t)\ge f(s)+f(t)$.
+Writing $n=qt+r$ with $2\le r\le t+1$ gives
+$\liminf f(n)/n\ge f(t)/t$, hence the limit equals the supremum.
+Take inverse squares and use $t=4$.
+\end{proof}
+
+\begin{theorem}\label{bounds}\normalfont
+We have $\pi_5\ge3/4+\delta_5$, $\pi_6\ge21/25+\delta_6$, where
+\begin{align*}
+\delta_5&=\frac{43670576221782906453459758609438249}
+{11316583167293870238962594676087915235469273088}
+>3.8589895533\cdot10^{-12},\\
+\delta_6&=\frac{6385899251464286271003160466735163367140203}
+{171255930469427169175302747524352070401417829933946560125}
+>3.7288631\cdot10^{-14}.
+\end{align*}
+In particular
+\[
+ c^*\le4-\frac{43670576221782906453459758609438249}
+ {707286447955866889935162167255494702216829568}
+ <4-6.1743832853\cdot10^{-11}.
+\]
+\end{theorem}
+
+\term{Comparison with Ma and Zhao}
+The first three rows give rounded excesses over the conjectured
+densities. Each of the last two rows divides the third row by the
+indicated benchmark. Neither benchmark optimizes the full construction
+of Ma and Zhao.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & $\pi_5-3/4$ & $\pi_6-21/25$\\
+\midrule
+Ma--Zhao v1, displayed family, optimized & $5.037\cdot10^{-22}$ & $3.223\cdot10^{-23}$\\
+Ma--Zhao, reweighted $13$ classes & $8.013\cdot10^{-19}$ & $5.041\cdot10^{-21}$\\
+Theorem~\ref{bounds} & $3.859\cdot10^{-12}$ & $3.729\cdot10^{-14}$\\
+\midrule
+Ratio to displayed family & $7.66\cdot10^9$ & $1.16\cdot10^9$\\
+Ratio to reweighted examples & $4.82\cdot10^6$ & $7.40\cdot10^6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed excesses in \cite[(3) and Section~3]{MZ} are $M(x)$
+and $8M(x)/125$, where
+\[
+ M(x)=162x^3-\frac{3(59128)^2x^4}{2(1-632x)}.
+\]
+The adjusted red probability on $QS$ is $1/2-389x/(1-632x)$.
+On $0<x<1/1410$ the probabilities are admissible and $M'(x)/x^2$
+decreases through zero, since $x(4-1896x)/(1-632x)^2$ increases.
+Bisection with rational endpoints brackets both maxima.
+
+For the second row, use the notation of \cite[Sections~2--3]{MZ}.
+Take $(r,x)=(0,1/3700000)$ for $K_5$ and $(76,1/8000000)$ for $K_6$.
+Set $d=76(161+r)x^2$. Use weights
+\[
+\begin{aligned}
+ w(X_i)&=3x,\quad w(Y_1)=y=1/2-79x,\quad
+ (w(U_j),w(V_j),w(Z_j))=(15,29,35)x\quad(j=2,3),\\
+ w(P)&=rx,\qquad w(Q)=q=76x+d,\qquad w(S)=s=1/2-(164+r)x-d.
+\end{aligned}
+\]
+Take $QS$ blue, $Y_1Q$ blue with probability $f=((161+r)x+d)/y$
+and $U_jZ_j$ red with probability $3/5$, independently on free pairs.
+The remaining colours are prescribed. These choices are allowed by
+\cite[Lemmas~2.1 and~3.1]{MZ}, including the empty $P$ for $K_5$.
+Only $Y_1,S$ have nonzero red-degree errors on occupied classes,
+respectively $d-qf,-d$. Thus the five-clique excess is
+\[
+ D=162x^3-3\big[y(d-qf)^2+sd^2\big].
+\]
+For $r=76$ the mass of $X_1\cup Y_1\cup P$ is $1/2$, so the two
+modified slots are balanced and the six-clique excess is $(2/5)^3D$.
+The factor is the probability that all three vertices lie in these
+slots. Exchanging destinations of equal mass has zero net cost.
+Section~\ref{six} gives a separate comparison with a two-destination
+lift at fixed core masses.
+
+\term{Finite patterns}
+A \emph{capacity-two pattern} on labels of positive masses $w_i$ omits
+$iii$, omits $iij$ for arrows $ij\in D$, and omits the distinct triples
+in $\mathcal T$. All other types are present. Repetitions mean different
+vertices of the same label. Write $N=\sum w_i$ and $P$ for the sum of
+$w_iw_jw_k$ over missing ordered triples, including repetitions. A pattern
+is free if every multiset of the forbidden size has a missing subtriple.
+Replacing labels by independent sets in the indicated proportions then
+gives free graphs of limiting density $1-P/N^3$. Indeed rounding changes
+the proportions by $o(1)$ and sampling the same physical vertex twice has
+probability $o(1)$.
+
+\begin{theorem}\label{small}\normalfont
+There are $K_5$-free $(D,\mathcal T)$ patterns on $26$ labels with
+$(N,N^3-4P)=(260929,9321)$ and $(432735,252291)$.
+The first has $269$ arrows and $840$ missing distinct triples.
+Their excesses over $3/4$ exceed $1.3117\cdot10^{-13}$ and
+$7.7835\cdot10^{-13}$. With all masses one there are examples with
+$(N,N^3-4P)=(143693,9)$ and $(143963,15)$.
+\end{theorem}
+
+Lean~4 verifies the first pattern and the strict bound
+$\ex(n,K_5)/\binom n3>3/4+9321/(4\cdot260929^3)$ for every $n\ge3$.
+Together with a separate six-clique witness, it verifies a fixed
+improvement for each $k\ge5$ for all sufficiently large $n$
+(Section~\ref{verification}).
+
+\begin{theorem}\label{transport}\normalfont
+Consider a $K_5$-free pattern of Section~\ref{five} with one exceptional
+label, positive excess, $A>0$, $0<q\le2A$ and $G/A^3\le0.0083$.
+The exterior may have unequal degree errors, rectangular incidence
+matrices and either colour on each $Q$ loop.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item If $h/A\ge8/3$, the augmented sign matrix $W$ of Section~\ref{sign}
+has rank at least ten. With exactly six occupied core labels the
+minimum number of occupied labels is $26$. The analytic proof uses
+constant $298$. With the computer-assisted refinement to $269$, both
+conclusions hold already for $h/A\ge2.44$.
+\item If $h/A\ge2.68$, the excess is less than $4.029026549\cdot10^{-12}$.
+\item If $h/A\ge2.678$ and all occupied label masses are positive integers
+(in particular $t_0\ge1$ in original units), their sum is at least $141375$.
+\end{itemize}
+\end{theorem}
+\term{Scope of the cutoffs}
+The bounds on $G/A^3$ and $h/A$ isolate the problem of transporting
+degree errors through the exterior of the blue six-cycle and its
+refinements. The limiting example has $G/A^3\approx0.00823$ and
+$h/A\approx2.683$, so the ceiling leaves less than $4.41\%$ above
+$\delta_5$ in the specified range. This comparison gives no global
+optimum over cores or upper bound on $\pi_5$.
+
+The integer bound concerns total mass before splitting, which becomes
+the number of unit labels after splitting. The smaller unit example
+is within $1.65\%$ of this bound.
+
+Ordered edit distance is the limiting probability of disagreement on
+a uniform ordered triple. In the next two statements, the link of
+a new label consists of the old pairs that make an edge with it.
+Its double neighbours are the old vertices that make an edge with
+two vertices of that label.
+\begin{theorem}\label{equal}\normalfont
+The alternating bijections of Section~\ref{family} give $K_5$-free
+patterns on $2k$ labels for $k\ge3$ with maximum density $3/4$ over
+all weights, attained at equal weights. For the alternating six-cycle
+the minimum ordered distance to $F(R)$ is $7/96$, attained even with
+$F(R)$ free. Consider $K_5$-free extensions of this equal-weight
+six-label base. For a single insertion, subdivide the old labels
+arbitrarily into finitely many types. For two insertions keep the old
+labels unsplit. Each inserted class remains a single unsplit independent
+label with one link and one double-neighbour set. The triple predicate
+depends only on labels and the old triples are unchanged. The maximum
+single link density is $3/4$. Neither insertion can raise the density.
+\end{theorem}
+
+\begin{theorem}\label{barriers}\normalfont
+In a $K_5$-free pattern of Section~\ref{five} with $y>0$ and
+$0<q\le2A$, suppose the core has mass one, common blue degree $A>0$
+and no deletions. Then the linear coefficient $g$ of $G$ satisfies $g\le5A^2/4$,
+and $G\le100A^3/243$. Positive gain forces $t<A$, and positive excess
+in the exterior model is $O(A^6)$ as $A\to0$.
+
+For $K_6$-free extensions of the balanced directed five-cycle,
+subdivide the old labels arbitrarily into finitely many types, preserving
+the old triples. The inserted class remains a single unsplit independent
+label of positive mass with one link and one double-neighbour set, and the
+triple predicate depends only on labels. The density is strictly below
+$21/25$.
+
+For $K_{t+1}$-free patterns on $t$ equal slots with whole destinations as in
+Section~\ref{obstructions}, the sharp limiting bound is $1-4/t^2$.
+The independent first-moment test there also cannot beat the constant four.
+\end{theorem}
+
+\term{Organization of the paper}
+Section~\ref{five} builds the counterexample and refines its core for
+the five-clique bound. Section~\ref{six} adapts the construction to
+six-cliques. Section~\ref{sign} proves conditional minimality and
+bounds the gain available from the exterior. Section~\ref{family}
+explains why a different pattern of density $3/4$ outside $F(R)$
+resists the same link perturbation. Section~\ref{obstructions} gives
+structural obstructions and open problems. Section~\ref{verification}
+describes the standalone exact verifier and the Lean~4 formalization.
+
+\section{A core and one exceptional link}\label{five}
+The six blocks of the small core $X$ supply a positive gain $G$ when
+we edit the link of a single exceptional class $T$.
+Two large reservoirs $Y,S$ form a bipartition with red pairs inside
+each side and blue pairs between them. A small buffer $Q$ meets the
+reservoirs in carefully chosen pairs to offset the imbalance from the
+core at vanishing quadratic cost. We first count the gain and compress
+the exterior to prove Theorem~\ref{small}, then refine the core by
+nested prefixes for the five-clique bound in Theorem~\ref{bounds}.
+Figure~\ref{fig:core} shows the two scales of the construction.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(158,73)
+\small
+\put(36,70){\makebox(0,0){\textbf{(a) The six-block core $X$}}}%
+\put(116,70){\makebox(0,0){\textbf{(b) The exterior and the core}}}%
+\put(72,1){\color{cgray!35}\line(0,1){71}}%
+% Radius 21, centre (36,37). The red arc separates 24 from the blue edge.
+{\color{cblue}\linethickness{1.2pt}%
+\qbezier(39.8,55.8)(45.45,52.55)(51.1,49.3)
+\qbezier(54.2,44)(54.2,37)(54.2,30)
+\qbezier(51.1,24.7)(45.1,21.25)(39.1,17.8)
+\qbezier(32.9,17.8)(27.25,21.05)(21.6,24.3)
+\qbezier(17.8,30.9)(17.8,37)(17.8,43.1)
+\qbezier(21.6,49.7)(27,52.75)(32.2,55.8)
+\qbezier(14,49.7)(4,54)(4,47.5)
+\qbezier(4,47.5)(4,41)(14,45.3)
+\qbezier(14,28.7)(4,33)(4,26.5)
+\qbezier(4,26.5)(4,20)(14,24.3)}%
+{\color{cred}\linethickness{1pt}%
+\multiput(33.8,54.2)(-1.41,-2.44){10}{\qbezier(0,0)(-.55,-.95)(-1.1,-1.9)}%
+\multiput(34.2,19.1)(-1.45,2.51){10}{\qbezier(0,0)(-.55,.95)(-1.1,1.9)}%
+\qbezier[18](52,44.6)(44,37)(52,29.4)
+\qbezier[14](39.8,60.2)(50,64)(50,59)
+\qbezier[14](50,59)(50,54)(40.3,57.3)
+\qbezier[14](39.1,13.9)(50,10)(50,15)
+\qbezier[14](50,15)(50,20)(39.5,16.7)}%
+\put(36,58){\circle{7}\circle{8.5}\makebox(0,0){$0$}}%
+\put(54.2,47.5){\circle{7}\makebox(0,0){$4$}}%
+\put(54.2,26.5){\circle{7}\makebox(0,0){$2$}}%
+\put(36,16){\circle{7}\makebox(0,0){$1$}}%
+\put(17.8,26.5){\circle{7}\circle{8.5}\makebox(0,0){$5$}}%
+\put(17.8,47.5){\circle{7}\circle{8.5}\makebox(0,0){$3$}}%
+{\color{cgray}\footnotesize
+\put(27.5,58){\makebox(0,0){$(1)$}}%
+\put(62,47.5){\makebox(0,0){$(2)$}}%
+\put(62,26.5){\makebox(0,0){$(2)$}}%
+\put(27.5,16){\makebox(0,0){$(1)$}}%
+\put(17.8,18.5){\makebox(0,0){$(1)$}}%
+\put(17.8,55.5){\makebox(0,0){$(1)$}}}%
+% Reservoirs above X and T. The two outer dotted arcs end at Q.
+{\color{cblue}\linethickness{1.2pt}%
+\qbezier(98.5,58)(116,58)(133.5,58)
+\qbezier(91,52.5)(94.5,46.5)(98,40.5)
+\qbezier(141,52.5)(137.5,46.5)(134,40.5)
+\qbezier(113.5,35)(116,35)(118.5,35)
+\qbezier(127,29.5)(123.5,24)(120,18.5)}%
+{\color{cred}\linethickness{1pt}%
+\multiput(96,53.2)(3.2,-1.715){8}{\qbezier(0,0)(1.25,-.67)(2.5,-1.34)}%
+\multiput(136,53.2)(-3.2,-1.715){8}{\qbezier(0,0)(-1.25,-.67)(-2.5,-1.34)}%
+\multiput(105,29.5)(1.48,-2.32){5}{\qbezier(0,0)(.56,-.88)(1.12,-1.76)}}%
+{\color{cgray}\linethickness{1.3pt}%
+\qbezier[28](81,52.5)(73,18)(103,13)
+\qbezier[28](151,52.5)(159,18)(129,13)}%
+\footnotesize
+\put(87,58){\oval(22,11)\makebox(0,0){\shortstack{$Y$\\Red clique}}}%
+\put(145,58){\oval(22,11)\makebox(0,0){\shortstack{$S$\\Red clique}}}%
+\put(102,35){\oval(22,11)\makebox(0,0){\shortstack{$X$\\Core, $G>0$}}}%
+\put(130,35){\oval(22,11)\makebox(0,0){\shortstack{$T$\\Exceptional}}}%
+\put(116,13){\oval(26,11)\makebox(0,0){\shortstack{$Q$\\Balancing buffer}}}%
+\put(36,3){\makebox(0,0){\textcolor{cblue}{Blue pairs}\quad
+ \textcolor{cred}{Omissions $K$}\quad Rings $D_2$}}%
+\put(116,3){\makebox(0,0){\textcolor{cblue}{Blue}\quad
+ \textcolor{cred}{Red}\quad\textcolor{cgray}{Dotted links balance degrees}}}%
+\end{picture}
+\caption{Numbers in parentheses give block weights. In (a) the red
+marks show the five omissions $00,11,05,13,24$ in the link of $T$.
+In particular $24$ is blue in the core but omitted in the link.
+Panel (b) shows the pair colours before the link edits.}
+\label{fig:core}
+\end{figure}
+
+Use a core $X$ of masses $V_i$ and total mass $z$,
+one exceptional class $T$ of mass $t$, and families $Y,S,Q$ of total
+masses $y,s,q$. Write $Q_j$ also for the individual masses. Set
+\[
+ A=N/2-y-t,\qquad h=z-t,\qquad B=2A-q,\qquad y-s=h-B.
+\]
+Colour pairs symmetrically, including loops. Both $Y$ and $S$ are red
+cliques, with blue pairs between them. The core is blue to $Y$ and red
+to $S,Q$. The red neighbours of $T$ are precisely $Y$. Distinct $Q$ classes have red
+cross pairs. Their loops and the $YQ,SQ$ incidences are arbitrary.
+
+Start with $F(R)$. On $TXX$ retain precisely the pairs outside a symmetric
+omission matrix $K$, and add $TTX_i$ for $i\in D_2$. Allow deletions
+of core edges of ordered mass $3L_0$ (zero in our examples). Write $d_i$
+for the blue degree within $X$, and $m_D=\sum_{i\in D_2}V_i$.
+
+\begin{lemma}[Goodman excess formula for one exceptional link]\label{lem:profit}
+Let $r_i$ denote the red degrees on all labels. Write
+$E=\sum w_i(r_i-N/2)^2$ and let $E_{\rm out}$ be its part on $Y,S,Q$.
+If $3J$ is the change in ordered edge mass from $F(R)$ and $G$ is
+what remains of $J$ after the degree losses on $X,T$, then the
+density excess $\delta$ over $3/4$ satisfies
+\begin{equation}\label{profit}
+\begin{aligned}
+ J&=t\left(\sum V_i d_i-V^\top K V\right)+t^2m_D-L_0,\\
+ G&=J-t(A+t)^2-\sum V_i(A-d_i)^2,\\
+ \delta&=3(J-E)/N^3=3(G-E_{\rm out})/N^3 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each mixed triple has two positions incident with unlike colours.
+At a fixed position of label $i$ the other two positions can supply
+a red and a blue neighbour in either order. Summing over the three
+positions and dividing by two gives Goodman's count \cite{Goodman}
+for the reference edge mass,
+\[
+ 3\sum w_i r_i(N-r_i)=3N^3/4-3E.
+\]
+The reference $TXX$ contains exactly the red pairs. Replacing them
+by all pairs outside $K$ gains the blue pair mass less the omission
+cost, for each of the three positions of $T$. The reference $TTX$
+is empty, so the double neighbours contribute $3t^2m_D$.
+Subtracting the core deletions $3L_0$ gives the first line.
+The red errors $r_i-N/2$ are $A-d_i$ on $X$ and $-(A+t)$ on $T$.
+Removing their squared contributions leaves exactly $E_{\rm out}$
+to charge against $G$.
+\end{proof}
+
+\begin{remark}
+Positive excess rules out any representation by $F(R)$ alone, even
+allowing arbitrary pair colours within the classes.
+\end{remark}
+
+\term{The six blocks}
+We apply Lemma~\ref{lem:profit} with $L_0=0$.
+In order $0,\ldots,5$ use blue cycle $(0,4,2,1,5,3)$ and blue loops
+$3,5$. The unordered omissions are $00,11,05,13,24$ and
+$D_2=\{0,3,5\}$. With $V=(1,1,2,1,2,1)$ every blue degree is $3$.
+At $A=3$ the ordered omission cost is $1+1+2+2+8=14<15=A(z-A)$,
+so $G=t-3t^2-t^3$. In particular the linear coefficient is the
+saving $15-14$, since $\sum V_i d_i-A^2=A(z-A)$.
+
+\term{A worked example}
+Scale to $V=(6,6,12,6,12,6)$ and put $t=1$, $z=48$, $A=q=18$, $h=47$.
+All six blue degrees are $18$ and the cost is $504$. Thus
+$G=(48\cdot18-504)+18-19^2=17$.
+Match $m$ pairs $Y_i,Q_i$ of respective masses $47,18/m$, with only
+the matching blue across $YQ$, blue $Q$ loops, all $SQ$ blue and
+$S$ of mass $47m-29$. Then
+\[
+ E_{\rm out}=(47m+18)(18/m)^2,\qquad N=94m+38,\qquad
+ \delta\big|_{m=1200}=\frac{23487}{2612182106299040000}>0.
+\]
+Indeed the absolute errors on $Y,Q$ are $18/m$ and the error on $S$
+is zero. The loss tends to zero while $G$ stays fixed.
+Here $h/A=47/18<8/3$, unlike the compact patterns below.
+
+\term{Compression}
+The matching uses many labels to keep every error small. Instead we
+use nine $Q$ labels and ten rows in $Y,S$ combined, choosing different
+subsets of $Q$ on different rows. Keep the six blocks unsplit and the
+$Q$ loops blue. In the following data $(r,v)$ denotes
+a row of mass $v$ with blue neighbours given by the set bits of $r$,
+starting with the low bit for $Q_0$. Each line of pairs lists all rows
+of one side.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+ & $N=260929$\\
+\midrule
+$V,t$ & $(64,61,139,79,143,81),\ 29$\\
+$Y$ & $(458,21456),(6,1864),(104,30430),(416,11639),(284,27264),(145,37582)$\\
+$S$ & $(327,41504),(246,37022),(173,22726),(315,28555)$\\
+$Q$ & $(68,35,56,4,13,63,24,10,18)$\\
+\midrule
+ & $N=432735$\\
+\midrule
+$V,t$ & $(81,76,174,98,179,102),\ 37$\\
+$Y$ & $(385,36998),(270,66303),(368,23250),(85,58553),(41,30976)$\\
+$S$ & $(359,25879),(236,55147),(475,53495),(178,70606),(317,10390)$\\
+$Q$ & $(40,48,58,19,36,82,7,85,16)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first pattern $A=401/2$, $B=110$, $h=538$, $G=65860$ and
+every exterior error has magnitude $1/2$. Thus $4E_{\rm out}=260333$,
+giving excess $9321/(4\cdot260929^3)$. The second gives
+$84097/108045032598220500$. These counts use all triples of labels,
+so neither construction requires random pair choices.
+
+\term{Unit labels}
+Use the following totals and prefix lengths.
+\begin{center}\small
+\begin{tabular}{@{}rllr@{}}
+\toprule
+$N$ & Block totals & Prefix lengths & Short rows\\
+\midrule
+143693 & $53,48,113,64,118,66$ & $59,58,4,3,2,1$ & 9\\
+143963 & $52,48,114,65,118,66$ & $57,56,3,2,1$ & 38\\
+\bottomrule
+\end{tabular}
+\end{center}
+Make the first units of $2,3$ blue to each other. In block $4$ each
+successive unit sees the indicated blue prefix of $5$, with all further
+lengths zero. Make the first two units of $4$ red to $0$. Inherit all
+other data. Use the matching of the worked example with $t=24$, $m=164$, $Q_i=1$,
+$w(Y_i)=h-1$ reduced by one on the indicated initial rows, and
+$s=y+163-h$. Here $A=163.5$ and $h=438,439$, respectively.
+Both ratios $h/A$ exceed $2.678$ and only the second exceeds $2.68$.
+Counting gives $(4G,4E_{\rm out})=(143282,143279),(143785,143780)$.
+Splitting a parent of mass $w$ into $w$ unit labels and pulling back
+the entire predicate preserves both the ordered count and freeness.
+Every parent triple has exactly the product of its weights as its number
+of lifts, also when parents coincide.
+
+\begin{lemma}[$K_5$-freeness of nested-prefix refinements]\label{lem:k5free}
+The six-block seed remains $K_5$-free under the following refinements.
+Keep $K,D_2$ constant on the original blocks. Allow nested blue
+neighbourhoods across $23$ and $45$ (ordered by inclusion on each side),
+and let the colour of $04$ depend only on the vertex in $4$.
+Keep all other core colours. The exterior incidences and $Q$ loops
+may vary as in the model.
+\end{lemma}
+\begin{proof}
+Positions always represent distinct vertices,
+even when their labels agree.
+
+Suppose a five-clique exists. All its $QQ$ pairs are red. A blue pair
+would have a common label and could not occur with $T$, since $TQQ$
+would be blue. The other three vertices would each see both endpoints
+in red, forcing all three of their mutual pairs blue, a contradiction.
+
+\emph{No vertex in $T$.}
+Every triple is mixed. Three neighbours of one colour would form a
+triangle in the other, so both colour graphs are induced five-cycles
+\cite[Proposition~1]{BHS}. In such a cycle any two vertices have
+incomparable neighbourhoods on the other three. Each exterior vertex
+sees $X$ in a constant colour, ruling out exactly two core vertices.
+With three or four core vertices an outside vertex would have three
+neighbours of one colour. Thus the core count is zero, one or five.
+
+With zero, the red sets $Y,S,Q$ have sizes $2,2,1$ in some order.
+Two each in $Y,S$ give a blue four-cycle. Otherwise the singleton in
+$Y$ or $S$ already has both blue neighbours across $YS$, giving a red
+triangle with the two in $Q$. With one core vertex, its blue neighbours
+are both in $Y$. Its red neighbours must see each other in blue and
+hence lie one each in $S,Q$. The vertex in $S$ has three blue neighbours.
+
+With five, constancy or nesting prevents a repeated block other than
+$4$. Two in $4$ would be nonadjacent in the blue cycle. Each has a
+private neighbour and the two private neighbours are adjacent. Only
+$0,5$ can distinguish the pair, and neither alone can supply both
+private neighbours by nesting. But $05$ is red. Thus the five blocks
+are distinct. Using both $0,1$ requires all four of $3,4,2,5$ as their
+blue neighbours. Without $0$, block $2$ already sees $1,4$ in blue,
+so $23$ is red and $3$ can see only $5$ in blue. Without $1$, block $0$
+needs $4$ in blue, so $4$ already sees $0,2$ in blue. Then $45$ is red
+and $5$ can see only $3$ in blue.
+
+\emph{Two vertices in $T$.}
+A third is impossible. The other three vertices must be in $Y$ or
+$D_2$, with at most one in $Y$ since $TYY$ is absent. Every retained
+pair in $D_2$ is blue, as is $XY$, giving a blue triangle.
+
+\emph{One vertex in $T$.}
+Among the other four at most one lies in $Y$. All their pairs within
+$S\cup Q$ must be red, since a blue $SQ$ pair makes $TSQ$ blue.
+Three vertices there give a red triangle, and two give one with a
+necessarily present core vertex. With exactly one there, all core pairs
+must be blue, giving a blue triangle in $X$ or with the vertex in $Y$.
+If only $Y$ meets the four outside $X$, the three core vertices must
+instead form a red triangle.
+
+We are left with four core vertices avoiding $00,11,05,13,24$.
+The last three forbidden pairs partition the blocks, so some block
+repeats. None occurs three times by its constant internal colour.
+For a repeated $2$, each remaining vertex needs a blue neighbour in
+that red pair. Only $1,3$ qualify since $24$ is forbidden. They cannot
+mix and $1$ cannot repeat, so both lie in $3$. Their nonempty blue
+neighbourhoods in the repeated pair intersect by nesting, giving a blue
+triangle. For repeated $4$, the candidates $0,5$ similarly force two
+in $5$ and a blue triangle. For repeated $3$ or $5$, each other vertex
+needs a red neighbour in that blue pair. The bans on $13,05$ leave
+$2,4$, which cannot mix. Their internal pairs are red, and their
+nonempty red neighbourhoods in the repeated block are nested. This
+gives a red triangle.
+\end{proof}
+
+The compact and unit constructions satisfy Lemma~\ref{lem:k5free}.
+Together with their counts this proves Theorem~\ref{small}.
+
+\term{A common calculation for both density bounds}
+We now subdivide the core to reduce its degree errors without changing
+the cover. Put $x=V_0$ and use the initial degrees $d_i$ to define
+\[
+ g=t+2A-d_2-d_3,\qquad \lambda=t+2A-d_4-d_5.
+\]
+Give each block a local mass coordinate starting at zero. Turn $04$
+red on the first $H$ of block $4$. For rows at coordinate $r$ in $2,4$,
+respectively, turn blue the prefixes in $3,5$ of lengths
+\[
+ R_{23}(r)=(g-r)_+,\qquad
+ R_{45}(r)=(\lambda-r+x\ind_{r<H})_+ .
+\]
+Assume $0<g<\min(V_2,V_3)$, $0<H<\lambda<V_4$ and
+$x+\lambda<V_5$. Both profiles are nonincreasing, so Lemma~\ref{lem:k5free}
+applies to their finite strip versions.
+
+\begin{lemma}[Gain of monotone prefix profiles]\label{lem:profiles}
+Under these width conditions, the increase over the unsplit $G$ is
+\begin{equation}\label{profiles}
+ (g^3+\lambda^3)/3+2xH(d_0-d_5-H).
+\end{equation}
+For rational data, finite free patterns with the same exterior loss
+approach this gain.
+\end{lemma}
+\begin{proof}
+For any decreasing prefix lengths $R$, the integral of squared column
+degrees contributed by these prefixes is $2\int rR(r)\,\dd r$.
+Indeed the overlap of rows $r,s$ is $R(\max(r,s))$. Expanding the
+degree squares in \eqref{profit}, the change on $23$ is therefore
+\[
+ \int\big[2(g-r)R(r)-R(r)^2\big]\,\dd r .
+\]
+The linear term before charging the columns is $2gR$ because both
+endpoints gain blue degree. Losing $04$ costs
+$2Hx(t+2A-d_0-d_4)+xH^2+Hx^2$. On $45$ the same integral applies with
+$g$ replaced by $\lambda+x\ind_{r<H}$, since these rows lost $x$.
+Completing squares yields $g^3/3$ and
+$\lambda^3/3+Hx(2\lambda+x-H)$ for the two integrals. Subtracting the cost of losing $04$
+gives \eqref{profiles}.
+
+The integral identities also hold for step functions.
+For rational data, partition rows at the breakpoints and into rational
+strips of mesh tending to zero, use midpoint heights and split columns
+at those heights. The resulting finite patterns are free. The integrals
+converge by Riemann summation, and the exterior loss is unchanged.
+Taking the blow-up limit for each pattern first proves the limiting bound.
+\end{proof}
+
+\term{The five-clique bound}
+Use blue $Q$ loops and take
+\[
+ V=(215477866,195905665,465694541,265977415,485266641,270365736).
+\]
+Use $m=218$ matched pairs $Y_i,Q_i$. The blue incidences to $Q$ are the
+matching and all of $SQ$, with $S$ a single label. Put
+\[
+\begin{gathered}
+ t=10^8,\quad A=670348308,\quad b'=335368553/m,\quad w(Y_i)=1795603255,\\
+ q=A+b',\qquad Q_i=q/m,\qquad s=y+t+A-z-b'.
+\end{gathered}
+\]
+Then $N=784423715796$. Directly the exterior loss is
+$y(b'-q/m)^2+s(b')^2+q(b'+h-w(Y_i)-q/m)^2$.
+The parameters give
+\[
+ g=7703293,\qquad \lambda=27275393,\qquad H=(d_0-d_5)/2=9497620.
+\]
+They satisfy the width conditions of Lemma~\ref{lem:profiles}. Substituting the unsplit
+value from \eqref{profit} plus $(g^3+\lambda^3)/3+2xH^2$ gives exactly
+$\delta_5$ in Theorem~\ref{bounds}. Proposition~\ref{scale} gives the
+assertion on $c^*$.
+
+\term{A finite realization}
+Write $V=(a,b,c,d,e,f)$ and take
+\[
+ (u,v,w)=(416394,791466,725626),\qquad j=a+(v+w)/2.
+\]
+In blocks $2,3$ take $18$ strips of width $u$ each, in block $4$ take
+$12$ of width $v$ then $24$ of width $w$, and in block $5$ take
+$24$ of width $w$, one of width $j$ and $11$ of width $v$.
+Append one residual strip to each block. Starting at index zero, make
+$23$ and $45$ blue exactly when the index sum is below $18$ and $36$,
+respectively. Make $04$ red exactly on the first $12$ strips of $4$.
+All other data, including $K,D_2$, are inherited. This gives $114$ core labels.
+With the same exterior the $552$ labels give excess
+\[
+ \delta_{5,\mathrm{fin}}=
+ \frac{11321975947459523074015704063195277}
+ {2933928969298410802694006027133903949936478208}
+ >3.85898093169\cdot10^{-12}.
+\]
+The verifier counts the triples directly and independently checks
+the degree formula. On the matching it groups indices of equal weight.
+A triple using the first $j$ indices of a group of size $r$ represents
+$\binom rj$ increasing relabellings, with the usual $1,3,6$ permutation
+factor according to the number of distinct labels.
+
+\section{Three destinations for six-clique avoidance}\label{six}
+The six-clique bound in Theorem~\ref{bounds} comes from allowing a
+five-clique inside one slot and blocking every possible sixth vertex.
+In the directed cycle of Keevash and Mubayi \cite[Section~9]{Keevash},
+each slot omits its internal triples and every triple formed by a pair
+in that slot and a vertex in the next. Ma and Zhao
+\cite[Section~3]{MZ} exchange two destinations according to pair colour.
+We use a third destination so that selected pairs can block two slots
+at once, as shown in Figure~\ref{fig:k6}. After checking freeness we
+count the gain and bound what two destinations can achieve at the
+comparison masses.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(156,64)
+\small
+\put(42,56){\makebox(0,0){\fcolorbox{cblue}{cbg}{\makebox(29,9){$\mathcal{A}=X\cup Q\cup S$}}}}%
+\put(75,36){\circle{10}\makebox(0,0){$\mathcal{B}$}}%
+\put(62,8){\makebox(0,0){\fcolorbox{cblue}{cbg}{\makebox(29,9){$\mathcal{C}=Y\cup T\cup P$}}}}%
+\put(22,8){\circle{10}\makebox(0,0){$\mathcal{D}$}}%
+\put(9,36){\circle{10}\makebox(0,0){$\mathcal{E}$}}%
+% Three unchanged destinations.
+{\color{cgray}%
+\put(74,30){\vector(-1,-2){8}}%
+\put(19,13){\vector(-1,2){8.5}}%
+\put(11,42){\vector(4,3){15}}%
+\put(91,46){\vector(1,0){13}}}%
+\thicklines
+{\color{cblue}%
+\put(56,50){\vector(4,-3){14}}%
+\put(46,8){\vector(-1,0){18}}%
+\put(91,37){\vector(1,0){13}}}%
+{\color{cred}%
+\multiput(44,50)(-1.55,-3.1){9}{\qbezier(0,0)(-.55,-1.1)(-1.1,-2.2)}%
+\put(30,22){\vector(-1,-2){4}}%
+\multiput(60,14)(1.5,3){4}{\qbezier(0,0)(.525,1.05)(1.05,2.1)}%
+\put(66,26){\vector(1,2){4}}%
+\multiput(91,28)(3,0){3}{\line(1,0){2}}%
+\put(100,28){\vector(1,0){4}}}%
+% A selected pair omits two slots. Keep its arrows separate from the exchanges.
+{\color{cgold}%
+\put(30,50){\vector(-4,-3){16}}%
+\put(34,50){\vector(-1,-3){12}}%
+\put(91,19){\vector(1,0){13}}%
+\linethickness{1.55pt}%
+\qbezier(30,50)(23,44.75)(16,39.5)
+\qbezier(34,50)(28.4,33.2)(22.8,16.4)
+\qbezier(91,19)(96,19)(101,19)}%
+\put(91,56){\makebox(0,0)[l]{\textbf{Omitted destinations}}}%
+\put(108,46){\makebox(0,0)[l]{Cyclic rule}}%
+\put(108,37){\makebox(0,0)[l]{Ordinary blue pair}}%
+\put(108,28){\makebox(0,0)[l]{Red pair}}%
+\put(108,19){\makebox(0,0)[l]{Selected $11$-pair}}%
+\footnotesize
+\put(91,9){\makebox(0,0)[l]{A selected pair keeps $\mathcal{B}$ and}}%
+\put(91,4){\makebox(0,0)[l]{blocks both $\mathcal{D}$ and $\mathcal{E}$.}}%
+\end{picture}
+\caption{Each arrow forbids a third vertex in its target slot.
+In the five-clique of type $(1,1,2,3,0)$ in $\mathcal{A}$, the selected
+$11$-pair blocks $\mathcal{D}$ and $\mathcal{E}$, while an ordinary
+blue pair blocks $\mathcal{B}$. Lemma~\ref{lem:k6free} excludes all
+six-cliques, including extensions within the two modified slots.}
+\label{fig:k6}
+\end{figure}
+
+Use five slots $\mathcal{A},\mathcal{B},\mathcal{C},\mathcal{D},\mathcal{E}$ with
+$\mathcal{A}=X\cup Q\cup S$ and $\mathcal{C}=Y\cup T\cup P$
+(following Ma and Zhao, $P$ denotes the padding class in $\mathcal{C}$).
+Give $X,Y,T,P,Q,S$ masses
+$z,y,1,p,q=p+b,s=a-z-q$, where $a=y+1+p+2u$. Thus the slot masses in
+alphabetical order are $a,a+2u,a-2u,a,a$, of sum $5a$.
+
+\term{Triple rule}
+Inside $\mathcal{A}\cup \mathcal{C}$ start with mixed triples. Outside $XX$ the red pairs
+are $QX,SX,QQ,SS$, $YY,TY$, $PX,PQ,PS$ and the red $YQ$ pairs.
+Split $Y,Q$ separately into $m$ equal parts, colouring $Y_iQ_l$ blue
+if $l-i$ modulo $m$ is below $j$, where
+\[
+ f=j/m=(p+2b+z-1-2u)/(y+p+b).
+\]
+Still within these two slots, for triples containing $T$ but no $P$,
+omit $TTT$, use $TT$ exactly
+with $Y$ and $D_2$, and with one $T$ omit just $YY,QS$ and the $XX$
+pairs in $K$. We specify below a set $Z$ of selected blue pairs inside
+block $1$. Remove them from $K$, include them with $Y$, and add the blue
+core triples containing both a selected and an ordinary blue pair.
+These are precisely a selected pair with a vertex of $2$ or $5$.
+
+For triples meeting $\mathcal{B},\mathcal{D},\mathcal{E}$, omit $\mathcal{B}\mathcal{B}\mathcal{B},\mathcal{D}\mathcal{D}\mathcal{D},\mathcal{E}\mathcal{E}\mathcal{E}$ and $\mathcal{B}\mathcal{B}\mathcal{C},\mathcal{D}\mathcal{D}\mathcal{E},\mathcal{E}\mathcal{E}\mathcal{A}$.
+For an $\mathcal{A}\mathcal{A}$ pair omit destination $\mathcal{B}$ if blue and $\mathcal{D}$ if red, except
+that a selected pair omits both $\mathcal{D},\mathcal{E}$ and keeps $\mathcal{B}$. A $\mathcal{C}\mathcal{C}$ pair omits
+$\mathcal{D}$ if blue and $\mathcal{B}$ if red. Keep every remaining triple.
+Omitting $\mathcal{E}$ alone on a selected pair would give a six-clique with
+$\mathcal{B},\mathcal{B},\mathcal{D},\mathcal{D}$. Relative to an ordinary blue pair, the extra cost after
+restoring $Y$ is $2a-(a+2u)-y=p+1$ per ordered pair, with the three
+positions for the last vertex suppressed.
+
+\term{Exact data}
+Let $w_0,\ldots,w_5$ be the block totals in $X$. Read the entries
+of each column below in order and divide by $10^{10}$. The second
+column of numbers specifies the comparison lift, which uses $Z=\varnothing$.
+\begin{center}\small
+\begin{tabular}{@{}crr@{}}
+\toprule
+ & Three destinations & Two destinations\\
+\midrule
+$w_0,w_1$ & $21460365631,19368889657$ & $21500734176,19534362648$\\
+$w_2,w_3$ & $46229375525,26541269532$ & $46501733976,26565007904$\\
+$w_4,w_5$ & $48320851501,26762592750$ & $48468105504,26998611680$\\
+$H,p$ & $1094684547,66568998845$ & $967565588,66880778551$\\
+$b,u$ & $111606424,55858242$ & $111821248,55965589$\\
+$y$ & $73164198770112$ & $73723681804987$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $H$ is again the width of the red strip on $04$.
+Start with the six blocks of Section~\ref{five},
+writing $d_i$ for their initial blue degrees, and put
+\[
+ x=w_0,\quad g=1+2p-d_2-d_3,\quad \lambda=1+2p-d_4-d_5,\quad
+ \ell=1+p-d_1
+\]
+with $\ell$ replaced by zero for the lift. Use local mass coordinates
+starting at zero. In the limit make $23$ blue below coordinate sum $g$,
+and make $04$ red on the first $H$ of $4$. Row $r$ of $4$ sees a blue
+prefix of $5$ of length $(\lambda-r+x\ind_{r<H})_+$.
+Within $1$ make pairs below coordinate sum $\ell$ selected blue.
+Here $0<g<\min(w_2,w_3)$, $0<H<\lambda<w_4$, $x+\lambda<w_5$ and
+$0\le\ell<w_1$. For the direct construction $f=35051977115/10461554196483$.
+
+For a triangle of side $v>0$ take $n$ strips of width $2v/(2n+1)$ on
+each axis, then a residual strip. Use index sum below $n$, starting at
+zero. This implements $23$ and the symmetric triangle in $1$.
+In $4$ take $n$ equal strips on $[0,H]$, then $n$ of width
+$2(\lambda-H)/(2n+1)$ and a residual strip. Use midpoint heights of the
+displayed prefix function on the first $2n$ strips and zero on the last.
+Writing the positive heights as $\eta_0,\ldots,\eta_{2n-1}$ in decreasing
+order, partition $5$ from $[\eta_0,w_5]$ down to $[0,\eta_{2n-1}]$.
+With consecutive indices from zero, row $i$ sees columns $j>i$. These rational patterns admit proportional blow-ups.
+
+\term{Why five-cliques help}
+In the direct construction take two vertices of the first strip of $1$,
+one from each of the first strips of $2$ and $3$, and one from $0$.
+These form a five-clique. In particular $112$
+is a newly admitted blue triple. Sending the selected pair only to
+$\mathcal{B}$ as an ordinary blue pair would allow $\mathcal{E}$ to extend this clique.
+The extra omissions keep the new triples, whose net contribution we
+compute below.
+
+\begin{lemma}[$K_6$-freeness of the three-destination rule]\label{lem:k6free}
+Every finite refinement just specified is $K_6$-free, including the
+two-destination lift.
+\end{lemma}
+\begin{proof}
+Suppose there is a six-clique. Let $n_{\mathcal{A}},n_{\mathcal{B}},n_{\mathcal{C}},n_{\mathcal{D}},n_{\mathcal{E}}$ count its vertices
+in the five slots, respectively. Write $\mathcal{C}_0=Y\cup T$.
+On any subset of the clique in $\mathcal{A}\cup \mathcal{C}_0$ with no selected pair the triple rule
+is precisely that of Section~\ref{five}, with red $Q$ loops and blue
+$SQ$. By Lemma~\ref{lem:k5free} such a subset has size at most four.
+
+Inside $\mathcal{C}$ all triples must be mixed. Without $P$ the only possible
+triple is $TTY$. Two vertices of $P$ cannot occur with any third
+vertex of $\mathcal{C}$, since all their pairs there are blue. With one in $P$,
+the remaining $\mathcal{C}_0$ pairs must all be red, so there are at most two
+further vertices. Thus $n_{\mathcal{C}}\le3$, and if $n_{\mathcal{C}}=3$ with $P$ present the
+other pair is red, of type $YY$ or $YT$.
+
+In $\mathcal{A}$ the only departures from the mixed rule are selected $11$ pairs
+with $2$ or $5$. At most three vertices lie in $1$. Indeed, among four
+strip indices the least sees all others in blue if the two extremes
+sum to less than $n$, and otherwise the greatest sees all others in
+red. Avoiding a monochromatic triangle at that vertex forces one on
+the other three. This works with ties, and the lift has only red pairs
+there. Since three selected pairs would form a forbidden blue triangle
+in $1$, all selected pairs, if present, share an endpoint.
+
+Two combinations of pairs are impossible.
+\begin{itemize}
+\item An ordinary blue $\mathcal{A}\mathcal{A}$ pair with a red $\mathcal{C}\mathcal{C}$ pair.
+The latter contains $Y$. An ordinary blue core pair makes a missing
+blue triple with $Y$. The only other ordinary blue pair is $SQ$.
+With $YT$ it gives the missing $TSQ$. With $YY$, at least one $YQ$ pair
+must be blue to avoid a red $YYQ$, giving a blue $SQY$.
+\item A red $\mathcal{A}\mathcal{A}$ pair with a blue $\mathcal{C}\mathcal{C}$ pair.
+Any vertex of $P$ makes a red triangle with that $\mathcal{A}\mathcal{A}$ pair.
+Otherwise the blue pair is $TT$, forcing both $\mathcal{A}$ vertices into $D_2$,
+where every pair allowed with $T$ is blue.
+\end{itemize}
+The destinations give
+\[
+ n_{\mathcal{B}},n_{\mathcal{D}},n_{\mathcal{E}}\le2,\qquad n_{\mathcal{B}}=2\implies n_{\mathcal{C}}=0,\qquad
+ n_{\mathcal{D}}=2\implies n_{\mathcal{E}}=0,\qquad n_{\mathcal{E}}=2\implies n_{\mathcal{A}}=0.
+\]
+
+\emph{A selected pair occurs.}
+Now $n_{\mathcal{D}}=n_{\mathcal{E}}=0$. If $n_{\mathcal{B}}=0$ and $P$ is absent, deleting a common endpoint
+of all selected pairs leaves a forbidden five-clique in $\mathcal{A}\cup \mathcal{C}_0$.
+If $n_{\mathcal{B}}=0$ and $P$ occurs, all $\mathcal{A}\mathcal{A}$ pairs must be blue. Four such
+vertices are impossible since every triple would need exactly two
+vertices in $1$ and one in $2$ or $5$. Hence $n_{\mathcal{A}}=n_{\mathcal{C}}=3$. The $\mathcal{A}$ triple
+contains an ordinary blue pair, incompatible with the red pair in $\mathcal{C}$.
+
+If $n_{\mathcal{B}}>0$, all $\mathcal{A}\mathcal{A}$ pairs are red or selected and all $\mathcal{C}\mathcal{C}$ pairs are
+blue. Thus $n_{\mathcal{C}}\le2$. Deleting the common endpoint leaves only red pairs
+in $\mathcal{A}$, so $n_{\mathcal{A}}\le3$. Since $n_{\mathcal{B}}=2$ forces $n_{\mathcal{C}}=0$, only $n_{\mathcal{B}}=1,n_{\mathcal{A}}=3,n_{\mathcal{C}}=2$
+remains. The $\mathcal{A}$ triple must contain a red pair, incompatible with the
+blue $\mathcal{C}\mathcal{C}$ pair.
+
+\emph{No selected pair occurs.}
+If $n_{\mathcal{B}}>0$, all $\mathcal{A}\mathcal{A}$ pairs are red and all $\mathcal{C}\mathcal{C}$ pairs blue. If $n_{\mathcal{D}}>0$,
+the colours are reversed. Either condition gives $n_{\mathcal{A}},n_{\mathcal{C}}\le2$.
+\begin{itemize}
+\item If $n_{\mathcal{B}},n_{\mathcal{D}}>0$, both $n_{\mathcal{A}},n_{\mathcal{C}}\le1$ and $n_{\mathcal{B}}+n_{\mathcal{C}}\le2$. Also $n_{\mathcal{A}}+n_{\mathcal{D}}+n_{\mathcal{E}}\le3$,
+since $n_{\mathcal{D}}=2$ forces $n_{\mathcal{E}}=0$ and $n_{\mathcal{D}}=1$ gives $n_{\mathcal{A}}+n_{\mathcal{E}}\le2$.
+\item If $n_{\mathcal{B}}>0,n_{\mathcal{D}}=0$, then $n_{\mathcal{B}}+n_{\mathcal{C}}\le3$ and $n_{\mathcal{A}}+n_{\mathcal{E}}\le3$. Equality forces
+$n_{\mathcal{B}}=n_{\mathcal{E}}=1$ and $n_{\mathcal{A}}=n_{\mathcal{C}}=2$, with a red $\mathcal{A}\mathcal{A}$ and a blue $\mathcal{C}\mathcal{C}$ pair.
+\item If $n_{\mathcal{B}}=0,n_{\mathcal{D}}>0$, then $n_{\mathcal{D}}+n_{\mathcal{E}}\le2$ unless $n_{\mathcal{D}}=1,n_{\mathcal{E}}=2$, which forces
+$n_{\mathcal{A}}=0$ and at most five vertices. Otherwise six require $n_{\mathcal{A}}=n_{\mathcal{C}}=2$,
+with an ordinary blue $\mathcal{A}\mathcal{A}$ and a red $\mathcal{C}\mathcal{C}$ pair.
+\item If $n_{\mathcal{B}}=n_{\mathcal{D}}=0$, then $n_{\mathcal{E}}=2$ forces $n_{\mathcal{A}}=0$ and at most five vertices.
+Otherwise $n_{\mathcal{A}}+n_{\mathcal{C}}\ge5$, forcing $P$ to occur by Section~\ref{five}.
+Now every $\mathcal{A}\mathcal{A}$ pair is blue, so $n_{\mathcal{A}}\le2$. This requires $n_{\mathcal{A}}=2,n_{\mathcal{C}}=3$,
+again with an ordinary blue $\mathcal{A}\mathcal{A}$ and a red $\mathcal{C}\mathcal{C}$ pair.
+\end{itemize}
+The incompatible pairs exclude each equality case. This proves
+freeness at every refinement, including the lift.
+\end{proof}
+
+\begin{lemma}[Ordered triple count for five slots]\label{lem:sixcount}
+Let $V_i,D_i$ now denote refined masses and final blue core degrees,
+$Z_w$ the ordered mass of selected pairs and $I$ the ordered mass of
+added blue core triples. Write $K$ for the updated matrix. The excess
+over $21/25$ is $3J_n/(5a)^3$, with
+\begin{equation}\label{sixcount}
+\begin{aligned}
+ J_n={}&\sum V_iD_i-V^\top K V+m_D-(1+p)^2-\sum V_i(p-D_i)^2\\
+ &+I/3-(p+1)Z_w-y(b-qf)^2-sb^2-q(q+z-1-yf-2u)^2-4pu^2 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $c=a-2u$, $b_0=a+2u$, $W_0=a+c$.
+Before the link and selected-pair edits, the missing mass divided by
+three is
+\[
+ W_0^3/12+\sum w_i e_i^2+(b_0^3+2a^3)/3+b_0^2c+2a^3
+ +a(a^2+c^2)+2u(a^2-R_{\mathcal{A}\mathcal{A}}+R_{\mathcal{C}\mathcal{C}}),
+\]
+where $e_i$ are red errors from $W_0/2$ inside $\mathcal{A}\cup \mathcal{C}$, and $R_{\mathcal{U}\mathcal{U}}$
+counts ordered red pairs in $\mathcal{U}$. The last term charges the extra mass $2u$ for
+pairs aimed at $\mathcal{B}$. Since $\sum_{\mathcal{A}} w_i e_i-\sum_{\mathcal{C}} w_i e_i=R_{\mathcal{A}\mathcal{A}}-R_{\mathcal{C}\mathcal{C}}-uW_0$,
+expansion gives $20a^3/3+\sum w_i(e_i-\sigma_i u)^2$, with
+$\sigma=1$ on $\mathcal{A}$ and $-1$ on $\mathcal{C}$. The shifted errors on $X,T,Y,S,Q,P$
+are respectively $p-D_i,-1-p,b-qf,-b,q+z-1-yf-2u,2u$.
+Applying the link edits as in \eqref{profit} and the extra pair cost
+gives \eqref{sixcount}. The choice of $f$ minimizes the two squares
+involving it by differentiation.
+\end{proof}
+
+\term{Summing the strips}
+The core terms in the first line of \eqref{sixcount} have the form
+of $G$ with $t=1$ and the degree target $A$ replaced by $p$. Thus
+Lemma~\ref{lem:profiles} applies with width $H$ on $23,04,45$.
+
+On $11$ the extra blue pairs and the reduction of $K$ contribute
+$2Z_w$ together. Since each selected pair is admitted with all of
+$2,5$ and there are three positions for the third vertex,
+$I/3=(w_2+w_5)Z_w=d_1Z_w$. After the pair cost and degree square
+the gain is
+$\ell\int R-\int R^2$. By symmetry $\int R^2=2\int rR$, so this is
+half the triangle functional and tends to $\ell^3/6$.
+Each active interval of width $v'$ loses $(v')^3/12$ by midpoint
+approximation of a line of slope $-1$. A triangle of side $v$ also
+loses $(v/(2n+1))^3/3$ on the tail. Hence exactly
+\[
+ J_\infty-J_n=
+ \frac{g^3/3+(\lambda-H)^3/3+\ell^3/6}{(2n+1)^2}
+ +\frac{H^3}{12n^2}.
+\]
+Adding the limiting gains to the base count gives
+$3J_\infty/(5a)^3=\delta_6$ for the direct rule. The verifier also
+recovers this fraction by summing triples at $n=1,3,6$. At most two
+$YQ$ bits occur in a triple and they are independent conditional on a
+shared endpoint by equal cyclic degrees. Taking the blow-up limit at
+each $n$ in Lemma~\ref{lem:k6free} and then passing to the limit in
+Lemma~\ref{lem:sixcount} proves Theorem~\ref{bounds}.
+
+\term{Comparison with the lift}
+The tabulated lift has limiting excess between $3.686621\cdot10^{-14}$
+and $3.686622\cdot10^{-14}$. The direct excess is about $1.146\%$ larger.
+Lemma~\ref{lem:liftcap} gives a comparison even after optimizing
+the exterior of this lift.
+
+\begin{lemma}[Upper bound for two-destination lifts]\label{lem:liftcap}
+Fix only the lift's $w_i,p$ and $w(T)=1$. Allow any feasible
+$b,u,y,f$, width $H$ and decreasing prefix profiles on $23,45$, still
+with $Z$ empty. Then the limiting excess is less than
+$3.722\cdot10^{-14}$.
+\end{lemma}
+\begin{proof}
+Completing the preceding squares maximizes the first
+line of \eqref{sixcount} at the base value plus
+\[
+ (g^3+\lambda^3)/3+2xH(d_0-d_5-H),\qquad H=(d_0-d_5)/2.
+\]
+Here the positive-part profiles fit at the maximizing width. For
+$H>\lambda$ the displayed expression needs a correction, since the
+baseline $\lambda-r$ becomes negative. On that portion the gain from
+the extra blue prefix per row is at most $(\lambda-r+x)_+^2\le x^2$, whereas the cost per row from $04$
+is $2x(1+2p-d_0-d_4)+2xH+x^2$, larger for $H\ge\lambda$ since
+$1+2p-d_0-d_4+\lambda=2\lambda+d_5-d_0>0$.
+Thus no larger width helps. Call the maximum $U<2.47$.
+
+Consider only positive gain. Then $4pu^2<U$, so $|u|<1$.
+First exclude $0\le s<2p/3$. The $Q$ error is at least
+$q+z-1-y-2u=p-s>p/3$ since $f\le1$. Hence $q<1$ by $U<2.47$
+and $6<p<7$. But $b<1-p$ and $y=s+z+q-1-p-2u>z-3-p$,
+so $y(b-qf)^2>U$ since $z>17$.
+
+Put $R_0=p(p+z-1)$ and
+\[
+ R=q(q+z-1-yf-2u)-y(b-qf)=R_0-2pu-(s-2p)b .
+\]
+By Cauchy--Schwarz the $Y,Q$ losses sum to at least $R^2/(y+q)$,
+where $y+q>0$ by the same mass identity. Apply Cauchy--Schwarz again to
+\[
+ \left(\frac{R}{\sqrt{y+q}},\sqrt{s}\,b,2\sqrt p\,u\right),
+ \qquad
+ \left(\sqrt{y+q},\frac{s-2p}{\sqrt{s}},\sqrt p\right).
+\]
+Their dot product is $R_0$, including at $s=2p$. Thus the exterior
+loss is at least
+\[
+ \frac{R^2}{y+q}+sb^2+4pu^2
+ \ \ge\ \frac{R_0^2}{2a-1-2u-z-4p+4p^2/s}
+ \ >\ \frac{R_0^2}{2a},
+\]
+since $s\ge2p/3$ and $1-z+2p<0$.
+Maximizing $3(U-R_0^2/(2a))/(5a)^3$ at $a=2R_0^2/(3U)$ gives
+less than $3.722\cdot10^{-14}<\delta_6$.
+\end{proof}
+This comparison leaves the joint optimum over the six masses and $p$ open.
+
+\section{Exterior degree errors and the sign matrix}\label{sign}
+To prove Theorem~\ref{transport}, we divide all masses by $A$ and
+$G$ by $A^3$, keeping the same letters so that $A=1$.
+The exterior has to balance degrees on both sides of a sign matrix
+whose entries record pair colours. Small errors on the columns force
+a large weighted sum of square roots, while low rank would force
+the rows to pay more squared error than the core can afford.
+This gives the label minimum. Centring the errors then bounds the
+density gain and, by parity, the total integral mass.
+
+All decimals in this proof are exact. Let $\mathbf{v}$ list the $Y,S$ masses, $L=\sum v_i$ and
+$\mathbf{a}=(Q_1,\ldots,Q_k,B)^\top$ with $\sum a_j=2$ (renumbering from one).
+In column $j$ of $W$ put $+1$ for blue to $Q_j$, $-1$ for red.
+Append column $*$ equal to $+1$ on $Y$ and $-1$ on $S$. Set
+\[
+\begin{gathered}
+ \mathbf{b}=W\mathbf{a},\qquad \mathbf{p}=W^\top\mathbf{v},\qquad
+ \mathbf{e}=\mathbf{c}-\mathbf{p},\\
+ c_j=h+q-2Q_j\ind_{\{\text{blue loop at }j\}},\qquad c_*=h-B.
+\end{gathered}
+\]
+Then $e_*=0$ since $y-s=h-B$. Red mass from row $i$ to $Q$ is
+$(q-\sum_{j\ne *} W_{ij}Q_j)/2$. Add $y+t$ on $Y$ or $s+z$ on $S$
+and subtract $N/2$ to get error $-b_i/2$. For column $j$ the red
+mass to the rows is $(L-p_j)/2$. Adding $z+q$ minus the blue loop
+mass gives error $e_j/2$ after centring. With $H_r=\sum v_i b_i^2$,
+$H_c=\sum a_j e_j^2$, $H=H_r+H_c$, positive excess implies
+\begin{equation}\label{energy}
+ \delta=\frac{3(4G-H)}{4N^3},\qquad H<0.0332,\qquad
+ C=\mathbf{a}^\top\mathbf{c}=\mathbf{v}^\top\mathbf{b}+\mathbf{a}^\top\mathbf{e},\qquad C^2\le(L+q)H .
+\end{equation}
+The last step omits the zero side error in Cauchy--Schwarz.
+
+\begin{lemma}[Exterior energy concentration]\label{lem:conc}
+Under the hypotheses of Theorem~\ref{transport}, if $h\ge2.44$
+then $a_j<1.02$ for all $j$, and $Q_j+B<1.06$ and
+$c_j\ge h+B-0.12$ for each ordinary column. Moreover
+\begin{equation}\label{conc}
+ C\ge 2h-0.24,\qquad
+ \sum a_j\sqrt{c_j}\ge B\sqrt{h-B}+(2-B)\sqrt{h+B-0.12}>3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $h\ge2.44$, $C\ge2h+q^2-2\sum Q_j^2-B^2\ge2h-4$,
+so $L>21$. Any $a_j\ge1.02$ forces $|b_i|\ge2(a_j-1)$ on every
+row, impossible. Put $x=Q_j+B-1$. If $x>0$, rows positive at $j,*$
+have mass at least $(p_j+p_*)/2\ge h-x-e_j/2$, since the first
+expression subtracts the mass negative at both. On these rows $b_i\ge2x$.
+Hence
+\[
+ H\ge4x^2(h-x-e_j/2)+Q_j e_j^2\ge4x^2(h-x)-x^4/Q_j .
+\]
+For $0.06\le x\le1$, $Q_j\ge x-0.02\ge2x/3$, giving at least
+$4x^2(h-11x/8)$, increasing and already above $0.0332$ at $0.06$.
+Thus $Q_j+B<1.06$ and $c_j\ge h+B-0.12$. It remains to check \eqref{conc}.
+Indeed $B(h-B)+(2-B)(h+B-0.12)$ and the radical expression are
+concave on $[0,1.02]$ by differentiation. The endpoints suffice, taking
+$h=2.44$ in the second comparison. To compare $\sqrt x+\sqrt y$ to
+$3$, test the sign of $9-x-y$ before comparing its square with $4xy$.
+\end{proof}
+
+\term{Why rank controls the square roots}
+For $p_j\ge1$ we want to control $\sum_j a_j\sqrt{p_j}$ by the
+row energy $\sum_i v_i b_i^2$. The column sums $p_j$ may fall below
+one, so we continue the square root linearly there. A counterexample
+of rank at most nine would reduce, by eliminating dependent rows and
+columns, to an invertible matrix of order at most nine. After normalizing
+$\mathbf{a}$ to have sum one, we cut the simplex by the signs of
+$W\mathbf{a}$. Within this polytope absolute row sums average without
+cancellation. At a vertex $\mathbf{u}$, the tight rows determine the
+coordinates by determinant ratios. Hadamard and Gram bounds through
+support eight keep nonzero row sums away from zero, so their squares
+control their magnitudes. At order nine Cauchy--Binet bounds the
+combined cost of the different denominators.
+
+\begin{lemma}[Small-support denominator bound]\label{lem:supp8}
+Let $\mathbf{u}$ be a nonnegative vector of sum one with support of
+size $m\le8$. Suppose $m-1$ rows of a sign matrix $W$ vanish on
+$\mathbf{u}$ and are independent on its support. Then each nonzero
+entry satisfies $|(W\mathbf{u})_i|\ge1/21$.
+\end{lemma}
+\begin{proof}
+Choose a nonzero entry $(W\mathbf{u})_i$ and restrict the vanishing
+rows $H$ and the test row $g=W_{i,\cdot}$ to the support.
+Since $H\mathbf{u}=0$ and $\mathbf1^\top \mathbf{u}=1$ on these coordinates, expansion
+in the last row gives
+\[
+ T=\begin{pmatrix}H\\\mathbf1^\top\end{pmatrix},\qquad
+ Z=\begin{pmatrix}H\\g\end{pmatrix},\qquad
+ |(W\mathbf{u})_i|=|\det Z|/|\det T|.
+\]
+Row subtraction makes both determinants divisible by $2^{m-1}$.
+Hadamard's bound $m^{m/2}/2^{m-1}$ for the normalized determinant is
+at most $18$ through order seven and $32$ at eight. A violation thus
+requires $m=8$, $|\det Z|=128$ and $D=|\det T|/128\ge22$.
+
+The Gram matrix $M=TT^\top/8$ of unit rows has
+$\det M=D^2/1024\ge121/256$. Partition the rows by parity of their
+negative counts, with sizes $p\le q$. The inner product of two sign rows is eight
+minus twice their Hamming distance. Thus within a part the correlations
+are zero or $\pm1/2$ (no parallel rows), and across parts the magnitudes
+are $1/4$ or $3/4$. The determinant is the product of squared residual
+lengths in any Gram--Schmidt order. Taking a pair of magnitude $3/4$
+first would give at most $7/16$, so all cross magnitudes are $1/4$.
+
+If $p\ge2$ and one part of size $s$ is orthogonal, put it first.
+Projecting onto it gives
+\[
+ \det M\le(1-s/16)^{8-s}\le(7/8)^6<121/256
+ \qquad(2\le s\le6).
+\]
+Otherwise, with $p\ge2$, take a correlated pair from each part first.
+Each pair costs a factor at most $3/4$, and each remaining row has a
+predecessor in the opposite part. Thus
+$\det M\le(3/4)^2(15/16)^4<121/256$.
+
+Hence $p\le1$. Join correlated rows in the larger part. A forest with
+three edges would give $\det M\le(3/4)^3<121/256$ by ordering parents
+before children. A spanning forest therefore has at most two edges,
+so at most four rows are nonisolated.
+
+At most two isolated rows can belong to $H$. To see this, if $p=1$
+switch signs of rows in the larger part to equalize their products
+with the singleton. Apply the switches also to the corresponding rows
+of $H$ in $Z$, leaving $g$ fixed. Parities and absolute determinants
+are unchanged. Every order-seven sign minor is divisible by $64$,
+so $2Z^{-1}$ is integral. Writing $\boldsymbol{\varepsilon}_i$ for the $i$th
+coordinate vector, we see that $\mathbf{w}=2Z^{-1}\boldsymbol{\varepsilon}_8$ is integral,
+$H\mathbf{w}=0$ and $g\mathbf{w}=2$. For isolated rows $H_i$ in the larger part the
+\emph{signed} integers $d_i=gH_i^\top/2$ all have the same parity,
+since the distances to $g$ do. Among three, two would agree modulo four.
+For these $i,j$,
+\[
+ 8Z^{-1}(\boldsymbol{\varepsilon}_i-\boldsymbol{\varepsilon}_j)=H_i^\top-H_j^\top-(d_i-d_j)\mathbf{w}.
+\]
+Indeed applying $H$ to the right side gives $8$ and $-8$ in
+positions $i,j$ and zero elsewhere by isolation and the singleton
+switch. Multiplication by $g$ gives zero. The left side is divisible
+by four, forcing $H_i\equiv H_j\pmod4$, impossible for distinct sign rows.
+
+Of at least $q-4$ isolates at most one lies outside $H$. Thus $q=7$
+with three isolates and four nonisolated rows, necessarily two disjoint
+edges. Order the isolates first, then the singleton, then the two pairs.
+This gives $\det M\le(1-3/16)(3/4)^2=117/256<121/256$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Order-nine Cauchy--Binet bound]\label{lem:ord9}
+For an invertible sign matrix $W$ of order nine, put
+$r_i=|(\mathbf1^\top W^{-1})_i|$ and $d'_i=\max(21,r_i)$.
+Then $\sum_i d'_i\le298$.
+\end{lemma}
+\begin{proof}
+Append a ones row to $W$ to form $X$. Put $J=X^\top X$,
+$D=|\det W|/256$. By Cauchy--Binet, expanding each replaced row,
+\[
+ R=\det J/4^8=D^2(1+\textstyle\sum r_i^2)
+\]
+is an integer. Split columns by parity of their negative counts.
+Within a part the off-diagonal products are $2\bmod4$, across parts
+they are $0\bmod4$. A part of size $m$ has Gram determinant at most
+$F_m=(8+2m)8^{m-1}$, with $F_0=1$. Indeed projection bounds the
+determinant by the product of block determinants. A pair of magnitude
+at least six gives at most $64F_{m-2}\le F_m$ by induction. Otherwise
+all products have magnitude two. The leading $(m-1)$-block has largest
+eigenvalue at most $10+2(m-2)$ by row sums, so the last Schur complement
+is at most $10-4(m-1)/(10+2(m-2))=F_m/F_{m-1}$. This proves the claim
+from $F_1=10$. Since $(8+2p)(8+2(9-p))$ is maximized at $p=4,5$,
+we get $R\le F_4 F_5/4^8=9216$.
+
+Now $\max(21,r)\le21+r^2/84$ by $(r-42)^2\ge0$.
+If $D=1$, row replacement makes each $r_i$ integral and
+\[
+ \sum_i d'_i\le189+9215/84<299,
+\]
+so the sum is at most $298$. For $D\ge2$ the same estimate with
+$2303$ in place of $9215$ gives less than $217$.
+\end{proof}
+
+\begin{lemma}[Sign-matrix inequality]\label{lem:signmatrix}
+For any sign matrix $W$ of real rank at most nine and any nonnegative
+vectors $\mathbf{v},\mathbf{a}$ of compatible sizes, put $f(x)=x$ for $x\le1$ and
+$f(x)=\sqrt x$ otherwise. Write $\mathbf{p}=W^\top\mathbf{v}$. Then
+\[
+ \sum_j a_j f((W^\top\mathbf{v})_j)\le\sqrt{298\sum_i v_i(W\mathbf{a})_i^2}.
+\]
+The constant can be reduced to $269$ by the finite checks below.
+\end{lemma}
+\begin{proof}
+First consider the analytic constant $298$. Assume strict violation
+and remove zero coordinates. Move $\mathbf{v}$ along a
+row dependence keeping $\mathbf{p}=W^\top\mathbf{v}$ fixed. The squared right side
+is linear along the segment, so choose a nonincreasing endpoint.
+For a one-sign dependence subtract the nonnegative direction to the first
+zero. Likewise move $\mathbf{a}$ along a column dependence keeping $W\mathbf{a}$ fixed,
+choosing an endpoint not decreasing the left side. For $\mathbf{d}\ge0$, $W\mathbf{d}=0$
+this works by subtraction since $\mathbf{d}^\top f(\mathbf{p})\le \mathbf{d}^\top \mathbf{p}=0$.
+Remove the resulting zero coordinates. Each step reduces support, preserving violation. Neither vector can
+vanish. We arrive at an invertible square of order $n\le9$.
+
+Normalize $\sum a_j=1$ and intersect the simplex with the weak sign
+conditions on $W\mathbf{u}$ given by $W\mathbf{a}$, choosing either sign at zeros.
+Write $\mathbf{a}$ as a convex combination of vertices $\mathbf{u}$ of this polytope,
+by moving in both directions within each face until new equalities hold.
+On a support of size $m$, a vertex has $m-1$ independent vanishing
+rows restricted to that support, since otherwise a motion preserving
+the sum and all tight constraints exists. The ones row completes a
+basis, as it pairs to one with $\mathbf{u}$.
+
+For $n<9$ put $d'_i=21$. For $n=9$ use $d'_i$ from
+Lemma~\ref{lem:ord9}. In both cases $\sum_i d'_i\le298$.
+Lemma~\ref{lem:supp8} handles vertices of support at most eight.
+At full support of size nine the eight vanishing rows leave exactly one
+nonzero entry of $W\mathbf{u}$, of magnitude $1/r_i$ since $\mathbf1^\top \mathbf{u}=1$.
+Hence $d'_i|(W\mathbf{u})_i|\ge1$ at every vertex whenever the entry is nonzero.
+
+\emph{Averaging.}
+$f$ is concave and $f(x)\le\sqrt{x_+}$, so
+\[
+ \sum u_j f(p_j)\le f(\mathbf{v}^\top W\mathbf{u})\le\sqrt{\sum v_i|(W\mathbf{u})_i|}
+ \le\sqrt{\sum v_i d'_i(W\mathbf{u})_i^2}\le\sum\sqrt{v_i d'_i}\,|(W\mathbf{u})_i|.
+\]
+The weak signs make the absolute values average exactly to $|(W\mathbf{a})_i|$.
+Cauchy--Schwarz bounds their weighted sum by
+$\sqrt{\sum d'_i}\sqrt{\sum v_i(W\mathbf{a})_i^2}$, contradicting strict
+violation with constant $298$.
+
+\term{Computer-assisted refinement}
+We improve $21$ to $18$ in the support bound and in $d'_i$, then
+bound $\sum d'_i$ by $269$. For support eight the only issue is
+$|\det Z|=128$ and $D=|\det T|/128>18$.
+
+Take the signed maximal minors of the seven vanishing rows divided by
+$2^6$, choosing the common sign to give a positive vector $\mathbf{w}$.
+Expansion gives a null vector proportional to $\mathbf{u}$, of sum $2D$.
+Cauchy--Binet and the row norm bound give
+$\sum w_i^2\le8^7/4^6=512$. Enumerate nondecreasing positive integer
+partitions of $2D=38,40,\ldots,64$ into eight parts with this budget.
+After choosing the next part, reject if the remaining sum squared
+exceeds the remaining length times the remaining square budget.
+For each of the $48834$ partitions fix the first sign positive and
+enumerate subsets of the last seven negative positions. Some subset
+must sum to $D\pm1$, and the sign rows for sum $D$ must span dimension
+seven. Of the partitions, $8323$ pass the first test and have at least
+seven such rows. Integer elimination gives rank below seven in every
+case (\texttt{small\_support}).
+
+Return to order nine and $D=|\det W|/256$.
+If $D\ge2$ this gives $\sum r_i^2\le2303$. For $D=1$ suppose $R\ge7742$.
+A nonzero cross product costs a factor at most $1-4^2/10^2$ by taking
+those two columns first and then projecting each remaining column
+against at least its own earlier block. Since $0.84\cdot9216<7742$,
+the blocks are orthogonal. The product bound leaves smaller size
+$p=2,3,4$, and for either size $m$ we have
+$64F_{m-2}F_{9-m}<7742\cdot4^8$. Thus the within-block entries are
+$\pm2$ off the diagonal.
+
+Switch column signs so the first row off the diagonal in each block
+is positive. Enumerate $2^{\binom{m-1}2}$ symmetric choices $U$ for
+each block. If $\det U\cdot F_{9-m}\ge7742\cdot4^8$, enumerate the
+$2^{m-1}$ restrictions $x$ of the appended row up to sign, recording
+$(d,a')=(\det U,\det(U-xx^\top))$. Pair with $(e',b')$ for the other
+block. Removing the appended row gives
+$(\det W)^2=a'e'+b'd-de'$ by the rank-one determinant formula
+$\det(M-xx^\top)=\det M(1-x^\top M^{-1}x)$, obtained by multilinearity.
+For $p=2,3,4$ there are respectively $8,44,111$ distinct data pairs
+with $de'\ge7742\cdot4^8$. No realizability assumption on the blocks is
+needed since this enumeration contains every possible Gram matrix up
+to the switches above. None gives $4^8$ for this square
+(\texttt{large\_support}). Therefore $\sum r_i^2\le7740$ and each
+$r_i$ is integral when $D=1$ by the minor formula.
+
+If $k$ entries exceed $18$, then
+$\sum d'_i\le18(9-k)+\sqrt{7740k}<270$ for $0\le k\le9$ when $D=1$.
+Integrality gives $269$. For $D\ge2$ replacing $7740$ by $2303$ gives
+the bound directly. The same averaging argument now gives the lemma
+with $269$.
+\end{proof}
+
+\term{The analytic minimum}
+We now combine Lemma~\ref{lem:conc} with Lemma~\ref{lem:signmatrix}.
+For $h\ge8/3$ the radical lower bound in \eqref{conc} exceeds
+$\sqrt{249/25}$. By monotonicity in $h$ and concavity in $B$, take
+$h=8/3$ and test the endpoints. At zero the square is
+$4(8/3-0.12)>249/25$. At $1.02$ the summands have squares
+$x=214149/125000$, $y=256907/75000$, with
+$4xy>(249/25-x-y)^2$. But all $c_j>1$, $f$ is $1$-Lipschitz and
+$e_*=0$. Thus replacing $f(p_j)$ by $\sqrt{c_j}=f(c_j)$ increases
+the weighted sum by at most $\sum_{j\ne *}Q_j|e_j|\le\sqrt{qH_c}$.
+Rank at most nine would give
+\[
+ \sum a_j\sqrt{c_j}\le\sqrt{298H_r}+\sqrt{qH_c}
+ \le\sqrt{300H}<\sqrt{249/25},
+\]
+using $300\cdot0.0332=249/25$. Hence there are at least ten rows
+and nine ordinary columns. With six core labels and $T$ this requires
+$26$ labels. The first compact pattern attains the minimum since
+$h/A=1076/401>8/3$ and $G/A^3=526880/64481201<0.0083$.
+
+With the computer-assisted constant, for $h\ge2.44$ the upper bound on the radical sum becomes
+$\sqrt{269H_r}+\sqrt{qH_c}\le\sqrt{271H}<3$, contradicting
+\eqref{conc}. This proves the wider rank and minimality assertions.
+
+\begin{lemma}[Centred exterior energy bound]\label{lem:center}
+Under the hypotheses of Theorem~\ref{transport}, suppose $h\ge2.678$
+and $0<\lambda\le0.007$. Then
+\begin{align}
+ T_\lambda&=\sum v_i(b_i-\lambda)^2+\sum_{j\ne *}Q_j(e_j-\lambda)^2,
+ \nonumber\\
+ H&=2\lambda C-(L+q)\lambda^2+T_\lambda
+ \ \ge\ 4h\lambda-(L+q+0.42)\lambda^2. \label{center}
+\end{align}
+\end{lemma}
+\begin{proof}
+Expand the squares, using $e_*=0$ and \eqref{energy}, for the identity.
+By \eqref{energy} and \eqref{conc},
+$s=(L-h+B)/2>((2h-0.24)^2/0.0332-2-h)/2>390$.
+If $B\le0.25$, two columns above $0.55$ would each have $|e_j|<0.25$.
+Their common positive rows have mass at least $h+q-Q_j-Q_l-0.25
+\ge h-0.25$ and $b_i>0.2$, impossible. Thus
+$\sum Q_j^2\le1.02^2+0.55(q-1.02)\le2(q-1)$ for $1.75\le q\le2$,
+charging at most $1.02(1.02-0.55)$ above the linear bound.
+This gives $C\ge2h$.
+
+Otherwise set $u=1-B$, $x=\max Q_j-u<0.06$,
+$w=(\lambda-2u)_+$ and $d=(2x-\lambda-w)_+$. Then
+$-0.02\le u\le0.75$, $w\le0.047$, $d\le0.12$. Using
+$\sum Q_j^2\le(1+u)(u+x)$ gives
+\[
+ C-2h\ge2u(1-u)-(1+u)(\lambda+w+d)\ge-\lambda^2-2w-1.004d .
+\]
+Indeed minimize the concave quadratic on $[(\lambda-w)/2,0.75]$.
+The left value is $-2w-\lambda^2+\lambda w-(1+(\lambda-w)/2)d$ and the right
+is nonnegative. On $S$, $b_i\le2u$, contributing at least $390w^2$
+to $T_\lambda$. If $d>0$, a maximizing column has $Q_j=u+x\ge d/2$.
+Rows positive on $j,*$ belong to $Y$ and have $b_i-\lambda\ge d$.
+Together with that column they contribute at least
+\[
+ d^2(h-x-e_j/2)+Q_j(e_j-\lambda)^2
+ \ge d^2(h-x-\lambda/2)-d^4/(16Q_j)\ge2.59d^2 .
+\]
+The zero case is immediate. Completing squares in $w,d$ proves
+\eqref{center} since $2\lambda+4/390+1.004^2/2.59<0.42$.
+\end{proof}
+
+\term{The density ceiling}
+For $h\ge2.68$ apply Lemma~\ref{lem:center} with $\lambda=0.004645$.
+Put
+$\beta=4(2.68)\lambda+2.26\lambda^2-0.0332>0$.
+As $N=L+q+h+2t$, \eqref{center} gives
+\[
+ \delta\le\frac{3(N\lambda^2-\beta)}{4N^3}\le
+ \frac{\lambda^6}{9\beta^2}=
+ \frac{642827257939177921}{159549025104117261891216000000}
+ <4.029026549\cdot10^{-12},
+\]
+maximizing at $N=3\beta/(2\lambda^2)$. For $h\ge2.678$ instead set
+$\lambda=0.0332/5.356$ to obtain $N>5.356^2/0.0332+2.258>866$.
+
+\term{Integral masses}
+Use subscript zero for original units. All occupied label masses are
+integers, with $t_0\ge1$, and
+$N_0=A_0(L+q)+h_0+2t_0$. The $A_0 b_i,A_0 e_j$ on rows
+and ordinary columns are twice signed degree errors, integers of the
+parity of $N_0$. Thus $H\ge C/A_0$ by $m^2\ge m$ on integers, with
+twice this bound for even $N_0$. Since $C\ge5.116$, $A_0>154$,
+and for even $N_0$ already $N_0>866(10.232/0.0332)>141375$.
+
+For odd $N_0$ put $\lambda=1/A_0$. Both $2u/\lambda$ and $2x/\lambda$
+in the preceding proof are odd integers since $A_0$ is half-odd-integral
+and $A_0B,A_0Q_j$ integral. Thus positive $w,d$ are at least $2\lambda$,
+so $390w^2+2.59d^2\ge2\lambda(2w+1.004d)$. Keeping this saving in
+\eqref{center} and using odd parity separately gives
+\[
+ H\ge4h\lambda-2\lambda^3-(L+q)\lambda^2,\qquad H\ge(L+q)\lambda^2 .
+\]
+Average these bounds, then use the first alone with $N=L+q+h+2t$,
+to get respectively
+\[
+ 2h_0A_0-1<0.0332A_0^3,\qquad
+ N_0>4h_0A_0-2-0.0332A_0^3+h_0+2t_0 .
+\]
+For $A_0\ge166.5$ use $N>866$. Otherwise substitute the smaller
+$h_0=\lceil2.678A_0\rceil$ in both tests. Of the half-integers from
+$154.5$ to $165.5$ only $162.5,163.5,164.5,165.5$ survive the first.
+At $t_0=1$ the smallest right side of the second test is
+$141374.28125$ at $A_0=162.5$, $h_0=436$. Thus $N_0\ge141375$,
+completing Theorem~\ref{transport}.
+
+\section{An equality family outside the pair-colouring construction}\label{family}
+Here we ask whether one can repeat the exceptional-link construction
+on a different family of density $3/4$. A bijection in each direction
+between two sides specifies where a doubled label can extend.
+We first optimize the weights and measure how far the alternating
+six-cycle is from any pair colouring. We then test insertions by
+counting the pairs that a new link must omit, first on a random
+sample after subdivision and then on the original labels for two
+simultaneous insertions.
+
+Take $k$ labels on each side $L,R$ and a permutation $\sigma$ interchanging
+the sides. Within one side take precisely triples using exactly two labels.
+Across sides take all triples on three labels and $iij$ exactly when
+$j=\sigma(i)$.
+
+\begin{lemma}[Density $3/4$ and non-colourability of the alternating family]\label{lem:altfam}
+For $k\ge3$ the pattern is $K_5$-free and has maximum density $3/4$,
+attained at equal weights. It admits a representation by $F(R)$
+exactly when the two bijections are inverse.
+\end{lemma}
+\begin{proof}
+A clique uses at most two labels per side and two vertices
+per label. A $4+1$ split would require two doubled labels sending to the
+same label. In a $3+2$ split the doubled label on the first side forces
+both opposite vertices to its destination, which would then need two
+destinations. This proves freeness. At unit weights the missing mass is
+$2[k+k(k-1)(k-2)]+6k(k-1)=2k^3$.
+
+Normalize the masses to sum one. Write $S_i$ for the mass of the side
+containing $i$, $d=w(L)-w(R)$, $Z=\sum_L w_i^2-\sum_R w_i^2$ and
+$D=\sum_i w_i^2(w_i-w_{\sigma(i)})$. Then
+\[
+ P=w(L)^3+w(R)^3-3\sum w_i^2(S_i-w_i)
+    +3\sum w_i^2(1-S_i-w_{\sigma(i)}).
+\]
+Sort the two sides increasingly as $x_i,y_i$. Each sum of squared
+source times destination is maximized by matching in order, since
+uncrossing changes it by $(b^2-a^2)(v-u)\ge0$ for $b\ge a,v\ge u$.
+Hence $D\ge\sum(x_i+y_i)(x_i-y_i)^2\ge Z^2$ by Cauchy--Schwarz, so
+\[
+ (P-1/4)/3=d^2/4-dZ+D\ge(d/2-Z)^2.
+\]
+Inverse bijections admit a colouring, using one colour on loops and
+unmatched crossings and the other elsewhere. For noninverse bijections
+there is an asymmetric crossing and, for $k\ge3$, one with neither
+repeated type present. Since loops are forced equal within each side,
+these crossings give contradictory loop requirements. Even an exact
+colouring of sufficiently large classes would yield a label-constant
+one on two representatives per label. Indeed to obtain monochromatic
+cross pairs on two sets of size $s$, take $2s$ vertices on one side
+and $s2^{2s}$ on the other. Some $s$ on the latter have the same
+colour vector, constant on $s$ of the former. Iterate over class pairs
+with starting sizes chosen backwards.
+\end{proof}
+
+Now fix $\sigma=(L_0,R_0,L_1,R_1,L_2,R_2)$ and equal weights.
+Lemma~\ref{lem:altfam} rules out an exact representation. The split in
+Figure~\ref{fig:alt6} attains the smallest possible error.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(156,56)
+\small
+\put(30,48){\oval(36,13)\makebox(0,0){$L_0$\quad
+ \colorbox{cbg}{$L_0^+$}\,\colorbox{cbgred}{$L_0^-$}}}%
+\put(30,29){\oval(36,13)\makebox(0,0){$L_1$\quad
+ \colorbox{cbg}{$L_1^+$}\,\colorbox{cbgred}{$L_1^-$}}}%
+\put(30,10){\oval(36,13)\makebox(0,0){$L_2$\quad
+ \colorbox{cbg}{$L_2^+$}\,\colorbox{cbgred}{$L_2^-$}}}%
+\put(84,48){\circle{10}\makebox(0,0){$R_0$}}%
+\put(84,29){\circle{10}\makebox(0,0){$R_1$}}%
+\put(84,10){\circle{10}\makebox(0,0){$R_2$}}%
+{\color{cblue}\thicklines
+\multiput(49,48)(0,-19){3}{\vector(1,0){29}}%
+\multiput(78,45.75)(0,-19){2}{\vector(-2,-1){30}}%
+\qbezier(84,4.5)(84,1)(80,1)
+\put(6,1){\line(1,0){74}}%
+\qbezier(6,1)(2,1)(2,5)
+\put(2,5){\line(0,1){39}}%
+\qbezier(2,44)(2,48)(6,48)
+\put(6,48){\vector(1,0){5}}}%
+\put(99,48){\makebox(0,0)[l]{\textbf{Alternating cycle}}}%
+\put(99,41){\makebox(0,0)[l]{$i\to j$ means $j=\sigma(i)$.}}%
+\put(99,30){\makebox(0,0)[l]{\textbf{Closest pair colouring}}}%
+\put(99,23){\makebox(0,0)[l]{Split each $L_i$ equally.}}%
+\put(99,16){\makebox(0,0)[l]{\textcolor{cblue}{$L_i^+$ to $R_i$ is positive.}}}%
+\put(99,9){\makebox(0,0)[l]{\textcolor{cred}{$L_i^-$ to $R_i$ is negative.}}}%
+\end{picture}
+\caption{Across the sides a doubled label $i$ forms an edge $iij$
+only with the label at the head of its arrow. The halves describe
+the colouring attaining distance $7/96$. All other crossings have
+positive sign, as do pairs within an original label. Pairs between
+distinct labels on the same side have negative sign.}
+\label{fig:alt6}
+\end{figure}
+
+\begin{lemma}[Exact ordered edit distance to $F(R)$]\label{lem:edit}
+The minimum ordered disagreement with $F(R)$ is $7/96$, even if
+$F(R)$ must be $K_5$-free.
+\end{lemma}
+\begin{proof}
+Let
+$h_{ijk}=2H_{ijk}-1$ for the pattern indicator $H$. For an arbitrary
+pair colouring by signs write $m_j(x)$ for the mean sign from $x$ to
+label $j$, taking each label with its own probability measure. Put
+\[
+ Q=\sum_i\E_{x\in i}\sum_{j,k}h_{ijk}m_j(x)m_k(x).
+\]
+The mixed indicator on signs $a,b,c$ is $(3-ab-bc-ca)/4$. Substituting
+in $H-h\ind_{\rm mixed}$ and conditioning on the common endpoint of
+each pair of signs gives disagreement $(108+Q)/288$. On finite graphs
+fill self-pairs arbitrarily and sample with replacement, at cost $o(1)$.
+
+Draw one vertex per label independently. For the fifteen resulting
+signs let $Q_0$ minimize the sum of the six forms over diagonal signs.
+Each diagonal enters only its own form and has quadratic coefficient
+$-1$, so using $m_i(x)$ instead cannot lower this minimum.
+Products at different neighbours average correctly. For a repeated
+off-diagonal neighbour the sampled square is one instead of $m_j^2$.
+Thus for either sign $s$, writing $p_{ij}(x)$ for its probability to $j$,
+\begin{equation}\label{sample}
+ Q\ge\E Q_0-4\sum_{i\ne j}h_{ijj}\E_{x\in i}p_{ij}(x)(1-p_{ij}(x)).
+\end{equation}
+
+Let $n$ be twice the number of mixed side triangles, $A_s$ the number
+of consecutive cycle edge pairs both of sign $s$ (cyclically),
+$O$ the indicator of monochromatic side triangles of opposite signs and
+$B_s$ the indicator that both are monochromatic of sign $-s$. We use
+\[
+ (Q_0+84)/4\ge n+A_s+3O-6B_s .
+\]
+For reproducibility, minimize each rooted form on its two diagonal
+choices for each five-bit row. Sum these lookups over the $2^{15}$
+symmetric sign assignments. For $s=-1$ the minima of
+$(Q_0+84)/4-n-A_s$, indexed by the two positive side-edge counts
+from zero to three, are
+$\left(\begin{smallmatrix}0&2&3&3\\2&2&2&2\\3&2&2&0\\3&2&0&-6\end{smallmatrix}\right)$
+(\texttt{edit}). Reversal handles $s=1$.
+Choose $s$ minimizing $\Prb(B_s)$. Independence of the two side triangles
+makes the product of the two opposite-colour probabilities equal to
+$\Prb(B_+)\Prb(B_-)$. Thus $\E O\ge2\E B_s$.
+
+At a root with same-side probabilities $p,q$, the sum of their variances
+is at most $p+q-2pq$, the chance of different signs. Summing charges
+at most $\E n$. Crossings outside the cycle have negative coefficients
+in the sum of \eqref{sample}. Number labels in cycle order and let
+$e_i(x,y)$ indicate sign $s$ on $i,i+1$, with outgoing probability
+$q_i(x)$, incoming probability $p_{i+1}(y)$ and mean $u_i$.
+The coefficient is positive at the receiver and negative at the sender,
+so the cycle sum is $\sum_i(\E q_i^2-\E p_{i+1}^2)$. Now
+\[
+ u_i-\E q_i^2=\E[q_i(1-e_i)]
+ \ge\E[(q_i-e_i)q_{i+1}]=u_i u_{i+1}-\E[p_{i+1}q_{i+1}],
+\]
+by considering $e_i=0,1$. Using $\E p_{i+1}^2\ge u_i^2$, this sum is
+at most $\E A_s+3/4-\tfrac12\sum_i(u_i+u_{i+1}-1/2)^2$.
+Thus $Q\ge-87$. For equality use positive signs within labels and
+negative signs between different labels of the same side. All crossings
+are positive except from the half $L_i^-$ of $L_i$ to all of $R_i$. Counting on
+twelve half-labels gives $126/1728=7/96$ disagreement and no five-clique
+among the $4368$ five-lists. This attains the bound.
+\end{proof}
+
+\term{One new class}
+Give each old label mass one. Subdivide each arbitrarily into finitely
+many types. Let $K$ be the ordered mass of missing pairs in the new
+link, and $d$ the mass of double neighbours (vertices present with two
+new vertices). Every old four-clique must contain a missing pair, as
+must every old edge on double neighbours. These conditions suffice by
+counting new vertices.
+
+\begin{lemma}[Link bound for a single subdivided insertion]\label{lem:oneins}
+With arbitrary finite subdivisions of the old labels and a single
+unsplit independent new label, every $K_5$-free extension satisfies
+\begin{equation}\label{one}
+ K\ge9+(d-9/2)_+^2 .
+\end{equation}
+The maximum link density is $3/4$, and no inserted mass improves the
+density of the base.
+\end{lemma}
+\begin{proof}
+Draw two independent representatives per label using the prescribed
+loop if their types coincide. Charge two for each missing pair within
+a label and one otherwise. For total cost $W$ and number $r$ of double
+neighbours, $\E W=2K$ and $\E r=2d$.
+
+Here are the finite checks used in the argument. Without double constraints
+there are exactly $24$ samples of missing pairs with $W\le17$, all of
+cost $17$. They are covered by the six events below.
+For $r=10,11,12$ the respective lower bounds are $19,20,23$.
+To verify the latter, for each of the $79$ designated subsets impose
+one clause of possible missing pairs for every old four-clique and every
+old edge in the subset. Rotations and exchanges within labels preserve all
+clauses and costs, reducing the $79$ subsets to six orbits. Branch on the first chosen pair of an unhit clause,
+excluding earlier choices. Lower-bound further cost by charging each
+remaining clause the least residual cost of an available pair and
+subtracting that amount from all its available pairs. Every cover pays
+at least the sum, since no pair is charged beyond its cost.
+
+For the first check enumerate $2^{15}$ graphs per side up to swaps
+within labels, rejecting a retained clique on two doubled labels.
+A linked $2+2$ old clique needs a retained pair of distinct labels
+on each side and all four cross pairs. Thus each such rectangle needs a missing cross
+pair. A linked $3+1$ clique requires a retained triangle doubling a label and a
+representative at its destination. For each such triangle and each of
+the two representatives impose the corresponding three-pair clause.
+These exhaust the possibilities. A matching of size $\nu$ among retained
+off-diagonal pairs forces at least $\nu\tau$ cross omissions, where
+$\tau$ is the opposite off-diagonal vertex-cover number, since each
+matched pair must meet every opposite edge by an omission.
+Also each distinct doubled source in the triangle clauses requires two
+omissions to its own destination. Apply these bounds separately and
+branch as above to budget $17$, pruning by disjoint clauses. Every
+completed cover exhausts the budget. Restoring the two orbit sizes
+gives the stated count (\texttt{sampled\_links}).
+
+In each of the $24$ cheapest covers of the twelve vertices, a rotation
+puts two different roles at $R_0$, with total cost $8+4+5=17<18$.
+After fixing the eight draws outside $L_0,R_0$, independent sampling
+cannot force those roles to occur once each. On each event below
+of positive probability, the other outcomes bring the conditional
+mean up to at least $18$ plus a penalty $2(p_{\mathrm{F}}-\sqrt{p_0})^2$
+determined by the two conditional probabilities.
+
+\term{Recovering the sampling loss}
+Rotate the cycle in turn to each of its six starts, interchanging
+the names of the sides if necessary, and use the order
+$L_0,R_0,L_1,R_1,L_2,R_2$.
+On the last eight representatives require that the only missing pairs
+are the two within $L_1,L_2$ and all four between $R_1$ and $R_2$.
+Both $L_0$ representatives see all eight. Each $R_0$ representative misses
+exactly $L_2$ among the eight (type C) or exactly $R_1,R_2$ (type F).
+There is no condition inside $L_0,R_0$ or between them.
+For each start, \texttt{flags} tries the four type assignments and
+$2^6$ completions of the remaining pairs, checking the clauses. Their
+union covers the $24$ samples and every overlap has $W=18$.
+
+Fix the eight outside draws and condition on the event when it has
+positive probability. The $L_0,R_0$ draws remain independent with their
+respective restricted laws. Write $p_0$ for the chance of a missing pair
+within $L_0$ and $p_{\mathrm{F}}$ for the chance of type F in $R_0$. A C vertex misses
+all of $L_0$ by the rectangle with $L_1,R_1$. Two C vertices miss each
+other by the two representatives of $R_1$. For an F vertex its neighbours
+in $L_0$ contain no retained pair, since that pair with the F vertex
+and a representative of $L_1$ gives a forbidden four-clique. The
+probability that two independent $L_0$ draws both lie in that
+neighbourhood is therefore at most $p_0$, so the neighbourhood has
+probability at most $\sqrt{p_0}$. The fixed cost is
+eight. Each C vertex costs four to the outside and $L_0$, and each F
+vertex at least $4+2(1-\sqrt{p_0})$ in expectation. Including the two
+within-label costs gives conditional mean at least
+\[
+ 16+4p_{\mathrm{F}}(1-\sqrt{p_0})+2p_0+2(1-p_{\mathrm{F}})^2=18+2(p_{\mathrm{F}}-\sqrt{p_0})^2 .
+\]
+On these events $r\le8$. Indeed a double neighbour in $R_1$ or $R_2$
+permits double neighbours on at most one left label by the triangle
+constraint. Otherwise just count the remaining representatives.
+Overlaps have zero deficit, so the conditional inequalities sum.
+Off the events $W\ge18+(r-9)_+^2/2$ by the finite checks.
+Taking expectations and applying convexity gives
+\[
+ 2K=\E W\ge18+\E (r-9)_+^2/2\ge18+(2d-9)_+^2/2,
+\]
+which proves \eqref{one}.
+The link density is at most $1-9/36=3/4$, attained by cloning an old
+label. Indeed all labels are equivalent by rotation, so each link has
+density equal to the old edge density. Projection to the parent
+preserves freeness. For inserted mass $x$, the ordered excess mass divided by three is
+\[
+ -(K-9)x+(d-9/2)x^2-x^3/4\le-x\big((d-9/2)_+-x/2\big)^2 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Rigidity under two unsplit insertions]\label{lem:twoins}
+If the old labels remain unsplit, adding two unsplit independent
+classes under the hypotheses of Theorem~\ref{equal} cannot raise
+the density above $3/4$.
+\end{lemma}
+\begin{proof}
+On the $21$ old pairs including loops use the same covering test with
+cost one on loops and two otherwise. For unrestricted, four, five and
+six designated double neighbours the lower bounds are $9,10,13,18$.
+Thus $k_i=K_i-9\ge(d_i-3)_+^2$ for each new class. Let their masses be
+$x\ge y$, respectively. Let $e$ be the number of old neighbours of their mixed pair, and put
+\[
+ \alpha=k_1x+k_2y,\quad
+ 2\beta=(2d_1-9)x^2+(4e-18)xy+(2d_2-9)y^2 .
+\]
+Define $\gamma$ by subtracting one third of the ordered internal edge
+mass from $(x+y)^3/4$.
+The excess mass divided by three is $-\alpha+\beta-\gamma$. If both repeated internal
+types are present then $4\gamma=(x+y)(x-y)^2$ and $d_1+d_2+e\le12$,
+since a common neighbour gives a five-clique. When also $e=6$ and
+$d_1+d_2=6$, the double sets partition the old labels. No pair in
+either set, even a loop, can survive in both links, by adjoining two
+of its new class and one of the other. Hence $k_1+k_2\ge d_1^2+d_2^2-18$.
+If at most one internal type is present, $4\gamma\ge(x+y)^3-4x^2y\ge0$.
+
+We give two ways of checking $\beta\le2\sqrt{\alpha\gamma}$. Write $m=x+y$,
+$z=x-y$ and $r_i=(d_i-3)_+$. When both types occur put $u=6-e$ and
+$v=6+u-d_1-d_2$. Expanding gives
+\[
+ \beta\le r_1mz-3z^2/2-u(2yz+y^2)-vy^2 .
+\]
+If $u>0$ then $r_1\le3$ and $yz\le3z^2/2+y^2$ imply
+$\beta\le r_1xz$. If $u=0,v>0$ then $r_1\le2$ and $2yz\le3z^2/2+y^2$
+give the same conclusion. In either case $r_1xz\le\sqrt{\alpha m}z$.
+If $u=v=0$, the partition bound gives
+$\alpha=k_1z+(k_1+k_2)y\ge r_1^2m$, so $\beta\le r_1mz\le\sqrt{\alpha m}z$.
+
+If at most one type occurs, then $\beta\le r_1x^2+r_2y^2-3z^2/2$.
+For $x\le3y$, Cauchy gives $\beta\le\sqrt{\alpha(x^3+y^3)}\le2\sqrt{\alpha\gamma}$
+since $4\gamma\ge x^3+y^3+xy(3y-x)$. For $x>3y$, $z^2\ge xy$ gives
+$\beta\le r_1x(x-y/2)+r_2y^2$, and Cauchy works again since
+$x(x-y/2)^2+y^3\le4\gamma$.
+
+The independent polynomial check is as follows.
+For each of the $630$ allowed tuples of $d_1,d_2,e\in\{0,\ldots,6\}$
+and the two cases, substitute the stated lower bounds for $\alpha,\gamma$, charging
+any extra required sum of the $k_i$ at weight $y$. In $2\beta$ and
+$16\alpha\gamma-(2\beta)^2$ substitute $x=X+Y,y=Y$. Accept if the former has all
+coefficients nonpositive or the latter all nonnegative. Otherwise apply
+both substitutions $(X,Y)=(u+v,v),(u,u+v)$ and repeat.
+These cones cover the quadrant. All branches accept within five further
+steps by binomial expansion (\texttt{two\_classes}). Thus $-\alpha+\beta-\gamma\le0$.
+\end{proof}
+
+Lemma~\ref{lem:edit} gives the distance assertion, and
+Lemma~\ref{lem:oneins} and Lemma~\ref{lem:twoins} give the two
+insertion assertions. Together with Lemma~\ref{lem:altfam} these
+prove Theorem~\ref{equal}.
+
+\section{Structural obstructions and open problems}\label{obstructions}
+Theorem~\ref{barriers} identifies four limits of these constructions.
+For a regular core we bound the gain by counting pairs of retained
+blue edges, then charge the exterior for balancing the degrees.
+On the directed five-cycle we show that a single new link must omit
+too many pairs even after subdivision. We then count how often whole
+slots can serve as omitted destinations and compare the cost of
+independent omissions with the number of possible cliques.
+
+\subsection*{Regular cores}
+Return to Section~\ref{five}
+with $z=1$, $d_i=A>0$ and $L_0=0$. Assume $Y$ occupied. Then $K$
+hits every mixed four-clique, by adjoining $T$, and covers every red
+pair in $D_2$, by adjoining $T,T,Y$.
+
+Use $B$ here for the blue indicator, $F=B(1-K)$ and $R_K=(1-B)K$.
+Integrals use core masses, with ordered pair masses $e=\int F,r=\int R_K$
+and $f(x)=\int F(x,y)\,\dd y\le A$. Thus $g=e-r-A^2$.
+For two ordered $F$ pairs, give each of their four cross pairs score
+$B+R_K-F/2$. An omitted cross pair already scores one. Otherwise at
+least two cross pairs must be blue, since two disjoint blue edges alone
+or with one blue cross edge give a mixed four-clique. Integrating gives
+\[
+ e^2\le4\iint f(x)f(y)(B+R_K)-2\iint f(x)f(y)F\le2A^2e+4A^2r .
+\]
+Indeed $2f(x)f(y)\le f(x)^2+f(y)^2$ bounds the blue integral by
+$A\int f^2$. Integrating $(A-f(x))(A-f(y))\ge0$ on $F$ bounds the
+subtracted integral below by $2A\int f^2-A^2e$.
+
+Put $u=(1+\sqrt{1+4r/A^2})/2$. Then $e\le2uA^2$ and
+$m_D\le Au$ since $m_D^2-Am_D\le r$. Hence
+$g\le A^2(3u-u^2-1)\le5A^2/4$. With $\lambda=t/A$,
+maximizing the quadratic in $u$ gives
+\[
+ G=tg+t^2(m_D-2A)-t^3
+ \le tA^2(5-2\lambda-3\lambda^2)/4\le100A^3/243 .
+\]
+The last maximum is at $5/9$ and positivity requires $t<A$.
+In original units \eqref{energy} gives $4NE_{\rm out}\ge(2Ah-4A^2)^2$
+for $h>2A$ and $0<q\le2A$, using only $C\ge2h/A-4$ after normalization.
+Since $h=1-t$, as $A\to0$ positive excess forces $N=\Omega(1/A)$
+by $E_{\rm out}<G$. Equation~\eqref{profit} now gives $O(A^6)$.
+
+\subsection*{Single insertion on the directed five-cycle}
+Give each slot modulo five mass one. Omit internal triples and those
+with two in a slot and one in its successor. Old clique lists have
+multiplicities at most two and the successor of a doubled slot absent.
+Subdivide the slots into finitely many types, retaining the old triples.
+For one independent new class of mass $t$, write $M$ for ordered missing
+link mass, $D$ for its double neighbours and $d$ for their mass.
+Every admissible five-list, and every admissible four-list in $D$,
+must have a missing link pair.
+
+Let $m_j(x)$ be the missing mass from $x$ into slot $j$ and
+$m(x)=\sum m_j(x)$. Minimize $M-sd$ for fixed incidences on the product
+of the closed slot simplices, discarding zero types. At a minimum
+$m(x)-s\ind_D(x)/2$ is constant per slot by two-way transfers. Their
+sum is $M-sd/2$. For a transversal $X=(x_i)$ put $r_j=\sum_i m_j(x_i)$.
+
+First take $s=0$, so $\sum r_j=M$. If $M<4$, an independent transversal
+has fewer than two expected misses between slots, hence some transversal
+has exactly one, say $ij$. Replacing either endpoint or deleting it
+and doubling its predecessor forces a miss to the four retained points.
+Thus $r_i,r_j,r_{i-1},r_{j-1}\ge1$, forcing adjacent endpoints.
+Write them $i,i+1$. Then $R=r_{i-2}+r_{i-3}<1$ and $r_i<2$.
+Some type in $i$ misses at most one representative. Replacement requires
+a miss outside $i$, and doubling $i$ after dropping $i+1$ requires a
+miss away from $i+1$. By adjacency the unique miss is to $i-1$.
+Repeat the replacement, fixing choices, to reach a periodic orbit.
+At step $k+1$, $r_{i-2}\ge1$. Four summands were present at step $k$
+and the new representative of $i$ is still present at $k+4$.
+Thus $1\le r_{i-2}(X_k)+r_{i-2}(X_{k+4})$. At $k+4$ the first endpoint
+is $i+1$, so the second offset is $-3$. Summing over a period gives
+average $R\ge1$, impossible. This proves $M\ge4$.
+
+The ordered edge mass is $105+3t(25-M)+3t^2d$. Its excess over
+$21(5+t)^3/25$, divided by three, is
+$-t[M-4-t(d-21/5)+7t^2/25]$. Minimize the bracket with $s=t$.
+It is positive for $d\le21/5$. Otherwise every slot meets $D$ and
+each transversal in $D$ has $\sum r_j=L=M+t(5-d)/2$.
+We claim $L\ge d$. Misses cannot all meet one vertex, by the four-list
+condition. If some transversal has two misses they are disjoint.
+Every replacement in $D$ at an endpoint must miss a representative
+or only one miss remains. In the spare slot double its representative
+with any type in $D$, deleting its successor and an endpoint of the other
+miss. The remaining old three are linked, forcing another miss.
+This proves the claim in this case.
+
+Otherwise draw independently in the $D$ portions of masses $d_i$.
+The missing graph $H$ has $m\ge3$ edges and maximum degree at most
+$m-1$, so $\sum d_i\deg_H(i)\ge2m-(5-d)(m-1)\ge2d-4>d$.
+Its expectation equals $\sum_i\E_{x_i\in D_i}\sum_{j\neq i}m_{D_j}(x_i)\le\E[\sum_i m(x_i)]=L$, counting incoming missing mass from other slots into $D$. Thus the bracket is at least
+$d-4-(d/2-17/10)t+7t^2/25$, hence at least
+$d-4-(d/2-17/10)^2/(28/25)$. This concave function has endpoint values
+$2/35,3/7$ on $[21/5,5]$, proving strict loss.
+
+\subsection*{Whole-destination patterns}
+The destination cycles of Keevash and Mubayi
+\cite[Section~9]{Keevash} attain equality in the following bound.
+Take $t\ge2$ equal slots with arbitrary interiors and all triples in
+three slots. Each internal pair omits precisely a set of other slots
+in full. In a $K_{t+1}$-free example its number $r$ of destinations
+is at least one, by adding singletons everywhere else.
+Call a pair cheap if $r=1$. Two cheap pairs in different slots cannot
+omit the same slot, since they extend by singletons outside the three
+slots. An internal edge cannot have three cheap pairs with the same
+destination, by adding singletons outside source and destination.
+
+Count slots with zero, one or more cheap destinations by $n_0,n_1,n_2$.
+Disjointness gives $n_1+2n_2\le t$, hence $n_2\le n_0$.
+With internal density $p_i$ and $b_i=\E_i(r-1)$ on pairs, the score
+$p_i-3b_i$ is at most $-2,0,1$ respectively. In the middle case each
+edge has a noncheap pair, so use the union bound. Thus in ordered
+limiting density
+\[
+ 1-\rho=\frac{4t+\sum_i(3b_i-p_i)}{t^3}\ge4/t^2 .
+\]
+For ordinary equal finite slots this holds in the limit as slot size
+grows, since sampling collisions cost $o(1)$. Empty interiors and one
+destination per slot given by a fixed-point-free permutation attain
+equality. Each doubled slot forces a different empty slot.
+
+\subsection*{Independent first-moment obstruction}
+On $m$ equal labels of capacity two with $m/t\to\alpha>0$, omit each
+arrow and distinct triple independently with probabilities $\beta/t$
+and $\gamma/t^2$, respectively, for fixed nonnegative constants.
+Counting ordered types gives limiting expected scaled missing mass
+$c=\alpha^{-2}+3\beta/\alpha+\gamma$. For $\alpha\le1/2$ this is at least
+four. Otherwise double $\lfloor(t+1)/2\rfloor$ labels and add one singleton
+if necessary. There are $\exp(t\alpha H(1/(2\alpha))+o(t))$ choices,
+where $H(x)=-x\log x-(1-x)\log(1-x)$, by integral comparison for
+$\log(n!)=n\log n-n+O(\log n)$. Such a clique needs
+$t^2/4+O(t)$ distinct arrows and $t^3/48+O(t^2)$ distinct triples
+to escape omission. Taking logs using $\log(1-z)=-z+O(z^2)$, for the expected forbidden
+count to stay below one we need $\beta/4+\gamma/48\ge\alpha H(1/(2\alpha))$.
+Since $H(x)\ge2x(1-x)$ by $-\log x\ge1-x$, multiplying by $12/\alpha$
+gives $c-4\ge(2\alpha-1)(5-2\alpha)/\alpha^2\ge0$ up to $\alpha=5/2$.
+Beyond this the $\binom m{t+1}$ all-distinct choices each need
+$\binom{t+1}3$ triples, forcing $\gamma\ge6\alpha H(1/\alpha)
+\ge12(1-1/\alpha)>4$. This proves only a first-moment obstruction,
+leaving correlated choices and alterations open.
+
+\subsection*{Open questions}
+Can one obtain a macroscopic improvement over $3/4$ for $\pi_5$, or
+prove $c^*<3.99$? Does any weighted capacity-two counterexample use
+fewer than $26$ labels? Can several exceptional classes improve the
+six-cycle after arbitrary subdivision?
+
+\section{Exact verification}\label{verification}
+The standalone Python verifier and the Lean~4 formalization are
+available in the companion repository:
+\begin{center}\small
+\href{https://github.com/Tchotchke/math-companions/tree/main/turan-3graph-cliques}{\texttt{github.com/Tchotchke/math-companions/tree/main/turan-3graph-cliques}}
+\end{center}
+In the \texttt{paper/} directory run \texttt{./verify.sh} with Python~3.9 or
+later. The program \texttt{verify.py} uses only integer and rational
+arithmetic, with no external data or solvers. Run
+\texttt{python3 -I -B crosscheck.py} for a separate check of printed
+constants, tables, citations and references.
+
+The verifier brackets the displayed Ma--Zhao maxima and checks the
+reweighted examples by degrees and by summing all $13^3$ ordered
+class assignments. It tests freeness with arbitrary free pair colours,
+sharing each bit across all triples on that pair of positions. In Sections~\ref{five} and~\ref{six} the proofs of
+freeness are analytic. As a separate test, for each sorted four-list
+whose triples are present, intersect the six sets of possible fifth
+labels. For the matched exterior, five representative indices suffice by
+permutation symmetry. This covers $142506$ five-lists per compact
+pattern and $286243776$ for the finite density example. For the direct
+construction and the lift at six strips per active interval,
+\texttt{Graph.check} tests $55525372$ and $28989675$ six-lists,
+respectively, counting pruned completions and allowing arbitrary $YQ$
+bits shared across triples. Direct triple counts check both profile
+calculations at finite resolutions.
+
+Section~\ref{sign} uses scalar comparisons and the half-integer tests.
+Only the refinement to $269$ needs the partition and Gram enumerations.
+Section~\ref{family} uses the sign, covering and polynomial checks.
+The arguments for arbitrary weights, the passage to limits and the
+proofs in Section~\ref{obstructions} are analytic. The program also
+tests all $1024$ five-slot missing graphs and the local destination
+constraints for $4\le t\le7$.
+For example, the latter check enumerates every ordered triple of
+nonempty destination masks on the three pairs of one internal edge
+candidate and both decisions on that edge. Reject an edge with singleton
+union of the masks. For each set of cheap destinations retain the largest
+score $\ind_{\rm edge}-\sum(r-1)$ on the three pairs. Starting with
+score zero on the empty set, add one slot at a time, maximizing summed
+scores for each union and requiring the cheap sets to be disjoint.
+The maximum is zero at each tested order. This finite relaxation provides
+a separate check on the counting argument.
+
+In the Lean directory run \texttt{./verify\_lean.sh} to build the
+proofs, replay all modules in the Lean~4 kernel and check axiom
+dependencies. For the first compact pattern
+\texttt{pattern26\_k5\_free} proves freeness, \texttt{missing\_mass}
+gives $P=4441268793433942$ and \texttt{turan\_k5\_ex\_all\_n} proves
+the strict bound for every $n\ge3$. The theorem
+\texttt{turan\_all\_k\_disproof} uses a separate six-clique witness
+for even $k$. The formal bound from \texttt{cstar\_upper} is
+$16P/260929^3$. The stronger fractions in Theorem~\ref{bounds} and
+Theorems~\ref{transport}--\ref{barriers} rely on the written arguments
+and the exact Python checks.
+
+\term{AI assistance}
+Astra~6.3, Gemini Carbon and Codex assisted with discovery, search,
+independent adversarial review and revision. The search varied the core
+colours and link covers before fitting the exterior incidences. The
+standalone verifier checks the finite calculations, and the Lean~4
+proofs above are independent of that code.
+
+\begin{thebibliography}{10}\small
+\bibitem{BHS}
+I. Bluskov, J. de Heer and A. Sidorenko, Tur\'an numbers $T(n,5,3)$ and
+graphs without induced $5$-cycles, \emph{J. Graph Theory}
+\textbf{104} (2023), 451--460,
+\href{https://arxiv.org/abs/2205.13905}{arXiv:2205.13905}.
+\bibitem{Caen}
+D. de Caen, Extension of a theorem of Moon and Moser on complete subgraphs,
+\emph{Ars Combin.} \textbf{16} (1983), 5--10.
+\bibitem{Goodman}
+A. W. Goodman, On sets of acquaintances and strangers at any party,
+\emph{Amer. Math. Monthly} \textbf{66} (1959), 778--783.
+\bibitem{Keevash}
+P. Keevash, Hypergraph Tur\'an problems, in \emph{Surveys in Combinatorics
+2011}, London Math. Soc. Lecture Note Ser. \textbf{392}, Cambridge University
+Press, 2011, 83--139.
+\bibitem{MZ}
+J. Ma and Z. Zhao, Tur\'an's conjecture for complete $3$-uniform
+hypergraphs is false, preprint, 17 December 2026,
+\href{https://arxiv.org/abs/2612.29241v1}{arXiv:2612.29241v1}.
+\bibitem{S81}
+A. F. Sidorenko, Systems of sets that have the $T$-property,
+\emph{Moscow Univ. Math. Bull.} \textbf{36} (1981), no.~5, 22--26.
+\bibitem{S95}
+A. F. Sidorenko, What we know and what we do not know about Tur\'an numbers,
+\emph{Graphs Combin.} \textbf{11} (1995), 179--199.
+\bibitem{T41}
+P. Tur\'an, Eine Extremalaufgabe aus der Graphentheorie,
+\emph{Mat. Fiz. Lapok} \textbf{48} (1941), 436--452.
+\bibitem{T61}
+P. Tur\'an, Research problems,
+\emph{Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl.} \textbf{6} (1961), 417--423.
+\bibitem{T70}
+P. Tur\'an, Applications of graph theory to geometry and potential theory,
+in \emph{Combinatorial Structures and Their Applications}, Gordon and Breach,
+1970, 423--434.
+\end{thebibliography}
+\end{document}

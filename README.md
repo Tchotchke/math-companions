@@ -57,6 +57,16 @@ Public companion repository for extremal combinatorics preprints by Matthew Tesc
   ```
 - **Scope:** Zero external packages, zero numerical solvers, stdlib `fractions.Fraction` + `-ftrapv` signed integer arithmetic; certifies the three-cross-color ($73$ orbits, $319$ closed simplices, $Q \le 4/9$) and four-cross-color ($1{,}739$ orbits, $25{,}223$ closed simplices, $Q \le 1$) two-part product-deficit theorems, the $144$-branch fair-binary $M \in \{3,4\}$ case check, the $102{,}152$ marked-triangle profiles, the $640$ surviving induced-$P_4$ matching tuples across $12$ patterns, the equal-weight $M \le 18$ certificates and $27$-block local obstruction, and all Appendix A finite censuses and counterexamples.
 
+### 6. A 26-label counterexample and improved lower bounds for the Turán densities of 3-graph cliques (`turan-3graph-cliques/`)
+- **Preprint:** *A $26$-label counterexample and improved lower bounds for the Turán densities of $3$-graph cliques* (December 2026, `hexagon:2612.09762`).
+- **Contents:** Standalone exact-arithmetic Python 3.9+ verifier (`paper/verify.py`, `paper/verify.sh`, `paper/crosscheck.py`, zero external packages or solvers) plus a pure Lean 4 (v4.37.1, zero Mathlib) formalization (`lean/`: `TuranK5.lean` and `TuranK5/`).
+- **Verification:**
+  ```sh
+  cd turan-3graph-cliques/paper && python3 -I -B crosscheck.py && ./verify.sh
+  cd ../lean && ./verify_lean.sh
+  ```
+- **Scope:** Exact integer and rational verification (`< 8s`) of the Ma–Zhao comparison benchmarks (published family and reweighted 13-class examples), the 4-line worked example, the 26-label and unit-weight counterexamples, the limiting and 552-label $K_5^{(3)}$ bounds ($\pi_5 > 3/4 + 3.8589895533 \cdot 10^{-12}$), the direct three-destination $K_6^{(3)}$ bound ($\pi_6 > 21/25 + 3.7288631 \cdot 10^{-14}$) and two-destination lift comparison, the analytic ($298$) and computer-assisted ($269$) sign-matrix bounds, the exterior density ceiling ($< 4.029026549 \cdot 10^{-12}$) and integer floor ($N \ge 141{,}375$), the exact $7/96$ edit distance and insertion-rigidity checks, and the five-slot/whole-destination tests. The pure Lean 4.37.1 companion formally verifies the deterministic 26-label $K_5^{(3)}$-free pattern (all $142{,}506$ five-multisets in the kernel), the strict bound for every $n \ge 3$, the disproof for all $k \ge 5$, and $c^* \le 4 - 37284/260929^3$, passing `leanchecker` replay across all 21 modules with 50 clean `#print axioms` reports, zero `sorry`, and zero `native_decide`.
+
 ## License
 
 MIT License (see [LICENSE](LICENSE)) for all code and Lean 4 formalizations in this repository.
